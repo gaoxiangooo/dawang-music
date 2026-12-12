@@ -366,7 +366,7 @@ async function fetchSources(kw,limit){
   if($('src-joox').checked)jobs.push(retry(searchJoox));
   return Promise.all(jobs);
 }
-function searchAlbum(name){$('kw').value=name;doSearch();}
+function searchAlbum(name){$('kw').value=name.split('|')[0].trim();doSearch();window.scrollTo(0,0);}
 async function doSearch(){
   const kw=$('kw').value.trim();if(!kw){toast('先输入歌名或歌手');return;}
   lastKw=kw;curLimit=500;curPage=1;noMore=false;
