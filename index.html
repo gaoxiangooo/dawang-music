@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>GG音乐</title>
+<title>GG音乐-千万正版音乐海量无损曲库新歌热歌天天畅听的高品质音乐平台！</title>
 <!-- 界面借鉴 QQ音乐 的简洁风格；接口逻辑借鉴 CharlesPikachu/musicsquare（Apache-2.0） -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -203,6 +203,7 @@ td .iconbtn{margin-left:12px}td .iconbtn:first-child{margin-left:0}
 .tabs{border-bottom:none}
 .logo{font-family:"Microsoft YaHei",sans-serif;font-weight:100;transform:scaleY(.92);transform-origin:left center}
 .logo{font-weight:300;color:rgba(255,255,255,.34);text-shadow:0 0 1px rgba(255,255,255,.35)}
+#lyriclines{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -661,9 +662,9 @@ async function loadLyrics(t){
 function syncLyrics(){if(!lyricOn||!lyricData.length)return;
   let i=lyricData.findIndex(l=>l.t>audio.currentTime)-1;if(i<-1)i=lyricData.length-1;
   if(i===lyricIdx)return;
-  if(lyricIdx>=0&&$('ly-'+lyricIdx)){$('ly-'+lyricIdx).style.color='';$('ly-'+lyricIdx).style.fontWeight='';$('ly-'+lyricIdx).style.fontSize='';}
+  lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(e){e.style.color='';e.style.opacity='';}});
   lyricIdx=i;
-  if(i>=0&&$('ly-'+i)){$('ly-'+i).style.color='#31c27c';$('ly-'+i).style.fontWeight='bold';$('ly-'+i).style.fontSize='18px';
+  lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(!e)return;const d=k-i;e.style.opacity=d<0?Math.max(.25,1+d*.22):Math.max(.45,1-d*.1);if(d===-1)e.style.color='rgba(49,194,124,.55)';if(d===-2)e.style.color='rgba(49,194,124,.3)';});if(i>=0&&$('ly-'+i)){$('ly-'+i).style.color='#31c27c';$('ly-'+i).style.opacity='1';
     const box=$('lyriclines'),el=$('ly-'+i);box.scrollTo({top:el.offsetTop-box.clientHeight/2,behavior:'smooth'});}}
 
 /* ---------- 收藏与歌单 ---------- */
