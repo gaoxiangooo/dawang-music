@@ -143,7 +143,7 @@ select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255
 .modebtn.on svg{stroke:#2fd08c}.modebtn{opacity:.75}.modebtn.on{opacity:1}
 
 /* 深扒QQ播放页细节 */
-body{margin:8px;border:1px solid rgba(138,122,99,.6);border-radius:14px;min-height:calc(100vh - 16px)}
+body{margin:0;min-height:100vh}
 main{max-width:none;padding:18px 40px}
 table{width:62%;font-size:16px}
 th{font-size:16px;color:rgba(255,255,255,.85);border-bottom:none;padding:10px 8px}
@@ -598,7 +598,6 @@ function prev(){if(!queue.length)return;let i=qIndex-1;if(i<0)i=queue.length-1;p
 const MODE_ICONS={none:'qi-order',list:'qi-list',one:'qi-single',shuffle:'qi-random'};
 const MODE_NAME={none:'不循环',list:'列表循环',one:'单曲循环',shuffle:'列表随机'};
 function cycleMode(){const order=['none','list','one','shuffle'];mode=order[(order.indexOf(mode)+1)%4];$('modeicon').className='qqicon '+MODE_ICONS[mode];$('modebtn').classList.toggle('on',mode!=='none');$('modebtn').title=MODE_NAME[mode];toast(MODE_NAME[mode]);}
-  toast('播放模式：'+{list:'列表循环',one:'单曲循环',shuffle:'列表随机',none:'不循环'}[m]);}
 function seekTo(v){if(audio.duration)audio.currentTime=audio.duration*v/100;}
 async function downloadCurrent(){
   if(!current||!current.audioUrl){toast('先播放一首歌再下载');return;}
