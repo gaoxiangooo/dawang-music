@@ -591,10 +591,11 @@ function render(){
   const list=currentList();const tb=$('list');
   $('empty').style.display=list.length?'none':'block';
   $('empty').textContent=tab==='results'?'还没有搜索结果':tab==='favorites'?'还没有收藏，点歌曲右边的 ♡ 收藏':'歌单是空的，在搜索结果里点 ＋ 加入';
-  const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));if(pageNum>pages)pageNum=pages;
-  $('pageinfo').textContent='第 '+pageNum+' / '+pages+' 页';
-  const start=(pageNum-1)*PAGE_SIZE;
-  tb.innerHTML=list.slice(start,start+PAGE_SIZE).map((t,ri)=>{const i=start+ri;
+  const paged=tab==='results';const pages=paged?Math.max(1,Math.ceil(list.length/PAGE_SIZE)):1;if(pageNum>pages)pageNum=pages;
+  $('pageinfo').textContent=paged?'第 '+pageNum+' / '+pages+' 页':'';
+  $('prevpage').style.display=$('nextpage').style.display=paged?'':'none';
+  const start=paged?(pageNum-1)*PAGE_SIZE:0;
+  tb.innerHTML=(paged?list.slice(start,start+PAGE_SIZE):list).map((t,ri)=>{const i=start+ri;
     if(!t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache-v2')||'{}');
       if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
     const q=t.quality?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
