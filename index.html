@@ -361,7 +361,7 @@ async function enrichQuality(list){
   async function worker(){
     while(i<jobs.length){
       const t=jobs[i++];
-      for(let attempt=0;attempt<5&&!t.quality;attempt++){
+      for(let attempt=0;attempt<10&&!t.quality;attempt++){
       try{
         if(t.source==='qq'){
           const r=await fetch('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));
@@ -381,7 +381,7 @@ async function enrichQuality(list){
       if(tab==='results')render();
     }
   }
-  await Promise.all([worker(),worker()]);
+  await worker();
 }
 
 /* ---------- 取播放直链 ---------- */
