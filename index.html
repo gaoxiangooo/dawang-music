@@ -419,7 +419,11 @@ async function doSearch(fromAlbum){albumMode=!!fromAlbum;$('sortbtn').style.disp
   const all=await fetchSources(kw,curLimit);
   const max=Math.max(0,...all.map(a=>a.length));
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i])results.push(a[i]);});
-  if(albumMode){const f=results.filter(t=>t.title.includes(kw)||(t.album&&t.album.includes(kw)));if(f.length)results=f;}
+  if(albumMode){let f=results.filter(t=>t.title.includes(kw)||(t.album&&t.album.includes(kw)));
+    const cnt={};f.forEach(t=>{if(t.album)cnt[t.album]=(cnt[t.album]||0)+1;});
+    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+    if(top&&top[1]>2)f=f.filter(t=>t.album===top[0]||(!t.album&&t.title.includes(kw)));
+    if(f.length)results=f;}
   tab='results';syncTabs();render();
   $('status').textContent='下拉加载更多';
 }
