@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>音乐站</title>
 <!-- 界面借鉴 QQ音乐 的简洁风格；接口逻辑借鉴 CharlesPikachu/musicsquare（Apache-2.0） -->
 <style>
@@ -68,7 +68,33 @@ input[type=range]{accent-color:#31c27c}
 .modebtn{font-size:13px;border:1px solid #ddd;border-radius:14px;padding:4px 12px;background:#fff;color:#555;cursor:pointer}
 .modebtn.on{background:#31c27c;border-color:#31c27c;color:#fff}
 #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:9px 20px;border-radius:20px;font-size:13px;display:none;z-index:30}
-@media(max-width:760px){.sources{display:none}#pinfo{min-width:110px}header{gap:14px;padding:12px 14px}main{padding:12px 14px}}
+@media(max-width:760px){
+header{flex-wrap:wrap;gap:10px;padding:12px 14px}
+.logo{font-size:20px}
+.searchbox{order:2;flex:1 1 100%;max-width:none}
+.searchbox input{font-size:16px;height:42px}
+.searchbox button{height:42px;padding:0 18px}
+.sources{order:3;font-size:14px}
+.sources label{margin-right:16px}
+main{padding:12px 10px}
+.tabs{gap:20px}
+.toolbar{flex-wrap:wrap;row-gap:8px}
+.btn{padding:7px 14px}
+table{font-size:13px}
+th:nth-child(4),td:nth-child(4){display:none}
+td{padding:12px 4px}
+td.title{max-width:46vw}
+.iconbtn{width:36px;height:36px}
+body{padding-bottom:150px}
+#player{flex-wrap:wrap;gap:8px 10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#cover{width:44px;height:44px}
+#pinfo{min-width:0;flex:1}
+.progress{order:5;flex:1 1 100%}
+.modebtn{padding:6px 10px;font-size:12px}
+#vol{display:none}
+#lyricbox{right:8px;left:8px;width:auto;bottom:150px}
+#toast{bottom:160px;max-width:90vw;text-align:center}
+}
 </style>
 </head>
 <body>
