@@ -89,6 +89,7 @@ input[type=range]{accent-color:#31c27c}
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
     <button class="btn" id="nasbtn" onclick="setupNas()">设置NAS文件夹</button>
+    <button class="btn" id="ghbtn" onclick="setupGithub()">GitHub同步</button>
     <button class="btn" onclick="exportData()">导出歌单</button>
     <button class="btn" onclick="document.getElementById('importfile').click()">导入歌单</button>
     <input type="file" id="importfile" accept=".json" style="display:none" onchange="importData(this)">
@@ -132,7 +133,7 @@ const SRCNAME={qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'};
 
 /* ---------- 歌单存储（与原站同格式，可互相导入导出） ---------- */
 function serialize(t){return {uid:t.uid,source:t.source,title:t.title,artist:t.artist,album:t.album,cover:t.cover,songid:t.songid,songMid:t.songMid,keyword:t.keyword,displayIndex:t.displayIndex,jooxIndex:t.jooxIndex};}
-function saveLib(){backupToNas(false);try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))}));}catch(e){}}
+function saveLib(){backupToNas(false);ghAutoPush();try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))}));}catch(e){}}
 function loadLib(){try{const d=JSON.parse(localStorage.getItem(LIB_KEY)||'null');if(!d)return;favorites=d.favorites||[];playlists=d.playlists||[];}catch(e){}}
 function exportData(){
   if(!favorites.length&&!playlists.length){toast('暂无可导出的歌单');return;}
@@ -201,6 +202,60 @@ async function backupToNas(manual){
 async function restoreNas(){
   try{const h=await idbGet('nasDir');if(h){nasDir=h;$('nasbtn').textContent='NAS：'+h.name;}}catch(e){}
 }
+
+
+/* ---------- GitHub 歌单同步（Contents API，令牌只存本机浏览器） ---------- */
+let ghCfg=null,ghSha=null,ghTimer=null;
+try{ghCfg=JSON.parse(localStorage.getItem('music-github-sync')||'null');}catch(e){}
+function ghHeaders(){return {'Authorization':'Bearer '+ghCfg.token,'Accept':'application/vnd.github+json'};}
+function ghUrl(){return 'https://api.github.com/repos/'+ghCfg.owner+'/'+ghCfg.repo+'/contents/playlists.json';}
+async function setupGithub(){
+  if(ghCfg&&confirm('已设置同步到 '+ghCfg.owner+'/'+ghCfg.repo+'。确定=立即同步，取消=重新设置')){
+    await ghPull(true);await ghPush(true);return;
+  }
+  const owner=prompt('GitHub 用户名',ghCfg?ghCfg.owner:'gaoxiangooo');if(!owner)return;
+  const repo=prompt('仓库名（歌单存这个仓库的 playlists.json）',ghCfg?ghCfg.repo:'dawang-music');if(!repo)return;
+  const token=prompt('粘贴 GitHub 令牌（Fine-grained，只给这个仓库 Contents 读写权限）');if(!token)return;
+  ghCfg={owner:owner.trim(),repo:repo.trim(),token:token.trim()};
+  localStorage.setItem('music-github-sync',JSON.stringify(ghCfg));
+  $('ghbtn').textContent='GitHub：'+ghCfg.repo;
+  await ghPull(true);await ghPush(true);
+}
+async function ghPull(manual){
+  if(!ghCfg)return;
+  try{
+    const r=await fetch(ghUrl(),{headers:ghHeaders()});
+    if(r.status===404){ghSha=null;if(manual)toast('GitHub 上还没有歌单文件，马上创建');return;}
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();ghSha=j.sha;
+    const d=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
+    let added=0;
+    (d.favorites||[]).forEach(t=>{if(t&&t.uid&&!favorites.some(x=>x.uid===t.uid)){favorites.push(t);added++;}});
+    (d.playlists||[]).forEach(pl=>{if(!pl)return;let t=playlists.find(x=>x.id===pl.id||x.name===pl.name);
+      if(!t){t={id:pl.id||('pl-'+Date.now()),name:pl.name||'导入歌单',tracks:[]};playlists.push(t);}
+      (pl.tracks||[]).forEach(tr=>{if(tr&&tr.uid&&!t.tracks.some(x=>x.uid===tr.uid)){t.tracks.push(tr);added++;}});});
+    try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))}));}catch(e){}
+    render();
+    if(manual)toast(added?'已从 GitHub 拉取，新增 '+added+' 首':'GitHub 歌单已是最新');
+  }catch(e){if(manual)toast('从 GitHub 拉取失败：'+e.message);}
+}
+async function ghPush(manual){
+  if(!ghCfg)return;
+  try{
+    const payload={version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),
+      playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))};
+    const body={message:'歌单同步 '+new Date().toLocaleString('zh-CN'),
+      content:btoa(unescape(encodeURIComponent(JSON.stringify(payload,null,2))))};
+    if(ghSha)body.sha=ghSha;
+    let r=await fetch(ghUrl(),{method:'PUT',headers:ghHeaders(),body:JSON.stringify(body)});
+    if(r.status===409||r.status===422){await ghPull(false);body.sha=ghSha;
+      r=await fetch(ghUrl(),{method:'PUT',headers:ghHeaders(),body:JSON.stringify(body)});}
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();ghSha=j.content.sha;
+    if(manual)toast('歌单已同步到 GitHub');
+  }catch(e){if(manual)toast('同步到 GitHub 失败：'+e.message);}
+}
+function ghAutoPush(){if(!ghCfg)return;clearTimeout(ghTimer);ghTimer=setTimeout(()=>ghPush(false),3000);}
 
 /* ---------- 搜索：四个接口（借鉴 musicsquare） ---------- */
 async function searchQQ(kw){
@@ -394,7 +449,7 @@ function render(){
   }).join('');
 }
 $('plselect').addEventListener('change',render);
-loadLib();render();audio.volume=0.8;restoreNas();
+loadLib();render();audio.volume=0.8;restoreNas();if(ghCfg){$('ghbtn').textContent='GitHub：'+ghCfg.repo;ghPull(false);}
 try{
   const last=parseInt(localStorage.getItem('dawang-music-last-export')||'0',10);
   if((favorites.length||playlists.length)&&(!last||Date.now()-last>7*24*3600*1000))
