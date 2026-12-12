@@ -419,6 +419,8 @@ async function ensureUrl(t){
     if(!t.audioUrl&&t.songid)t.audioUrl='https://api.qijieya.cn/meting/?server=netease&type=url&id='+encodeURIComponent(t.songid);
   }
   if(!t.quality)t.quality=qualityFromUrl(t.audioUrl);
+  if(t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache')||'{}');
+    c[t.uid]=t.quality;localStorage.setItem('music-quality-cache',JSON.stringify(c));}catch(e){}}
   t.detailsLoaded=true;
 }
 
@@ -542,7 +544,9 @@ function render(){
   $('empty').style.display=list.length?'none':'block';
   $('empty').textContent=tab==='results'?'还没有搜索结果':tab==='favorites'?'还没有收藏，点歌曲右边的 ♡ 收藏':'歌单是空的，在搜索结果里点 ＋ 加入';
   tb.innerHTML=list.map((t,i)=>{
-    const q=(current&&current.uid===t.uid&&t.quality)?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
+    if(!t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache')||'{}');
+      if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
+    const q=t.quality?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
