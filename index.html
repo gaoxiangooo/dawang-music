@@ -469,7 +469,7 @@ function isFav(t){return favorites.some(x=>x.uid===t.uid);}
 function toggleFav(t){if(isFav(t))favorites=favorites.filter(x=>x.uid!==t.uid);else favorites.push(t);
   saveLib();render();updateFavBtn();toast(isFav(t)?'已收藏':'已取消收藏');}
 function toggleFavCurrent(){if(current)toggleFav(current);}
-function heartSvg(fav){return '<svg width="18" height="18" viewBox="0 0 24 24" style="display:block"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.2 4.5 5.8 4.5c2 0 3.4 1.1 4.2 2.3.8-1.2 2.2-2.3 4.2-2.3 3.6 0 5.4 4.1 3.8 7.2C19.5 16.1 12 21 12 21z" '+(fav?'fill="#f44336"':'fill="none" stroke="#ccc" stroke-width="1.8"')+'/></svg>';}
+function heartSvg(fav){return '<svg width="18" height="18" viewBox="0 0 24 24" style="display:block"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.2 4.5 5.8 4.5c2 0 3.4 1.1 4.2 2.3.8-1.2 2.2-2.3 4.2-2.3 3.6 0 5.4 4.1 3.8 7.2C19.5 16.1 12 21 12 21z" '+(fav?'fill="#fa2c55"':'fill="none" stroke="#bdbdbd" stroke-width="1.6"')+'/></svg>';}
 function updateFavBtn(){
   $('favbtn').className='iconbtn'+(current&&isFav(current)?' fav':'');$('favbtn').innerHTML=heartSvg(current&&isFav(current));}
 function newPlaylist(){const name=prompt('歌单名字');if(!name)return;
