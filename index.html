@@ -427,6 +427,14 @@ async function loadMore(){
   else{$('status').textContent='共 '+results.length+' 首';}
   loadingMore=false;
 }
+function searchAlbum(name){$('kw').value=name;doSearch();}
+async function fillAlbums(list){let cache={};try{cache=JSON.parse(localStorage.getItem('music-album-cache')||'{}');}catch(e){}
+  let changed=false,cached=false;await Promise.all(list.filter(t=>t.source==='qq'&&!t.album).map(async t=>{
+    if(cache[t.uid]){t.album=cache[t.uid];cached=true;return;}
+    try{const r=await fetch('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));
+      const d=await r.json();if(d.album_name){t.album=d.album_name;cache[t.uid]=d.album_name;changed=true;}}catch(e){}}));
+  if(cached&&!changed)render();
+  if(changed){try{localStorage.setItem('music-album-cache',JSON.stringify(cache));}catch(e){}render();}}
 async function nextPage(){const list=currentList();const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
   if(pageNum<pages){pageNum++;render();window.scrollTo(0,0);return;}
   if(tab==='results'&&!noMore){await loadMore();if(results.length>pageNum*PAGE_SIZE){pageNum++;render();window.scrollTo(0,0);}}}
@@ -602,12 +610,13 @@ function render(){
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
-      +'<td>'+esc(t.artist)+'</td><td>'+esc(t.album||'')+'</td>'
+      +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:#31c27c" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
       +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+heartSvg(isFav(t))+'</button>'
       +'<button class="iconbtn" title="加入歌单" onclick="addToPlaylist(currentList()['+i+'])">＋</button>'
       +'</td></tr>';
   }).join('');
+  if(tab==='results')fillAlbums(list.slice(start,start+PAGE_SIZE));
 }
 $('plselect').addEventListener('change',()=>{pageNum=1;render();});
 loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').textContent='自动同步GitHub';ghPull(false);}else{$('ghbtn').textContent='手动同步GitHub';}
