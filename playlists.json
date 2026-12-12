@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-12T13:57:27.145Z",
+  "savedAt": "2026-12-12T14:11:16.173Z",
   "favorites": [
     {
       "uid": "netease-254574",
@@ -12,6 +12,18 @@
       "songid": "254574",
       "keyword": "刘若英",
       "displayIndex": 2
+    },
+    {
+      "uid": "qq-001t89MJ0O0KH7",
+      "source": "qq",
+      "title": "为爱痴狂",
+      "artist": "刘若英",
+      "album": "滚石香港黄金十年 刘若英精选",
+      "cover": "http://y.gtimg.cn/music/photo_new/T002R500x500M000001AH1ci1Ch0xc_3.jpg",
+      "songid": "001t89MJ0O0KH7",
+      "songMid": "001t89MJ0O0KH7",
+      "keyword": "刘若英",
+      "displayIndex": 4
     }
   ],
   "playlists": []
