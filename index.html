@@ -408,7 +408,7 @@ async function ghEmbed(){
     toast(put.ok?'已加密存入页面，以后输密码解锁':'存入失败 '+put.status);
   }catch(e){toast('加密失败：'+e.message);}
 }
-async function setupGithub(){
+async function setupGithub(){toast("GitHub同步…");
   if(!ghCfg&&GH_BLOB){
     const pw=prompt('输解锁密码恢复 GitHub 同步');if(!pw)return;
     try{ghCfg=await ghDecrypt(pw);
