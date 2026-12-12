@@ -194,7 +194,7 @@ body{padding-bottom:172px}
 const JOOX_TOKEN='f84ao9lMF_q7husBWRfgUw';
 const LIB_KEY='pikachu-music-library-v1';
 const audio=document.getElementById('audio');
-let results=[],favorites=[],playlists=[],tab='favorites',current=null,queue=[],qIndex=-1,mode='none';
+let results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
 function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
