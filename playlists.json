@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-12T15:12:35.734Z",
+  "savedAt": "2026-12-12T15:20:23.813Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -25,6 +25,18 @@
       "songMid": "000W2Ezo0XDp2H",
       "keyword": "Hero's Come Back",
       "displayIndex": 1
+    },
+    {
+      "uid": "qq-003aAYrm3GE0Ac",
+      "source": "qq",
+      "title": "稻香",
+      "artist": "周杰伦",
+      "album": "魔杰座",
+      "cover": "http://y.gtimg.cn/music/photo_new/T002R500x500M000002Neh8l0uciQZ_3.jpg",
+      "songid": "003aAYrm3GE0Ac",
+      "songMid": "003aAYrm3GE0Ac",
+      "keyword": "周杰伦",
+      "displayIndex": 11
     }
   ],
   "playlists": []
