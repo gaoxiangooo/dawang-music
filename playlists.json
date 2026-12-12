@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-12T16:01:47.877Z",
+  "savedAt": "2026-12-12T16:02:24.923Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -343,8 +343,8 @@
       "source": "qq",
       "title": "希望",
       "artist": "陈慧琳",
-      "album": "",
-      "cover": null,
+      "album": "我是阳光的",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M0000020678J4WEsrW_7.jpg",
       "songid": "0026PZw31pJLqc",
       "songMid": "0026PZw31pJLqc",
       "keyword": "希望",
@@ -355,8 +355,8 @@
       "source": "qq",
       "title": "不甘",
       "artist": "小乐哥",
-      "album": "",
-      "cover": null,
+      "album": "不甘",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000u5hxS38lnp6_4.jpg",
       "songid": "001jeRAY4CR72J",
       "songMid": "001jeRAY4CR72J",
       "keyword": "不甘",
@@ -396,18 +396,6 @@
       "songid": "0009BoCc0C2KFN",
       "songMid": "0009BoCc0C2KFN",
       "keyword": "盛夏的果实",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-003RFZ0E2q0kfD",
-      "source": "qq",
-      "title": "喜欢你",
-      "artist": "陈洁仪",
-      "album": "",
-      "cover": null,
-      "songid": "003RFZ0E2q0kfD",
-      "songMid": "003RFZ0E2q0kfD",
-      "keyword": "喜欢你",
       "displayIndex": 1
     },
     {
