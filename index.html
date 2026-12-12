@@ -419,6 +419,7 @@ async function doSearch(fromAlbum){albumMode=!!fromAlbum;$('sortbtn').style.disp
   const all=await fetchSources(kw,curLimit);
   const max=Math.max(0,...all.map(a=>a.length));
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i])results.push(a[i]);});
+  if(albumMode){const f=results.filter(t=>t.title.includes(kw)||(t.album&&t.album.includes(kw)));if(f.length)results=f;}
   tab='results';syncTabs();render();
   $('status').textContent='下拉加载更多';
 }
@@ -431,7 +432,7 @@ async function loadMore(){
   const seen=new Set(results.map(t=>t.uid));const fresh=[];
   const max=Math.max(0,...all.map(a=>a.length));
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i]&&!seen.has(a[i].uid)){seen.add(a[i].uid);fresh.push(a[i]);}});
-  results.push(...fresh);render();
+  results.push(...(albumMode?fresh.filter(t=>t.title.includes(lastKw)||(t.album&&t.album.includes(lastKw))):fresh));render();
   if(!fresh.length){noMore=true;$('status').textContent='共 '+results.length+' 首，已到底';}
   else{$('status').textContent='下拉加载更多';}
   loadingMore=false;
