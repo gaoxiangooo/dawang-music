@@ -145,7 +145,7 @@ input[type=range]{accent-color:#31c27c}
     <input type="range" id="seek" value="0" min="0" max="100" step="0.1" oninput="seekTo(this.value)">
     <span id="dur">00:00</span>
   </div>
-  <button class="modebtn on" id="mode-list" onclick="setMode('list')">🔁 列表循环</button>
+  <button class="modebtn" id="mode-list" onclick="setMode('list')">🔁 列表循环</button>
   <button class="modebtn" id="mode-one" onclick="setMode('one')">🔂 单曲循环</button>
   <button class="modebtn" id="mode-shuffle" onclick="setMode('shuffle')">🔀 列表随机</button>
   <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏">♡</button>
@@ -158,7 +158,7 @@ input[type=range]{accent-color:#31c27c}
 const JOOX_TOKEN='${encodeURIComponent(JOOX_TOKEN)}';
 const LIB_KEY='pikachu-music-library-v1';
 const audio=document.getElementById('audio');
-let results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='list';
+let results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
 function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -429,6 +429,7 @@ async function playTrack(t,list,idx){
 function togglePlay(){if(!current){if(results.length)playTrack(results[0],results,0);return;}
   if(audio.paused)audio.play();else audio.pause();}
 function next(manual){
+  if(mode==='none'&&!manual)return;
   if(mode==='one'&&!manual){audio.currentTime=0;audio.play();return;}
   if(!queue.length)return;
   let i=mode==='shuffle'?Math.floor(Math.random()*queue.length):qIndex+1;
@@ -436,8 +437,8 @@ function next(manual){
   playTrack(queue[i],queue,i);
 }
 function prev(){if(!queue.length)return;let i=qIndex-1;if(i<0)i=queue.length-1;playTrack(queue[i],queue,i);}
-function setMode(m){mode=m;['list','one','shuffle'].forEach(k=>$('mode-'+k).classList.toggle('on',k===m));
-  toast('播放模式：'+{list:'列表循环',one:'单曲循环',shuffle:'列表随机'}[m]);}
+function setMode(m){if(mode===m)m='none';mode=m;['list','one','shuffle'].forEach(k=>$('mode-'+k).classList.toggle('on',k===m));
+  toast('播放模式：'+{list:'列表循环',one:'单曲循环',shuffle:'列表随机',none:'不循环'}[m]);}
 function seekTo(v){if(audio.duration)audio.currentTime=audio.duration*v/100;}
 async function downloadCurrent(){
   if(!current||!current.audioUrl){toast('先播放一首歌再下载');return;}
