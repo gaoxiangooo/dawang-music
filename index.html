@@ -64,6 +64,31 @@ input[type=range]{accent-color:#31c27c}
 </style>
 </head>
 <body>
+
+<div id="gate" style="display:none;position:fixed;inset:0;background:#fafafa;z-index:100;align-items:center;justify-content:center">
+  <div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:36px 40px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.06)">
+    <div style="font-size:22px;font-weight:bold;color:#31c27c;margin-bottom:18px">音乐站</div>
+    <input id="gatepw" type="password" placeholder="请输入密码" style="height:38px;border:1px solid #ddd;border-radius:19px;padding:0 16px;font-size:14px;outline:none;width:220px" onkeydown="if(event.key==='Enter')checkGate()">
+    <button onclick="checkGate()" style="height:38px;padding:0 22px;border:none;border-radius:19px;background:#31c27c;color:#fff;font-size:14px;cursor:pointer;margin-left:8px">进入</button>
+    <div id="gateerr" style="color:#e53935;font-size:13px;margin-top:12px;height:16px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  if(!location.hostname.endsWith('github.io'))return;
+  var HASH='5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8';
+  if(localStorage.getItem('music-gate')===HASH)return;
+  var g=document.getElementById('gate');g.style.display='flex';
+  document.getElementById('gatepw').focus();
+  window.checkGate=async function(){
+    var v=document.getElementById('gatepw').value;
+    var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+    var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hex===HASH){localStorage.setItem('music-gate',HASH);g.style.display='none';}
+    else document.getElementById('gateerr').textContent='密码不对';
+  };
+})();
+</script>
 <header>
   <div class="logo">音乐站</div>
   <div class="searchbox">
