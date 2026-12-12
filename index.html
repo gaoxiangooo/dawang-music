@@ -97,6 +97,7 @@ body{padding-bottom:172px}
 #lyricbox{right:8px;left:8px;width:auto;bottom:172px}
 #toast{bottom:182px;max-width:90vw;text-align:center}
 }
+.toolbar{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.trow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -145,14 +146,15 @@ body{padding-bottom:172px}
     <button id="tab-playlists" onclick="switchTab('playlists')">自建歌单</button>
   </div>
   <div class="toolbar">
-    <span id="status">搜一首歌试试</span> <button class="btn" id="prevpage" onclick="prevPage()">上一页</button> <span id="pageinfo"></span> <button class="btn" id="nextpage" onclick="nextPage()">下一页</button>
-    <span class="sp"></span>
+    <div class="trow"><span id="status">搜一首歌试试</span> <button class="btn" id="prevpage" onclick="prevPage()">上一页</button> <span id="pageinfo"></span> <button class="btn" id="nextpage" onclick="nextPage()">下一页</button></div>
+    <div class="trow">
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
     <button class="btn" id="nasbtn" onclick="setupNas()">同步至NAS</button>
     <button class="btn" id="ghbtn" onclick="setupGithub()">手动同步GitHub</button>
     <button class="btn" onclick="exportData()">导出歌单</button>
     <button class="btn" onclick="document.getElementById('importfile').click()">导入歌单</button>
+    </div>
     <input type="file" id="importfile" accept=".json" style="display:none" onchange="importData(this)">
   </div>
   <table>
