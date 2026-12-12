@@ -84,6 +84,7 @@ input[type=range]{accent-color:#31c27c}
     <span class="sp"></span>
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
+    <button class="btn" id="nasbtn" onclick="setupNas()">设置NAS文件夹</button>
     <button class="btn" onclick="exportData()">导出歌单</button>
     <button class="btn" onclick="document.getElementById('importfile').click()">导入歌单</button>
     <input type="file" id="importfile" accept=".json" style="display:none" onchange="importData(this)">
@@ -127,7 +128,7 @@ const SRCNAME={qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'};
 
 /* ---------- 歌单存储（与原站同格式，可互相导入导出） ---------- */
 function serialize(t){return {uid:t.uid,source:t.source,title:t.title,artist:t.artist,album:t.album,cover:t.cover,songid:t.songid,songMid:t.songMid,keyword:t.keyword,displayIndex:t.displayIndex,jooxIndex:t.jooxIndex};}
-function saveLib(){try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))}));}catch(e){}}
+function saveLib(){backupToNas(false);try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))}));}catch(e){}}
 function loadLib(){try{const d=JSON.parse(localStorage.getItem(LIB_KEY)||'null');if(!d)return;favorites=d.favorites||[];playlists=d.playlists||[];}catch(e){}}
 function exportData(){
   if(!favorites.length&&!playlists.length){toast('暂无可导出的歌单');return;}
@@ -148,6 +149,53 @@ function importData(input){
     saveLib();render();toast('导入完成，新增 '+added+' 首');
   }catch(e){toast('导入失败，请确认是导出的 JSON 文件');}});
   input.value='';
+}
+
+
+/* ---------- NAS 文件夹：歌单自动备份 + 下载直存（File System Access） ---------- */
+let nasDir=null;
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('music-nas',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('kv');
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function idbSet(k,v){const db=await idb();return new Promise((res,rej)=>{
+  const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);
+  tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{
+  const rq=db.transaction('kv').objectStore('kv').get(k);
+  rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);});}
+async function nasPermission(write){
+  if(!nasDir)return false;
+  const opt={mode:write?'readwrite':'read'};
+  if(await nasDir.queryPermission(opt)==='granted')return true;
+  try{return await nasDir.requestPermission(opt)==='granted';}catch(e){return false;}
+}
+async function setupNas(){
+  if(!window.showDirectoryPicker){toast('这个浏览器不支持选文件夹，请用 Chrome');return;}
+  try{
+    nasDir=await showDirectoryPicker({mode:'readwrite'});
+    await idbSet('nasDir',nasDir);
+    $('nasbtn').textContent='NAS：'+nasDir.name;
+    toast('已设置 NAS 文件夹：'+nasDir.name);
+    backupToNas(true);
+  }catch(e){ if(e.name!=='AbortError')toast('设置失败：'+e.message); }
+}
+async function writeNasFile(name,blob){
+  const fh=await nasDir.getFileHandle(name,{create:true});
+  const w=await fh.createWritable();await w.write(blob);await w.close();
+}
+async function backupToNas(manual){
+  if(!nasDir)return;
+  if(!await nasPermission(true)){if(manual)toast('没有 NAS 文件夹写入权限');return;}
+  try{
+    const payload={version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),
+      playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))};
+    await writeNasFile('音乐站歌单备份.json',new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+    try{localStorage.setItem('dawang-music-last-export',String(Date.now()));}catch(e){}
+    if(manual)toast('歌单已备份到 NAS');
+  }catch(e){if(manual)toast('备份到 NAS 失败：'+e.message);}
+}
+async function restoreNas(){
+  try{const h=await idbGet('nasDir');if(h){nasDir=h;$('nasbtn').textContent='NAS：'+h.name;}}catch(e){}
 }
 
 /* ---------- 搜索：四个接口（借鉴 musicsquare） ---------- */
@@ -239,7 +287,21 @@ function prev(){if(!queue.length)return;let i=qIndex-1;if(i<0)i=queue.length-1;p
 function cycleMode(){mode=mode==='list'?'one':mode==='one'?'shuffle':'list';
   $('modebtn').textContent={list:'列表循环',one:'单曲循环',shuffle:'随机播放'}[mode];toast('播放模式：'+$('modebtn').textContent);}
 function seekTo(v){if(audio.duration)audio.currentTime=audio.duration*v/100;}
-function downloadCurrent(){if(current&&current.audioUrl)window.open(current.audioUrl,'_blank');else toast('先播放一首歌再下载');}
+async function downloadCurrent(){
+  if(!current||!current.audioUrl){toast('先播放一首歌再下载');return;}
+  if(nasDir&&await nasPermission(true)){
+    try{
+      toast('正在下载到 NAS…');
+      const r=await fetch(current.audioUrl);if(!r.ok)throw new Error('HTTP '+r.status);
+      const blob=await r.blob();
+      const ext=(current.audioUrl.split('?')[0].match(/\.(\w+)$/)||[])[1]||'mp3';
+      const name=(current.artist+' - '+current.title).replace(/[\\/:*?"<>|]/g,'_')+'.'+ext;
+      await writeNasFile(name,blob);
+      toast('已存到 NAS：'+name);return;
+    }catch(e){toast('直存 NAS 失败（'+e.message+'），改用浏览器下载');}
+  }
+  window.open(current.audioUrl,'_blank');
+}
 audio.addEventListener('play',()=>$('playbtn').textContent='⏸');
 audio.addEventListener('pause',()=>$('playbtn').textContent='▶');
 audio.addEventListener('ended',()=>next(false));
@@ -297,7 +359,7 @@ function render(){
   }).join('');
 }
 $('plselect').addEventListener('change',render);
-loadLib();render();audio.volume=0.8;
+loadLib();render();audio.volume=0.8;restoreNas();
 try{
   const last=parseInt(localStorage.getItem('dawang-music-last-export')||'0',10);
   if((favorites.length||playlists.length)&&(!last||Date.now()-last>7*24*3600*1000))
