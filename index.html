@@ -577,11 +577,11 @@ function render(){
   }).join('');
 }
 $('plselect').addEventListener('change',render);
-loadLib();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').textContent='GitHub：'+ghCfg.repo;ghPull(false);}
+loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').textContent='GitHub：'+ghCfg.repo;ghPull(false);}
 try{
   const last=parseInt(localStorage.getItem('dawang-music-last-export')||'0',10);
   if((favorites.length||playlists.length)&&(!last||Date.now()-last>7*24*3600*1000))
-    setTimeout(()=>toast('歌单还没备份，点「导出歌单」存一份，清缓存也不怕'),1000);
+    if(!ghCfg)setTimeout(()=>toast('歌单还没备份，点「导出歌单」存一份，清缓存也不怕'),1000);
 }catch(e){}
 updateFavBtn();
 </script>
