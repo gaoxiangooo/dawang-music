@@ -451,13 +451,15 @@ async function downloadCurrent(){
   if(nasDir&&await nasPermission(true)){
     try{
       toast('正在下载到 NAS…');
-      const r=await fetch(current.audioUrl);if(!r.ok)throw new Error('HTTP '+r.status);
+      let r;try{r=await fetch(current.audioUrl);if(!r.ok)throw new Error('HTTP '+r.status);}
+      catch(e1){r=await fetch('https://corsproxy.io/?url='+encodeURIComponent(current.audioUrl));
+        if(!r.ok)throw new Error('HTTP '+r.status);}
       const blob=await r.blob();
       const ext=(current.audioUrl.split('?')[0].match(/\.(\w+)$/)||[])[1]||'mp3';
       const name=(current.artist+' - '+current.title).replace(/[\\/:*?"<>|]/g,'_')+'.'+ext;
       await writeNasFile(name,blob);
       toast('已存到 NAS：'+name);return;
-    }catch(e){toast('直存 NAS 失败（'+e.message+'），改用浏览器下载');}
+    }catch(e){toast('直存 NAS 没成功，改用浏览器下载，下载完把文件挪到 NAS 即可');}
   }
   window.open(current.audioUrl,'_blank');
 }
