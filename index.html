@@ -185,6 +185,9 @@ td{font-size:14px}
 #lyriclines{font-size:16px}
 #lyricmeta{font-size:15px}
 button,input{font-family:inherit}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1px solid rgba(255,255,255,.5);border-radius:2px;background:transparent;vertical-align:-3px;cursor:pointer;position:relative}
+input[type=checkbox]:checked{background:#31c27c;border-color:#31c27c}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 </style>
 </head>
 <body>
