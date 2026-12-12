@@ -295,12 +295,12 @@ async function searchQQ(kw,limit){
   const q=kw+(QQ_VARIANTS[page-1]||'');
   const r=await fetch('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(q)+'&type=json');
   const j=await r.json();const data=Array.isArray(j)?j:(j.data||[]);
-  return data.map((it,i)=>({uid:'qq-'+it.song_mid,source:'qq',title:it.song_title,artist:it.singer_name,album:'',cover:null,songid:it.song_mid,songMid:it.song_mid,keyword:kw,displayIndex:i+1}));
+  return data.map((it,i)=>({uid:'qq-'+it.song_mid,source:'qq',title:it.song_title,artist:it.singer_name,album:'',cover:null,songid:it.song_mid,songMid:it.song_mid,keyword:kw,displayIndex:(curPage-1)*200+i+1}));
 }
 async function searchKuwo(kw,limit){
-  const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(kw)+'&page=1&limit='+(limit||20));
+  const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(kw)+'&page='+curPage+'&limit=200');
   const j=await r.json();let data=Array.isArray(j.data)?j.data:(j.data&&j.data.items)||[];
-  return data.map((it,i)=>({uid:'kuwo-'+it.rid,source:'kuwo',title:it.song,artist:it.singer,album:it.album,cover:it.picture,songid:String(it.rid),keyword:kw,displayIndex:i+1}));
+  return data.map((it,i)=>({uid:'kuwo-'+it.rid,source:'kuwo',title:it.song,artist:it.singer,album:it.album,cover:it.picture,songid:String(it.rid),keyword:kw,displayIndex:(curPage-1)*200+i+1}));
 }
 async function searchNetease(kw,limit){
   const r=await fetch('https://api.qijieya.cn/meting/?type=search&id='+encodeURIComponent(kw)+'&limit='+(limit||20)+'&server=netease');
