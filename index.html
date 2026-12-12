@@ -57,10 +57,10 @@ td.title{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowr
 #playbtn:hover{background:#28a869;color:#fff}
 .progress{flex:1;display:flex;align-items:center;gap:10px;font-size:12px;color:#999}
 input[type=range]{accent-color:#31c27c}
-#seek{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:transparent;outline:none;cursor:pointer}
+#seek{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:#e3e3e3;outline:none;cursor:pointer}
 #seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:transparent}
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#31c27c;margin-top:-4px}
-#seek::-moz-range-track{height:4px;border-radius:2px;background:transparent}
+#seek::-moz-range-track{height:4px;border-radius:2px;background:#e3e3e3}
 #seek::-moz-range-progress{height:4px;border-radius:2px;background:#31c27c}
 #seek::-moz-range-thumb{width:12px;height:12px;border:none;border-radius:50%;background:#31c27c}
 #modebtn{font-size:13px;border:1px solid #ddd;border-radius:14px;padding:4px 12px}
@@ -452,7 +452,7 @@ audio.addEventListener('play',()=>$('playbtn').textContent='⏸');
 audio.addEventListener('pause',()=>$('playbtn').textContent='▶');
 audio.addEventListener('ended',()=>next(false));
 audio.addEventListener('timeupdate',()=>{$('cur').textContent=fmt(audio.currentTime);
-  if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#31c27c '+pc+'%,transparent '+pc+'%)';}});
+  if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#31c27c '+pc+'%,#e3e3e3 '+pc+'%)';}});
 audio.addEventListener('loadedmetadata',()=>$('dur').textContent=fmt(audio.duration));
 
 /* ---------- 收藏与歌单 ---------- */
