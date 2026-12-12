@@ -54,7 +54,7 @@ td.title{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowr
 .controls{display:flex;align-items:center;gap:6px}
 .controls button{background:none;border:none;cursor:pointer;font-size:20px;color:#333;padding:6px}
 .controls button:hover{color:#31c27c}
-#playbtn{width:44px;height:44px;border-radius:50%;background:#31c27c;color:#fff;font-size:18px}
+#playbtn{width:44px;height:44px;border-radius:50%;background:#31c27c;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 #playbtn:hover{background:#28a869;color:#fff}
 .progress{flex:1;display:flex;align-items:center;gap:10px;font-size:12px;color:#999}
 input[type=range]{accent-color:#31c27c}
@@ -141,7 +141,7 @@ input[type=range]{accent-color:#31c27c}
   <div id="pinfo"><div id="ptitle">未播放</div><div id="partist">搜索并点击一首歌</div></div>
   <div class="controls">
     <button onclick="prev()" title="上一首">⏮</button>
-    <button id="playbtn" onclick="togglePlay()" title="播放/暂停">▶</button>
+    <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg></button>
     <button onclick="next(true)" title="下一首">⏭</button>
   </div>
   <div class="progress">
@@ -168,6 +168,8 @@ const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
 function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function fmt(s){if(!isFinite(s))return '00:00';s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+const ICON_PLAY='<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>';
+const ICON_PAUSE='<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>';
 const SRCNAME={qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'};
 
 /* ---------- 歌单存储（与原站同格式，可互相导入导出） ---------- */
@@ -406,9 +408,9 @@ async function ensureUrl(t){
 async function playTrack(t,list,idx){
   queue=list;qIndex=idx;current=t;
   $('ptitle').textContent=t.title;$('partist').textContent=t.artist+' · '+SRCNAME[t.source];
-  $('cover').src=t.cover||'';$('playbtn').textContent='…';render();updateFavBtn();
+  $('cover').src=t.cover||'';$('playbtn').innerHTML=ICON_PLAY;render();updateFavBtn();
   try{await ensureUrl(t);}catch(e){}
-  if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playbtn').textContent='▶';return;}
+  if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playbtn').innerHTML=ICON_PLAY;return;}
   $('cover').src=t.cover||'';$('ptitle').innerHTML=esc(t.title)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();
   loadLyrics(t);audio.src=t.audioUrl;audio.play().catch(()=>toast('播放失败，可能是链接过期'));
 }
@@ -448,8 +450,8 @@ async function downloadCurrent(){
     toast('直下失败，已打开音频页，按 Ctrl+S 保存');
   }
 }
-audio.addEventListener('play',()=>$('playbtn').textContent='⏸');
-audio.addEventListener('pause',()=>$('playbtn').textContent='▶');
+audio.addEventListener('play',()=>$('playbtn').innerHTML=ICON_PAUSE);
+audio.addEventListener('pause',()=>$('playbtn').innerHTML=ICON_PLAY);
 audio.addEventListener('ended',()=>next(false));
 audio.addEventListener('timeupdate',()=>{$('cur').textContent=fmt(audio.currentTime);
   syncLyrics();if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#31c27c '+pc+'%,#e3e3e3 '+pc+'%)';}});
