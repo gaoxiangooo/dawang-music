@@ -191,7 +191,7 @@ input[type=checkbox]:checked::after{content:"";position:absolute;left:4px;top:1p
 h1{font-size:26px;font-weight:300;letter-spacing:1px;color:rgba(255,255,255,.55)}
 .btn{height:44px;padding:0 28px;font-size:15px;color:hsla(0,0%,88.2%,.8)}
 #lyricbox{pointer-events:none}
-body{margin:0;border:none;border-radius:0}
+body{margin:0;border:none;border-radius:0;min-height:100vh}html{background:#2e3a34}
 .logo{font-size:26px;font-weight:300;letter-spacing:1px;color:rgba(255,255,255,.55)}
 </style>
 </head>
@@ -222,7 +222,7 @@ body{margin:0;border:none;border-radius:0}
 })();
 </script>
 <header>
-  <div class="logo">GG音乐</div>
+  <div class="logo">GG<span style="font-size:20px;font-weight:200">音乐</span></div>
   <div class="searchbox">
     <input id="kw" placeholder="搜索歌曲、歌手" onkeydown="if(event.key==='Enter')doSearch()">
     <button onclick="doSearch()">搜索</button>
