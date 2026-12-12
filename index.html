@@ -230,8 +230,7 @@ tr.song:hover .iconbtn{opacity:1;border-color:rgba(255,255,255,.35)}
   <div id="lyricmeta" style="text-align:center;color:rgba(255,255,255,.8);font-size:15px;line-height:2"></div><div id="lyriclines" style="color:rgba(255,255,255,.85);font-size:15px;line-height:2.2"></div>
 </div>
 <div id="player">
-  <img id="cover" alt="">
-  <div id="pinfo"><div id="ptitle">未播放</div><div id="partist">搜索并点击一首歌</div></div>
+  <img id="cover" alt="" style="display:none"><div id="pinfo" style="display:none"><div id="ptitle"></div><div id="partist"></div></div>
   <div class="controls">
     <button onclick="prev()" title="上一首"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6 5h2.5v14H6zM20 5.14v13.72c0 .8-.87 1.3-1.56.88l-8.5-5.86a1.04 1.04 0 0 1 0-1.76l8.5-5.86A1.04 1.04 0 0 1 20 5.14z"/></svg></button>
     <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg></button>
@@ -613,7 +612,7 @@ async function loadLyrics(t){
       t.lyricLrc=await r.text();}
   }catch(e){}
   lyricData=parseLrc(t.lyricLrc);
-  $('lyricmeta').innerHTML=lyricData.length?'':'<img src="'+(t.cover||'')+'" style="width:210px;height:210px;object-fit:cover"><div>歌曲名：'+esc(t.title)+'</div><div>歌手：'+esc(t.artist)+'</div><div>专辑：'+esc(t.album||'')+'</div>';
+  $('lyricmeta').innerHTML='<img src="'+(t.cover||'')+'" style="width:210px;height:210px;object-fit:cover"><div>歌曲名：'+esc(t.title)+'</div><div>歌手：'+esc(t.artist)+'</div><div>专辑：'+esc(t.album||'')+'</div><div>'+esc(t.title)+' · '+esc(t.artist)+' · '+({qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'}[t.source]||t.source)+'</div>';
   $('lyriclines').innerHTML=lyricData.length?lyricData.map((l,i)=>'<div id="ly-'+i+'">'+esc(l.text||' ')+'</div>').join(''):'';
 }
 
