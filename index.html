@@ -146,7 +146,7 @@ body{padding-bottom:172px}
   </div>
   <div class="toolbar">
     <span id="status">搜一首歌试试</span>
-    <button class="btn" onclick="sortEpisodes()">按集数排序</button>
+    <button class="btn" id="sortbtn" style="display:none" onclick="sortEpisodes()">按集数排序</button>
     <span class="sp"></span>
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
@@ -194,7 +194,7 @@ body{padding-bottom:172px}
 const JOOX_TOKEN='f84ao9lMF_q7husBWRfgUw';
 const LIB_KEY='pikachu-music-library-v1';
 const audio=document.getElementById('audio');
-let results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
+let albumMode=false,results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
 function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -374,8 +374,8 @@ function sortEpisodes(){const list=currentList();let n=0;
   list.sort((a,b)=>{const x=epNum(a.title),y=epNum(b.title);
     if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return x-y;});
   render();toast('已按集数排序（'+n+' 条带集数）');}
-function searchAlbum(name){$('kw').value=name.split('|')[0].trim();doSearch();window.scrollTo(0,0);}
-async function doSearch(){
+function searchAlbum(name){$('kw').value=name.split('|')[0].trim();doSearch(true);window.scrollTo(0,0);}
+async function doSearch(fromAlbum){albumMode=!!fromAlbum;$('sortbtn').style.display=albumMode?'':'none';
   const kw=$('kw').value.trim();if(!kw){toast('先输入歌名或歌手');return;}
   lastKw=kw;curLimit=500;curPage=1;noMore=false;
   $('status').textContent='搜索中…';results=[];
