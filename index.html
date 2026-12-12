@@ -194,7 +194,7 @@ body{padding-bottom:172px}
 const JOOX_TOKEN='f84ao9lMF_q7husBWRfgUw';
 const LIB_KEY='pikachu-music-library-v1';
 const audio=document.getElementById('audio');
-let albumMode=false,results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
+let albumMode=false,albumTop='',results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
 function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -422,7 +422,7 @@ async function doSearch(fromAlbum){albumMode=!!fromAlbum;$('sortbtn').style.disp
   if(albumMode){let f=results.filter(t=>t.title.includes(kw)||(t.album&&t.album.includes(kw)));
     const cnt={};f.forEach(t=>{if(t.album)cnt[t.album]=(cnt[t.album]||0)+1;});
     const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
-    if(top&&top[1]>2)f=f.filter(t=>t.album===top[0]||(!t.album&&t.title.includes(kw)));
+    if(top&&top[1]>2){albumTop=top[0];f=f.filter(t=>t.album===top[0]||(!t.album&&t.title.includes(kw)));}
     if(f.length)results=f;}
   tab='results';syncTabs();render();
   $('status').textContent='下拉加载更多';
@@ -436,7 +436,7 @@ async function loadMore(){
   const seen=new Set(results.map(t=>t.uid));const fresh=[];
   const max=Math.max(0,...all.map(a=>a.length));
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i]&&!seen.has(a[i].uid)){seen.add(a[i].uid);fresh.push(a[i]);}});
-  results.push(...(albumMode?fresh.filter(t=>t.title.includes(lastKw)||(t.album&&t.album.includes(lastKw))):fresh));render();
+  results.push(...(albumMode?fresh.filter(t=>albumTop?t.album===albumTop:(t.title.includes(lastKw)||(t.album&&t.album.includes(lastKw)))):fresh));render();
   if(!fresh.length){noMore=true;$('status').textContent='共 '+results.length+' 首，已到底';}
   else{$('status').textContent='下拉加载更多';}
   loadingMore=false;
