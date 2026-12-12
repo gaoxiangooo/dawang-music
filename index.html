@@ -171,7 +171,7 @@ function fmt(s){if(!isFinite(s))return '00:00';s=Math.floor(s);return String(Mat
 const SRCNAME={qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'};
 
 /* ---------- 歌单存储（与原站同格式，可互相导入导出） ---------- */
-function serialize(t){return {uid:t.uid,source:t.source,title:t.title,artist:t.artist,album:t.album,cover:t.cover,songid:t.songid,songMid:t.songMid,keyword:t.keyword,displayIndex:t.displayIndex,jooxIndex:t.jooxIndex};}
+function serialize(t){return {uid:t.uid,source:t.source,title:t.title,artist:t.artist,album:t.album,cover:t.cover,songid:t.songid,songMid:t.songMid,keyword:t.keyword,displayIndex:t.displayIndex,jooxIndex:t.jooxIndex,kuwoPage:t.kuwoPage};}
 function saveLib(){backupToNas(false);ghAutoPush();try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))}));}catch(e){}}
 function loadLib(){try{const d=JSON.parse(localStorage.getItem(LIB_KEY)||'null');if(!d)return;favorites=d.favorites||[];playlists=d.playlists||[];}catch(e){}}
 function exportData(){
@@ -288,7 +288,7 @@ async function ghPush(manual){
       content:btoa(unescape(encodeURIComponent(JSON.stringify(payload,null,2))))};
     if(ghSha)body.sha=ghSha;
     let r=await fetch(ghUrl(),{method:'PUT',headers:ghHeaders(),body:JSON.stringify(body)});
-    if(r.status===409||r.status===422){await ghPull(false);body.sha=ghSha;
+    if(r.status===409||r.status===422){await ghPull(false);body.sha=ghSha;body.content=btoa(unescape(encodeURIComponent(JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))},null,2))));
       r=await fetch(ghUrl(),{method:'PUT',headers:ghHeaders(),body:JSON.stringify(body)});}
     if(!r.ok)throw new Error('HTTP '+r.status);
     const j=await r.json();ghSha=j.content.sha;
@@ -310,7 +310,7 @@ async function searchQQ(kw,limit){
 async function searchKuwo(kw,limit){
   const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(kw)+'&page='+curPage+'&limit=200');
   const j=await r.json();let data=Array.isArray(j.data)?j.data:(j.data&&j.data.items)||[];
-  return data.map((it,i)=>({uid:'kuwo-'+it.rid,source:'kuwo',title:it.song,artist:it.singer,album:it.album,cover:it.picture,songid:String(it.rid),keyword:kw,displayIndex:(curPage-1)*200+i+1}));
+  return data.map((it,i)=>({uid:'kuwo-'+it.rid,source:'kuwo',title:it.song,artist:it.singer,album:it.album,cover:it.picture,songid:String(it.rid),keyword:kw,displayIndex:i+1,kuwoPage:curPage}));
 }
 async function searchNetease(kw,limit){
   const r=await fetch('https://api.qijieya.cn/meting/?type=search&id='+encodeURIComponent(kw)+'&limit='+(limit||20)+'&server=netease');
@@ -325,7 +325,7 @@ async function searchJoox(kw){
 }
 let lastKw='',curLimit=500,curPage=1,loadingMore=false,noMore=false;
 async function fetchSources(kw,limit){
-  const retry=async fn=>{for(let a=0;a<3;a++){try{const r=await fn(kw,limit);if(r.length)return r;}catch(e){}
+  const retry=async fn=>{for(let a=0;a<3;a++){try{return await fn(kw,limit);}catch(e){}
     await new Promise(r=>setTimeout(r,1200*(a+1)));}return [];};
   const jobs=[];
   if($('src-qq').checked)jobs.push(retry(searchQQ));
@@ -363,38 +363,6 @@ window.addEventListener('scroll',()=>{
 });
 
 
-/* 搜索后逐首查音质，在歌名后标注无损/320K */
-async function enrichQuality(list){
-  const jobs=list.filter(t=>!t.quality);
-  let i=0;
-  async function worker(){
-    while(i<jobs.length){
-      const t=jobs[i++];
-      for(let attempt=0;attempt<10&&!t.quality;attempt++){
-      try{
-        if(t.source==='qq'){
-          const r=await fetch('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));
-          const d=await r.json();
-          if(d.song_play_url_sq||d.song_play_url_pq)t.quality={label:(((d.song_filename_sq||d.song_filename_pq||'').match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
-    else if(d.song_play_url_hq)t.quality={label:'320K',cls:'k'};
-    else if(d.song_play_url_standard)t.quality={label:'128K',cls:'k'};
-          else if(d.song_play_url_hq)t.quality={label:'320K',cls:'k'};
-          else if(d.song_play_url_standard)t.quality={label:'128K',cls:'k'};
-          t.audioUrl=t.audioUrl||d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url;
-          t.cover=t.cover||d.album_pic||d.singer_pic;t.album=t.album||d.album_name||'';
-          if(t.audioUrl)t.detailsLoaded=true;
-        }else if(t.audioUrl){
-          t.quality=qualityFromUrl(t.audioUrl);
-        }
-      }catch(e){}
-      if(!t.quality)await new Promise(r=>setTimeout(r,1000*(attempt+1)));
-      }
-      if(tab==='results')render();
-    }
-  }
-  await worker();
-}
-
 /* ---------- 取播放直链 ---------- */
 function qualityFromUrl(u){if(!u)return null;const m=u.split('?')[0].match(/\.(\w+)$/);
   if(m&&['flac','wav','ape','alac','aiff'].includes(m[1].toLowerCase()))return{label:m[1].toUpperCase(),cls:'lossless'};
@@ -407,8 +375,10 @@ async function ensureUrl(t){
     t.audioUrl=d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url||t.audioUrl;
     t.cover=d.album_pic||d.singer_pic||t.cover;t.album=d.album_name||t.album;t.lyricLrc=d.song_lyric||'';
     if(d.song_play_url_sq||d.song_play_url_pq)t.quality={label:(((d.song_filename_sq||d.song_filename_pq||'').match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
+    else if(d.song_play_url_hq)t.quality={label:'320K',cls:'k'};
+    else if(d.song_play_url_standard)t.quality={label:'128K',cls:'k'};
   }else if(t.source==='kuwo'){
-    const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&n='+(t.displayIndex||1)+'&br=1');
+    const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br=1');
     const j=await r.json();const d=j.data||{};
     t.audioUrl=d.url||t.audioUrl;t.cover=d.picture||t.cover;t.album=d.album||t.album;
     if(d.format){const f=String(d.format).toLowerCase();
@@ -427,8 +397,8 @@ async function ensureUrl(t){
   if(t.audioUrl)t.audioUrl=t.audioUrl.replace(/^http:/,'https:');
   if(t.cover)t.cover=t.cover.replace(/^http:/,'https:');
   if(!t.quality)t.quality=qualityFromUrl(t.audioUrl);
-  if(t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache')||'{}');
-    c[t.uid]=t.quality;localStorage.setItem('music-quality-cache',JSON.stringify(c));}catch(e){}}
+  if(t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache-v2')||'{}');
+    c[t.uid]=t.quality;localStorage.setItem('music-quality-cache-v2',JSON.stringify(c));}catch(e){}}
   t.detailsLoaded=true;
 }
 
@@ -552,7 +522,7 @@ function render(){
   $('empty').style.display=list.length?'none':'block';
   $('empty').textContent=tab==='results'?'还没有搜索结果':tab==='favorites'?'还没有收藏，点歌曲右边的 ♡ 收藏':'歌单是空的，在搜索结果里点 ＋ 加入';
   tb.innerHTML=list.map((t,i)=>{
-    if(!t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache')||'{}');
+    if(!t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache-v2')||'{}');
       if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
     const q=t.quality?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
