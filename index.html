@@ -418,6 +418,8 @@ async function ensureUrl(t){
   }else if(t.source==='netease'){
     if(!t.audioUrl&&t.songid)t.audioUrl='https://api.qijieya.cn/meting/?server=netease&type=url&id='+encodeURIComponent(t.songid);
   }
+  if(t.audioUrl)t.audioUrl=t.audioUrl.replace(/^http:/,'https:');
+  if(t.cover)t.cover=t.cover.replace(/^http:/,'https:');
   if(!t.quality)t.quality=qualityFromUrl(t.audioUrl);
   if(t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache')||'{}');
     c[t.uid]=t.quality;localStorage.setItem('music-quality-cache',JSON.stringify(c));}catch(e){}}
