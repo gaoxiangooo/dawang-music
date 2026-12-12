@@ -286,15 +286,15 @@ function ghAutoPush(){if(!ghCfg)return;clearTimeout(ghTimer);ghTimer=setTimeout(
 async function searchQQ(kw){
   const r=await fetch('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(kw)+'&type=json');
   const j=await r.json();const data=Array.isArray(j)?j:(j.data||[]);
-  return data.slice(0,50).map((it,i)=>({uid:'qq-'+it.song_mid,source:'qq',title:it.song_title,artist:it.singer_name,album:'',cover:null,songid:it.song_mid,songMid:it.song_mid,keyword:kw,displayIndex:i+1}));
+  return data.map((it,i)=>({uid:'qq-'+it.song_mid,source:'qq',title:it.song_title,artist:it.singer_name,album:'',cover:null,songid:it.song_mid,songMid:it.song_mid,keyword:kw,displayIndex:i+1}));
 }
 async function searchKuwo(kw){
-  const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(kw)+'&page=1&limit=50');
+  const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(kw)+'&page=1&limit=100');
   const j=await r.json();let data=Array.isArray(j.data)?j.data:(j.data&&j.data.items)||[];
   return data.map((it,i)=>({uid:'kuwo-'+it.rid,source:'kuwo',title:it.song,artist:it.singer,album:it.album,cover:it.picture,songid:String(it.rid),keyword:kw,displayIndex:i+1}));
 }
 async function searchNetease(kw){
-  const r=await fetch('https://api.qijieya.cn/meting/?type=search&id='+encodeURIComponent(kw)+'&limit=50&server=netease');
+  const r=await fetch('https://api.qijieya.cn/meting/?type=search&id='+encodeURIComponent(kw)+'&limit=100&server=netease');
   const j=await r.json();if(!Array.isArray(j))return [];
   return j.map((it,i)=>{let id='';try{id=new URL(it.url).searchParams.get('id')||'';}catch(e){}
     return {uid:'netease-'+(id||i),source:'netease',title:it.name,artist:it.artist,album:'',cover:it.pic,songid:id,audioUrl:it.url,keyword:kw,displayIndex:i+1};});
@@ -302,7 +302,7 @@ async function searchNetease(kw){
 async function searchJoox(kw){
   const r=await fetch('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(kw)+'&token='+JOOX_TOKEN+'&br=4');
   const j=await r.json();const songs=(j&&j.code===200&&j.data&&j.data.songs)||[];
-  return songs.slice(0,50).map((it,i)=>({uid:'joox-'+(it.songmid||i),source:'joox',title:it['歌曲名称'],artist:it['歌手'],album:it['专辑'],cover:null,songid:it['歌曲ID'],songMid:it.songmid,keyword:kw,displayIndex:i+1,jooxIndex:i+1}));
+  return songs.map((it,i)=>({uid:'joox-'+(it.songmid||i),source:'joox',title:it['歌曲名称'],artist:it['歌手'],album:it['专辑'],cover:null,songid:it['歌曲ID'],songMid:it.songmid,keyword:kw,displayIndex:i+1,jooxIndex:i+1}));
 }
 async function doSearch(){
   const kw=$('kw').value.trim();if(!kw){toast('先输入歌名或歌手');return;}
