@@ -41,7 +41,7 @@ td.title{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowr
 .tag.src-joox{background:rgba(101,247,196,.18);color:#00897b}
 .tag.lossless{background:none;color:#888;border:1px solid #ddd;border-radius:999px;padding:1px 8px}
 .tag.k{background:none;color:#888;border:1px solid #ddd;border-radius:999px;padding:1px 8px}
-.iconbtn{background:none;border:none;cursor:pointer;font-size:16px;color:#bbb;padding:2px 6px}
+.iconbtn{background:none;border:none;cursor:pointer;font-size:18px;line-height:1;color:#ccc;padding:0;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
 .iconbtn:hover{color:#31c27c}
 .iconbtn.fav{color:#f44336}
 .empty{padding:60px 0;text-align:center;color:#aaa;font-size:14px}
@@ -148,7 +148,7 @@ input[type=range]{accent-color:#31c27c}
   <button class="modebtn" id="mode-list" onclick="setMode('list')">🔁 列表循环</button>
   <button class="modebtn" id="mode-one" onclick="setMode('one')">🔂 单曲循环</button>
   <button class="modebtn" id="mode-shuffle" onclick="setMode('shuffle')">🔀 列表随机</button>
-  <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏">♡</button>
+  <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏">♥</button>
   <button class="iconbtn" onclick="downloadCurrent()" title="下载">⬇</button>
   <input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,#31c27c '+this.value+'%,#e3e3e3 '+this.value+'%)'" style="width:80px;background:linear-gradient(to right,#31c27c 100%,#e3e3e3 100%)">
 </div>
@@ -468,7 +468,7 @@ function toggleFav(t){if(isFav(t))favorites=favorites.filter(x=>x.uid!==t.uid);e
   saveLib();render();updateFavBtn();toast(isFav(t)?'已收藏':'已取消收藏');}
 function toggleFavCurrent(){if(current)toggleFav(current);}
 function updateFavBtn(){$('favbtn').textContent=current&&isFav(current)?'♥':'♡';
-  $('favbtn').className='iconbtn'+(current&&isFav(current)?' fav':'');}
+  $('favbtn').className='iconbtn'+(current&&isFav(current)?' fav':'');$('favbtn').textContent='♥';}
 function newPlaylist(){const name=prompt('歌单名字');if(!name)return;
   playlists.push({id:'pl-'+Date.now(),name,tracks:[]});saveLib();render();toast('已新建歌单「'+name+'」');}
 function addToPlaylist(t){
@@ -506,7 +506,7 @@ function render(){
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
       +'<td>'+esc(t.artist)+'</td><td>'+esc(t.album||'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
-      +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+(isFav(t)?'♥':'♡')+'</button>'
+      +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+'♥'+'</button>'
       +'<button class="iconbtn" title="加入歌单" onclick="addToPlaylist(currentList()['+i+'])">＋</button>'
       +'</td></tr>';
   }).join('');
