@@ -192,13 +192,14 @@ h1{font-size:26px;font-weight:300;letter-spacing:1px;color:rgba(255,255,255,.55)
 .btn{height:44px;padding:0 28px;font-size:15px;color:hsla(0,0%,88.2%,.8)}
 #lyricbox{pointer-events:none}
 body{margin:0;border:none;border-radius:0}
+.logo{font-size:26px;font-weight:300;letter-spacing:1px;color:rgba(255,255,255,.55)}
 </style>
 </head>
 <body>
 
 <div id="gate" style="display:none;position:fixed;inset:0;background:#fafafa;z-index:100;align-items:center;justify-content:center">
   <div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:36px 40px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.06)">
-    <div style="font-size:22px;font-weight:bold;color:#31c27c;margin-bottom:18px">音乐站</div>
+    <div style="font-size:22px;font-weight:bold;color:#31c27c;margin-bottom:18px">GG音乐</div>
     <input id="gatepw" type="password" placeholder="请输入密码" style="height:38px;border:1px solid #ddd;border-radius:19px;padding:0 16px;font-size:14px;outline:none;width:220px" onkeydown="if(event.key==='Enter')checkGate()">
     <button onclick="checkGate()" style="height:38px;padding:0 22px;border:none;border-radius:19px;background:#31c27c;color:#fff;font-size:14px;cursor:pointer;margin-left:8px">进入</button>
     <div id="gateerr" style="color:#e53935;font-size:13px;margin-top:12px;height:16px"></div>
@@ -221,7 +222,7 @@ body{margin:0;border:none;border-radius:0}
 })();
 </script>
 <header>
-  <div class="logo">音乐站</div>
+  <div class="logo">GG音乐</div>
   <div class="searchbox">
     <input id="kw" placeholder="搜索歌曲、歌手" onkeydown="if(event.key==='Enter')doSearch()">
     <button onclick="doSearch()">搜索</button>
