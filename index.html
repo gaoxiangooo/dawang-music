@@ -656,7 +656,7 @@ function syncLyrics(){if(!lyricOn||!lyricData.length)return;
   if(lyricIdx>=0&&$('ly-'+lyricIdx)){$('ly-'+lyricIdx).style.color='';$('ly-'+lyricIdx).style.fontWeight='';$('ly-'+lyricIdx).style.fontSize='';}
   lyricIdx=i;
   if(i>=0&&$('ly-'+i)){$('ly-'+i).style.color='#31c27c';$('ly-'+i).style.fontWeight='bold';$('ly-'+i).style.fontSize='18px';
-    $('ly-'+i).scrollIntoView({block:'center',behavior:'smooth'});}}
+    const box=$('lyriclines'),el=$('ly-'+i);box.scrollTo({top:el.offsetTop-box.clientHeight/2,behavior:'smooth'});}}
 
 /* ---------- 收藏与歌单 ---------- */
 function isFav(t){return favorites.some(x=>x.uid===t.uid);}
@@ -705,7 +705,7 @@ function render(){
       if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
     const q=t.quality?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
-      +'<td><input type="checkbox" onclick="event.stopPropagation()"> '+(i+1)+'</td>'
+      +'<td>'+(i+1)+'</td>'
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
       +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:#31c27c" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
