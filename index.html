@@ -193,7 +193,7 @@ body{padding-bottom:172px}
 const JOOX_TOKEN='f84ao9lMF_q7husBWRfgUw';
 const LIB_KEY='pikachu-music-library-v1';
 const audio=document.getElementById('audio');
-let results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='none',deletedPlaylistIds=[];
+let results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
 function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -204,11 +204,11 @@ const SRCNAME={qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'};
 
 /* ---------- 歌单存储（与原站同格式，可互相导入导出） ---------- */
 function serialize(t){return {uid:t.uid,source:t.source,title:t.title,artist:t.artist,album:t.album,cover:t.cover,songid:t.songid,songMid:t.songMid,keyword:t.keyword,displayIndex:t.displayIndex,jooxIndex:t.jooxIndex,kuwoPage:t.kuwoPage};}
-function saveLib(){backupToNas(false);ghAutoPush();try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)})),deletedPlaylistIds:deletedPlaylistIds}));}catch(e){}}
-function loadLib(){try{const d=JSON.parse(localStorage.getItem(LIB_KEY)||'null');if(!d)return;favorites=d.favorites||[];playlists=d.playlists||[];deletedPlaylistIds=d.deletedPlaylistIds||[];}catch(e){}}
+function saveLib(){backupToNas(false);ghAutoPush();try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))}));}catch(e){}}
+function loadLib(){try{const d=JSON.parse(localStorage.getItem(LIB_KEY)||'null');if(!d)return;favorites=d.favorites||[];playlists=d.playlists||[];}catch(e){}}
 function exportData(){
   if(!favorites.length&&!playlists.length){toast('暂无可导出的歌单');return;}
-  const payload={version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)})),deletedPlaylistIds:deletedPlaylistIds};
+  const payload={version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
   a.download='音乐站歌单-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
   try{localStorage.setItem('dawang-music-last-export',String(Date.now()));}catch(e){}
@@ -219,7 +219,7 @@ function importData(input){
   f.text().then(txt=>{try{
     const d=JSON.parse(txt);let added=0;
     (d.favorites||[]).forEach(t=>{if(t&&t.uid&&!favorites.some(x=>x.uid===t.uid)){favorites.push(t);added++;}});
-    (d.deletedPlaylistIds||[]).forEach(id=>{if(!deletedPlaylistIds.includes(id))deletedPlaylistIds.push(id);playlists=playlists.filter(x=>x.id!==id);});(d.playlists||[]).forEach(p=>{if(!p)return;let t=playlists.find(x=>x.id===p.id||x.name===p.name);
+    (d.playlists||[]).forEach(p=>{if(!p)return;let t=playlists.find(x=>x.id===p.id||x.name===p.name);
       if(!t){t={id:p.id||('pl-'+Date.now()),name:p.name||'导入歌单',tracks:[]};playlists.push(t);}
       (p.tracks||[]).forEach(tr=>{if(tr&&tr.uid&&!t.tracks.some(x=>x.uid===tr.uid)){t.tracks.push(tr);added++;}});});
     saveLib();render();toast('导入完成，新增 '+added+' 首');
@@ -265,7 +265,7 @@ async function backupToNas(manual){
   if(!await nasPermission(true,manual)){if(manual)toast('没有 NAS 文件夹写入权限');return;}
   try{
     const payload={version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),
-      playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)})),deletedPlaylistIds:deletedPlaylistIds};
+      playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))};
     await writeNasFile('音乐站歌单备份.json',new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
     try{localStorage.setItem('dawang-music-last-export',String(Date.now()));}catch(e){}
     if(manual)toast('歌单已备份到 NAS');
@@ -340,10 +340,10 @@ async function ghPull(manual){
     const d=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
     let added=0;
     (d.favorites||[]).forEach(t=>{if(t&&t.uid&&!favorites.some(x=>x.uid===t.uid)){favorites.push(t);added++;}});
-    (d.deletedPlaylistIds||[]).forEach(id=>{if(!deletedPlaylistIds.includes(id))deletedPlaylistIds.push(id);playlists=playlists.filter(x=>x.id!==id);});(d.playlists||[]).forEach(pl=>{if(!pl)return;let t=playlists.find(x=>x.id===pl.id||x.name===pl.name);
+    (d.playlists||[]).forEach(pl=>{if(!pl)return;let t=playlists.find(x=>x.id===pl.id||x.name===pl.name);
       if(!t){t={id:pl.id||('pl-'+Date.now()),name:pl.name||'导入歌单',tracks:[]};playlists.push(t);}else if(pl.name)t.name=pl.name;
       (pl.tracks||[]).forEach(tr=>{if(tr&&tr.uid&&!t.tracks.some(x=>x.uid===tr.uid)){t.tracks.push(tr);added++;}});});
-    try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)})),deletedPlaylistIds:deletedPlaylistIds}));}catch(e){}
+    try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))}));}catch(e){}
     render();
     if(manual)toast(added?'已从 GitHub 拉取，新增 '+added+' 首':'GitHub 歌单已是最新');
   }catch(e){if(manual)toast('从 GitHub 拉取失败：'+e.message);}
@@ -352,12 +352,12 @@ async function ghPush(manual){
   if(!ghCfg)return;
   try{
     const payload={version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),
-      playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)})),deletedPlaylistIds:deletedPlaylistIds};
+      playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))};
     const body={message:'歌单同步 '+new Date().toLocaleString('zh-CN'),
       content:btoa(unescape(encodeURIComponent(JSON.stringify(payload,null,2))))};
     if(ghSha)body.sha=ghSha;
     let r=await fetch(ghUrl(),{method:'PUT',headers:ghHeaders(),body:JSON.stringify(body)});
-    if(r.status===409||r.status===422){await ghPull(false);body.sha=ghSha;body.content=btoa(unescape(encodeURIComponent(JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)})),deletedPlaylistIds:deletedPlaylistIds},null,2))));
+    if(r.status===409||r.status===422){await ghPull(false);body.sha=ghSha;body.content=btoa(unescape(encodeURIComponent(JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))},null,2))));
       r=await fetch(ghUrl(),{method:'PUT',headers:ghHeaders(),body:JSON.stringify(body)});}
     if(!r.ok)throw new Error('HTTP '+r.status);
     const j=await r.json();ghSha=j.content.sha;
