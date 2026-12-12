@@ -333,7 +333,6 @@ async function doSearch(){
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i])results.push(a[i]);});
   tab='results';syncTabs();render();
   $('status').textContent='共 '+results.length+' 首（'+all.map(a=>a.length).join('/')+'），下拉加载更多';
-  enrichQuality(results);
 }
 /* 下拉到底继续请求（借鉴 musicsquare 的加载更多：每源上限逐次加大） */
 async function loadMore(){
@@ -346,7 +345,7 @@ async function loadMore(){
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i]&&!seen.has(a[i].uid)){seen.add(a[i].uid);fresh.push(a[i]);}});
   results.push(...fresh);render();
   if(!fresh.length){noMore=true;$('status').textContent='共 '+results.length+' 首，已到底';}
-  else{$('status').textContent='共 '+results.length+' 首，下拉加载更多';enrichQuality(fresh);}
+  else{$('status').textContent='共 '+results.length+' 首，下拉加载更多';}
   loadingMore=false;
 }
 window.addEventListener('scroll',()=>{
@@ -420,7 +419,7 @@ async function playTrack(t,list,idx){
   $('cover').src=t.cover||'';$('playbtn').textContent='…';render();updateFavBtn();
   try{await ensureUrl(t);}catch(e){}
   if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playbtn').textContent='▶';return;}
-  $('cover').src=t.cover||'';render();
+  $('cover').src=t.cover||'';$('ptitle').innerHTML=esc(t.title)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();
   audio.src=t.audioUrl;audio.play().catch(()=>toast('播放失败，可能是链接过期'));
 }
 function togglePlay(){if(!current){if(results.length)playTrack(results[0],results,0);return;}
@@ -496,7 +495,7 @@ function render(){
   $('empty').style.display=list.length?'none':'block';
   $('empty').textContent=tab==='results'?'还没有搜索结果':tab==='favorites'?'还没有收藏，点歌曲右边的 ♡ 收藏':'歌单是空的，在搜索结果里点 ＋ 加入';
   tb.innerHTML=list.map((t,i)=>{
-    const q=t.quality?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
+    const q=(current&&current.uid===t.uid&&t.quality)?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
