@@ -146,7 +146,6 @@ body{padding-bottom:172px}
   </div>
   <div class="toolbar">
     <span id="status">搜一首歌试试</span>
-    <button class="btn" id="sortbtn" style="display:none" onclick="sortEpisodes()">按集数排序</button>
     <span class="sp"></span>
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
@@ -194,7 +193,7 @@ body{padding-bottom:172px}
 const JOOX_TOKEN='f84ao9lMF_q7husBWRfgUw';
 const LIB_KEY='pikachu-music-library-v1';
 const audio=document.getElementById('audio');
-let albumMode=false,albumTop='',results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
+let results=[],favorites=[],playlists=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
 function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -399,31 +398,18 @@ async function fetchSources(kw,limit){
     await new Promise(r=>setTimeout(r,1200*(a+1)));}return [];};
   const jobs=[];
   if($('src-qq').checked)jobs.push(retry(searchQQ));
-  if($('src-kuwo').checked||albumMode)jobs.push(retry(searchKuwo));
+  if($('src-kuwo').checked)jobs.push(retry(searchKuwo));
   if($('src-netease').checked)jobs.push(retry(searchNetease));
   if($('src-joox').checked)jobs.push(retry(searchJoox));
   return Promise.all(jobs);
 }
-function epNum(title){let m=title.match(/第\s*(\d+)\s*[集章回]/)||title.match(/[-\s](0*\d+)\s*集/)||title.match(/^(\d+)[.、\s]/);return m?parseInt(m[1],10):null;}
-function sortEpisodes(){const list=currentList();let n=0;
-  list.forEach(t=>{if(epNum(t.title)!=null)n++;});
-  if(!n){toast('这批结果里没找到集数');return;}
-  list.sort((a,b)=>{const x=epNum(a.title),y=epNum(b.title);
-    if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return x-y;});
-  render();toast('已按集数排序（'+n+' 条带集数）');}
-function searchAlbum(name){$('kw').value=name.split('|')[0].trim();doSearch(true);window.scrollTo(0,0);}
-async function doSearch(fromAlbum){albumMode=!!fromAlbum;$('sortbtn').style.display=albumMode?'':'none';
+async function doSearch(){
   const kw=$('kw').value.trim();if(!kw){toast('先输入歌名或歌手');return;}
   lastKw=kw;curLimit=500;curPage=1;noMore=false;
   $('status').textContent='搜索中…';results=[];
   const all=await fetchSources(kw,curLimit);
   const max=Math.max(0,...all.map(a=>a.length));
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i])results.push(a[i]);});
-  if(albumMode){let f=results.filter(t=>t.title.includes(kw)||(t.album&&t.album.includes(kw)));
-    const cnt={};f.forEach(t=>{if(t.album)cnt[t.album]=(cnt[t.album]||0)+1;});
-    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
-    if(top&&top[1]>2){albumTop=top[0];f=f.filter(t=>t.album===top[0]||(!t.album&&t.title.includes(kw)));}
-    if(f.length)results=f;}
   tab='results';syncTabs();render();
   $('status').textContent='下拉加载更多';
 }
@@ -436,7 +422,7 @@ async function loadMore(){
   const seen=new Set(results.map(t=>t.uid));const fresh=[];
   const max=Math.max(0,...all.map(a=>a.length));
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i]&&!seen.has(a[i].uid)){seen.add(a[i].uid);fresh.push(a[i]);}});
-  results.push(...(albumMode?fresh.filter(t=>albumTop?t.album===albumTop:(t.title.includes(lastKw)||(t.album&&t.album.includes(lastKw)))):fresh));render();
+  results.push(...fresh);render();
   if(!fresh.length){noMore=true;$('status').textContent='共 '+results.length+' 首，已到底';}
   else{$('status').textContent='下拉加载更多';}
   loadingMore=false;
@@ -611,7 +597,7 @@ function render(){
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
-      +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:#31c27c;text-decoration:none" onclick="event.stopPropagation();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\');return false">'+esc(t.album)+'</a>':'')+'</td>'
+      +'<td>'+esc(t.artist)+'</td><td>'+esc(t.album||'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
       +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+heartSvg(isFav(t))+'</button>'
       +'<button class="iconbtn" title="加入歌单" onclick="addToPlaylist(currentList()['+i+'])">＋</button>'
