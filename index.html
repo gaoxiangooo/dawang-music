@@ -219,7 +219,7 @@ function importData(input){
   f.text().then(txt=>{try{
     const d=JSON.parse(txt);let added=0;
     (d.favorites||[]).forEach(t=>{if(t&&t.uid&&!favorites.some(x=>x.uid===t.uid)){favorites.push(t);added++;}});
-    (d.playlists||[]).forEach(p=>{if(!p)return;let t=playlists.find(x=>x.id===p.id||x.name===p.name);
+    (d.deletedPlaylistIds||[]).forEach(id=>{playlists=playlists.filter(x=>x.id!==id);});(d.playlists||[]).forEach(p=>{if(!p)return;let t=playlists.find(x=>x.id===p.id||x.name===p.name);
       if(!t){t={id:p.id||('pl-'+Date.now()),name:p.name||'导入歌单',tracks:[]};playlists.push(t);}
       (p.tracks||[]).forEach(tr=>{if(tr&&tr.uid&&!t.tracks.some(x=>x.uid===tr.uid)){t.tracks.push(tr);added++;}});});
     saveLib();render();toast('导入完成，新增 '+added+' 首');
@@ -340,7 +340,7 @@ async function ghPull(manual){
     const d=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
     let added=0;
     (d.favorites||[]).forEach(t=>{if(t&&t.uid&&!favorites.some(x=>x.uid===t.uid)){favorites.push(t);added++;}});
-    (d.playlists||[]).forEach(pl=>{if(!pl)return;let t=playlists.find(x=>x.id===pl.id||x.name===pl.name);
+    (d.deletedPlaylistIds||[]).forEach(id=>{playlists=playlists.filter(x=>x.id!==id);});(d.playlists||[]).forEach(pl=>{if(!pl)return;let t=playlists.find(x=>x.id===pl.id||x.name===pl.name);
       if(!t){t={id:pl.id||('pl-'+Date.now()),name:pl.name||'导入歌单',tracks:[]};playlists.push(t);}else if(pl.name)t.name=pl.name;
       (pl.tracks||[]).forEach(tr=>{if(tr&&tr.uid&&!t.tracks.some(x=>x.uid===tr.uid)){t.tracks.push(tr);added++;}});});
     try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))}));}catch(e){}
