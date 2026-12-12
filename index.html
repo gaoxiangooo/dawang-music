@@ -450,21 +450,23 @@ async function downloadCurrent(){
   if(!current||!current.audioUrl){toast('先播放一首歌再下载');return;}
   const ext=(current.audioUrl.split('?')[0].match(/\.(\w+)$/)||[])[1]||'mp3';
   const name=(current.artist+' - '+current.title).replace(/[\\/:*?"<>|]/g,'_')+'.'+ext;
-  toast('正在下载…');
-  const urls=[current.audioUrl,
-    'https://corsproxy.io/?url='+encodeURIComponent(current.audioUrl),
-    'https://api.allorigins.win/raw?url='+encodeURIComponent(current.audioUrl)];
-  for(const u of urls){
-    try{const r=await fetch(u);if(!r.ok)continue;const blob=await r.blob();
-      if(blob.size<10000)continue;
-      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-      toast('已开始下载：'+name);return;}catch(e){}
+  try{
+    toast('正在下载 0%');
+    const r=await fetch(current.audioUrl);if(!r.ok)throw new Error('HTTP '+r.status);
+    const total=+r.headers.get('content-length')||0;
+    const reader=r.body.getReader();const chunks=[];let got=0;
+    while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;
+      if(total)toast('正在下载 '+Math.floor(got/total*100)+'%');}
+    const blob=new Blob(chunks);
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    toast('下载完成：'+name);
+  }catch(e){
+    const a=document.createElement('a');a.href=current.audioUrl;a.target='_blank';a.rel='noopener';
+    document.body.appendChild(a);a.click();a.remove();
+    toast('直下失败，已打开音频页，按 Ctrl+S 保存');
   }
-  const a=document.createElement('a');a.href=current.audioUrl;a.target='_blank';a.rel='noopener';
-  document.body.appendChild(a);a.click();a.remove();
-  toast('已打开音频页，在新页面按 Ctrl+S 保存');
 }
 audio.addEventListener('play',()=>$('playbtn').textContent='⏸');
 audio.addEventListener('pause',()=>$('playbtn').textContent='▶');
