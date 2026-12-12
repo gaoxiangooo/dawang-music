@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>大王的音乐站</title>
+<title>音乐站</title>
 <!-- 界面借鉴 QQ音乐 的简洁风格；接口逻辑借鉴 CharlesPikachu/musicsquare（Apache-2.0） -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -61,7 +61,7 @@ input[type=range]{accent-color:#31c27c}
 </head>
 <body>
 <header>
-  <div class="logo">大王的音乐站</div>
+  <div class="logo">音乐站</div>
   <div class="searchbox">
     <input id="kw" placeholder="搜索歌曲、歌手" onkeydown="if(event.key==='Enter')doSearch()">
     <button onclick="doSearch()">搜索</button>
@@ -133,7 +133,7 @@ function exportData(){
   if(!favorites.length&&!playlists.length){toast('暂无可导出的歌单');return;}
   const payload={version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
-  a.download='大王音乐站歌单-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
+  a.download='音乐站歌单-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
   try{localStorage.setItem('dawang-music-last-export',String(Date.now()));}catch(e){}
   toast('已导出歌单文件，存好它清缓存也不怕');
 }
