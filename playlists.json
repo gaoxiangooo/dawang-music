@@ -1,6 +1,18 @@
 {
   "version": 1,
-  "savedAt": "2026-12-12T13:49:36.372Z",
-  "favorites": [],
+  "savedAt": "2026-12-12T13:57:27.145Z",
+  "favorites": [
+    {
+      "uid": "netease-254574",
+      "source": "netease",
+      "title": "后来",
+      "artist": "刘若英",
+      "album": "",
+      "cover": "https://api.qijieya.cn/meting/?server=netease&type=pic&id=109951163351825356",
+      "songid": "254574",
+      "keyword": "刘若英",
+      "displayIndex": 2
+    }
+  ],
   "playlists": []
 }
