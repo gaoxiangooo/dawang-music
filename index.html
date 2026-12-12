@@ -291,7 +291,7 @@ function ghAutoPush(){if(!ghCfg)return;clearTimeout(ghTimer);ghTimer=setTimeout(
 const QQ_VARIANTS=['',' 经典',' 热门',' 新歌',' 专辑',' 现场',' 合集',' 精选'];
 async function searchQQ(kw,limit){
   /* QQ接口无分页参数，一次最多20首；下拉加载时换关键词变体继续请求、去重追加 */
-  const page=Math.max(1,Math.round((limit||100)/100));
+  const page=curPage;
   const q=kw+(QQ_VARIANTS[page-1]||'');
   const r=await fetch('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(q)+'&type=json');
   const j=await r.json();const data=Array.isArray(j)?j:(j.data||[]);
@@ -313,7 +313,7 @@ async function searchJoox(kw){
   const j=await r.json();const songs=(j&&j.code===200&&j.data&&j.data.songs)||[];
   return songs.map((it,i)=>({uid:'joox-'+(it.songmid||i),source:'joox',title:it['歌曲名称'],artist:it['歌手'],album:it['专辑'],cover:null,songid:it['歌曲ID'],songMid:it.songmid,keyword:kw,displayIndex:i+1,jooxIndex:i+1}));
 }
-let lastKw='',curLimit=100,loadingMore=false,noMore=false;
+let lastKw='',curLimit=500,curPage=1,loadingMore=false,noMore=false;
 async function fetchSources(kw,limit){
   const retry=async fn=>{for(let a=0;a<3;a++){try{const r=await fn(kw,limit);if(r.length)return r;}catch(e){}
     await new Promise(r=>setTimeout(r,1200*(a+1)));}return [];};
@@ -326,7 +326,7 @@ async function fetchSources(kw,limit){
 }
 async function doSearch(){
   const kw=$('kw').value.trim();if(!kw){toast('先输入歌名或歌手');return;}
-  lastKw=kw;curLimit=100;noMore=false;
+  lastKw=kw;curLimit=500;curPage=1;noMore=false;
   $('status').textContent='搜索中…';results=[];
   const all=await fetchSources(kw,curLimit);
   const max=Math.max(0,...all.map(a=>a.length));
@@ -337,7 +337,7 @@ async function doSearch(){
 /* 下拉到底继续请求（借鉴 musicsquare 的加载更多：每源上限逐次加大） */
 async function loadMore(){
   if(loadingMore||noMore||!lastKw||tab!=='results')return;
-  loadingMore=true;curLimit+=100;
+  loadingMore=true;curLimit+=500;curPage++;
   $('status').textContent='加载更多…';
   const all=await fetchSources(lastKw,curLimit);
   const seen=new Set(results.map(t=>t.uid));const fresh=[];
