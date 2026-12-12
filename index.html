@@ -81,9 +81,9 @@ main{padding:12px 10px}
 .toolbar{flex-wrap:wrap;row-gap:8px}
 .btn{padding:7px 14px}
 table{font-size:13px}
-th:nth-child(4),td:nth-child(4){display:none}
 td{padding:12px 4px}
-td.title{max-width:46vw}
+td.title{max-width:34vw}
+td:nth-child(3),td:nth-child(4){max-width:18vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .iconbtn{width:36px;height:36px}
 body{padding-bottom:172px}
 #player{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:"cover info controls" "prog prog prog" "modes modes modes";gap:10px 12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));align-items:center}
