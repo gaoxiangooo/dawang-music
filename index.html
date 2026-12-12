@@ -233,7 +233,7 @@ td .iconbtn{margin-left:12px}td .iconbtn:first-child{margin-left:0}
 })();
 </script>
 <header>
-  <div class="logo">GG<span>音乐</span></div>
+  <div class="logo"><span style="font-family:Verdana,Geneva,sans-serif;letter-spacing:-1px">GG</span><span>音乐</span></div>
   <div class="searchbox">
     <input id="kw" placeholder="搜索歌曲、歌手" onkeydown="if(event.key==='Enter')doSearch()">
     <button onclick="doSearch()">搜索</button>
@@ -255,8 +255,8 @@ td .iconbtn{margin-left:12px}td .iconbtn:first-child{margin-left:0}
     <div class="trow">
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
-    <button class="btn" id="nasbtn" onclick="setupNas()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:16px;height:15px;background-size:92px auto;background-position:0 -67px;opacity:.9"></span>同步至NAS</button>
-    <button class="btn" id="ghbtn" onclick="setupGithub()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:16px;height:15px;background-size:92px auto;background-position:0 -67px;opacity:.9"></span>手动同步GitHub</button>
+    <button class="btn" id="nasbtn" onclick="setupNas()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步至NAS</button>
+    <button class="btn" id="ghbtn" onclick="setupGithub()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>手动同步GitHub</button>
     <button class="btn" onclick="exportData()">⇩ 导出歌单</button>
     <button class="btn" onclick="document.getElementById('importfile').click()">⇧ 导入歌单</button>
     </div>
@@ -355,7 +355,7 @@ async function setupNas(){if(nasDir){await backupToNas(true);return;}
   try{
     nasDir=await showDirectoryPicker({mode:'readwrite'});
     await idbSet('nasDir',nasDir);
-    $('nasbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:16px;height:15px;background-size:92px auto;background-position:0 -67px;opacity:.9"></span>同步至NAS';
+    $('nasbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步至NAS';
     toast('已设置 NAS 文件夹：'+nasDir.name);
     backupToNas(true);
   }catch(e){ if(e.name!=='AbortError')toast('设置失败：'+e.message); }
@@ -376,7 +376,7 @@ async function backupToNas(manual){
   }catch(e){if(manual)toast('备份到 NAS 失败：'+e.message);}
 }
 async function restoreNas(){
-  try{const h=await idbGet('nasDir');if(h){nasDir=h;$('nasbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:16px;height:15px;background-size:92px auto;background-position:0 -67px;opacity:.9"></span>同步至NAS';}}catch(e){}
+  try{const h=await idbGet('nasDir');if(h){nasDir=h;$('nasbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步至NAS';}}catch(e){}
 }
 
 
@@ -416,7 +416,7 @@ async function setupGithub(){toast("GitHub同步…");
     const pw=prompt('输解锁密码恢复 GitHub 同步');if(!pw)return;
     try{ghCfg=await ghDecrypt(pw);
       localStorage.setItem('music-github-sync',JSON.stringify(ghCfg));
-      $('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:16px;height:15px;background-size:92px auto;background-position:0 -67px;opacity:.9"></span>自动同步GitHub';
+      $('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>自动同步GitHub';
       toast('同步已恢复');await ghPull(true);return;
     }catch(e){toast('密码不对');return;}
   }
@@ -431,7 +431,7 @@ async function setupGithub(){toast("GitHub同步…");
   const token=prompt('粘贴 GitHub 令牌（Fine-grained，只给这个仓库 Contents 读写权限）');if(!token)return;
   ghCfg={owner:owner.trim(),repo:repo.trim(),token:token.trim()};
   localStorage.setItem('music-github-sync',JSON.stringify(ghCfg));
-  $('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:16px;height:15px;background-size:92px auto;background-position:0 -67px;opacity:.9"></span>自动同步GitHub';
+  $('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>自动同步GitHub';
   await ghPull(true);await ghPush(true);
 }
 async function ghPull(manual){
@@ -724,7 +724,7 @@ function render(){
   if(tab==='results')fillAlbums(list.slice(start,start+PAGE_SIZE));
 }
 $('plselect').addEventListener('change',()=>{pageNum=1;render();});
-loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:16px;height:15px;background-size:92px auto;background-position:0 -67px;opacity:.9"></span>自动同步GitHub';ghPull(false);}else{$('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:16px;height:15px;background-size:92px auto;background-position:0 -67px;opacity:.9"></span>手动同步GitHub';}
+loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>自动同步GitHub';ghPull(false);}else{$('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>手动同步GitHub';}
 try{
   const last=parseInt(localStorage.getItem('dawang-music-last-export')||'0',10);
   if((favorites.length||playlists.length)&&(!last||Date.now()-last>7*24*3600*1000))
