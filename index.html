@@ -193,6 +193,8 @@ h1{font-size:26px;font-weight:300;letter-spacing:1px;color:rgba(255,255,255,.55)
 #lyricbox{pointer-events:none!important}
 body{margin:0;border:none;border-radius:0;min-height:100vh}html{background:#2e3a34}
 .logo{font-size:26px;font-weight:300;letter-spacing:1px;color:rgba(255,255,255,.55)}
+td:first-child{white-space:nowrap}td:first-child input{vertical-align:middle;margin-right:8px}
+#lyricbox{display:flex!important;flex-direction:column;overflow:hidden!important}#lyricmeta{flex:none}#lyriclines{overflow-y:auto;scrollbar-width:none}#lyriclines::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
@@ -644,7 +646,7 @@ async function loadLyrics(t){
       t.lyricLrc=await r.text();}
   }catch(e){}
   lyricData=parseLrc(t.lyricLrc);
-  $('lyricmeta').innerHTML='<img src="'+(t.cover||'')+'" style="width:210px;height:210px;object-fit:cover"><div>歌曲名：'+esc(t.title)+'</div><div>歌手：'+esc(t.artist)+'</div><div>专辑：'+esc(t.album||'')+'</div><div>'+esc(t.title)+' · '+esc(t.artist)+' · '+({qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'}[t.source]||t.source)+'</div>';
+  $('lyricmeta').innerHTML='<img src="'+(t.cover||'')+'" style="width:210px;height:210px;object-fit:cover;display:block;margin:0 auto"><div>歌曲名：'+esc(t.title)+'</div><div>歌手：'+esc(t.artist)+'</div><div>专辑：'+esc(t.album||'')+'</div><div>'+esc(t.title)+' · '+esc(t.artist)+' · '+({qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'}[t.source]||t.source)+'</div>';
   $('lyriclines').innerHTML=lyricData.length?lyricData.map((l,i)=>'<div id="ly-'+i+'">'+esc(l.text||' ')+'</div>').join(''):'';
 }
 
