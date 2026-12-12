@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-12T15:58:12.527Z",
+  "savedAt": "2026-12-12T15:58:59.484Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -147,24 +147,12 @@
       "displayIndex": 1
     },
     {
-      "uid": "qq-000gzsj93v46AG",
-      "source": "qq",
-      "title": "望故乡",
-      "artist": "文夫",
-      "album": "",
-      "cover": null,
-      "songid": "000gzsj93v46AG",
-      "songMid": "000gzsj93v46AG",
-      "keyword": "望故乡 文夫",
-      "displayIndex": 1
-    },
-    {
       "uid": "qq-0033MFNn2V05n2",
       "source": "qq",
       "title": "Children Of The Dark",
       "artist": "Mono Inc.",
-      "album": "",
-      "cover": null,
+      "album": "Together Till the End",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M0000004N2oC1jyvrr_2.jpg",
       "songid": "0033MFNn2V05n2",
       "songMid": "0033MFNn2V05n2",
       "keyword": "Children of the Dark Mono Inc.",
