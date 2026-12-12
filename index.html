@@ -146,6 +146,7 @@ body{padding-bottom:172px}
   </div>
   <div class="toolbar">
     <span id="status">搜一首歌试试</span>
+    <button class="btn" onclick="sortEpisodes()">按集数排序</button>
     <span class="sp"></span>
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
@@ -366,6 +367,13 @@ async function fetchSources(kw,limit){
   if($('src-joox').checked)jobs.push(retry(searchJoox));
   return Promise.all(jobs);
 }
+function epNum(title){let m=title.match(/第\s*(\d+)\s*[集章回]/)||title.match(/[-\s](0*\d+)\s*集/)||title.match(/^(\d+)[.、\s]/);return m?parseInt(m[1],10):null;}
+function sortEpisodes(){const list=currentList();let n=0;
+  list.forEach(t=>{if(epNum(t.title)!=null)n++;});
+  if(!n){toast('这批结果里没找到集数');return;}
+  list.sort((a,b)=>{const x=epNum(a.title),y=epNum(b.title);
+    if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return x-y;});
+  render();toast('已按集数排序（'+n+' 条带集数）');}
 function searchAlbum(name){$('kw').value=name.split('|')[0].trim();doSearch();window.scrollTo(0,0);}
 async function doSearch(){
   const kw=$('kw').value.trim();if(!kw){toast('先输入歌名或歌手');return;}
