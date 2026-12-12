@@ -366,6 +366,7 @@ async function fetchSources(kw,limit){
   if($('src-joox').checked)jobs.push(retry(searchJoox));
   return Promise.all(jobs);
 }
+function searchAlbum(name){$('kw').value=name;doSearch();}
 async function doSearch(){
   const kw=$('kw').value.trim();if(!kw){toast('先输入歌名或歌手');return;}
   lastKw=kw;curLimit=500;curPage=1;noMore=false;
@@ -560,7 +561,7 @@ function render(){
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
-      +'<td>'+esc(t.artist)+'</td><td>'+esc(t.album||'')+'</td>'
+      +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:#31c27c;text-decoration:none" onclick="event.stopPropagation();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\');return false">'+esc(t.album)+'</a>':'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
       +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+heartSvg(isFav(t))+'</button>'
       +'<button class="iconbtn" title="加入歌单" onclick="addToPlaylist(currentList()['+i+'])">＋</button>'
