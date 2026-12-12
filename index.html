@@ -228,7 +228,7 @@ main{padding-left:10%!important}
 @media(max-width:760px){main{padding-left:14px!important}table{width:100%!important}}
 body[data-tab="favorites"] td .iconbtn{display:none!important}
 #lyriclines{scroll-behavior:smooth}
-tr.song td{padding-top:8px!important;padding-bottom:8px!important;height:38px!important}
+tr.song td{padding-top:8px!important;padding-bottom:8px!important;height:45px!important;box-sizing:border-box!important}
 </style>
 </head>
 <body>
@@ -281,7 +281,7 @@ tr.song td{padding-top:8px!important;padding-bottom:8px!important;height:38px!im
     <div class="trow">
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
-    <button class="btn" id="nasbtn" onclick="setupNas()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步至NAS</button>
+    <button class="btn" onclick="playAllFav()">全部播放</button><button class="btn" id="nasbtn" onclick="setupNas()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步至NAS</button>
     <button class="btn" id="ghbtn" onclick="setupGithub()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>手动同步GitHub</button>
     <button class="btn" onclick="exportData()">⇩ 导出歌单</button>
     <button class="btn" onclick="document.getElementById('importfile').click()">⇧ 导入歌单</button>
@@ -721,6 +721,7 @@ function currentList(){
   return p?p.tracks:[];
 }
 function switchTab(t){tab=t;pageNum=1;syncTabs();render();}
+function playAllFav(){if(favorites.length)playTrack(favorites[0],favorites,0)}
 function syncTabs(){document.body.dataset.tab=tab;['results','favorites','playlists'].forEach(x=>$('tab-'+x).className=tab===x?'active':'');
   $('plselect').style.display=tab==='playlists'?'':'none';
   $('newpl').style.display=tab==='playlists'?'':'none';}
