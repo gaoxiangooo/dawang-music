@@ -278,13 +278,50 @@ async function restoreNas(){
 
 
 /* ---------- GitHub 歌单同步（Contents API，令牌只存本机浏览器） ---------- */
+const GH_BLOB='';
 let ghCfg=null,ghSha=null,ghTimer=null;
 try{ghCfg=JSON.parse(localStorage.getItem('music-github-sync')||'null');}catch(e){}
 function ghHeaders(){return {'Authorization':'Bearer '+ghCfg.token,'Accept':'application/vnd.github+json'};}
 function ghUrl(){return 'https://api.github.com/repos/'+ghCfg.owner+'/'+ghCfg.repo+'/contents/playlists.json';}
+const b64e=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const b64d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function ghKey(pw,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function ghEncrypt(pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await ghKey(pw,salt),new TextEncoder().encode(JSON.stringify(ghCfg)));
+  return b64e(salt)+'.'+b64e(iv)+'.'+b64e(ct);}
+async function ghDecrypt(pw){const[a,b,c]=GH_BLOB.split('.');
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(b)},await ghKey(pw,b64d(a)),b64d(c));
+  return JSON.parse(new TextDecoder().decode(pt));}
+async function ghEmbed(){
+  const pw=prompt('设置解锁密码（以后清缓存输这个密码就能同步）');if(!pw)return;
+  const pw2=prompt('再输一次确认');if(pw!==pw2){toast('两次密码不一致');return;}
+  try{
+    const blob=await ghEncrypt(pw);
+    const api='https://api.github.com/repos/'+ghCfg.owner+'/'+ghCfg.repo+'/contents/index.html';
+    const h={Authorization:'Bearer '+ghCfg.token,Accept:'application/vnd.github+json'};
+    const cur=await(await fetch(api,{headers:h})).json();
+    const html=decodeURIComponent(escape(atob(cur.content.replace(/\n/g,''))));
+    const next=html.replace(/const GH_BLOB='[^']*';/,"const GH_BLOB='"+blob+"';");
+    const put=await fetch(api,{method:'PUT',headers:h,body:JSON.stringify({message:'加密同步令牌',sha:cur.sha,
+      content:btoa(unescape(encodeURIComponent(next)))})});
+    toast(put.ok?'已加密存入页面，以后输密码解锁':'存入失败 '+put.status);
+  }catch(e){toast('加密失败：'+e.message);}
+}
 async function setupGithub(){
-  if(ghCfg&&confirm('已设置同步到 '+ghCfg.owner+'/'+ghCfg.repo+'。确定=立即同步，取消=重新设置')){
+  if(!ghCfg&&GH_BLOB){
+    const pw=prompt('输解锁密码恢复 GitHub 同步');if(!pw)return;
+    try{ghCfg=await ghDecrypt(pw);
+      localStorage.setItem('music-github-sync',JSON.stringify(ghCfg));
+      $('ghbtn').textContent='GitHub：'+ghCfg.repo;
+      toast('同步已恢复');await ghPull(true);return;
+    }catch(e){toast('密码不对');return;}
+  }
+  if(ghCfg&&confirm('已设置同步到 '+ghCfg.owner+'/'+ghCfg.repo+'。确定=立即同步，取消=更多设置')){
     await ghPull(true);await ghPush(true);return;
+  }
+  if(ghCfg&&confirm('确定=把令牌加密存入页面（以后输短密码解锁），取消=重新粘贴令牌')){
+    await ghEmbed();return;
   }
   const owner=prompt('GitHub 用户名',ghCfg?ghCfg.owner:'gaoxiangooo');if(!owner)return;
   const repo=prompt('仓库名（歌单存这个仓库的 playlists.json）',ghCfg?ghCfg.repo:'dawang-music');if(!repo)return;
