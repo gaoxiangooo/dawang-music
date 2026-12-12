@@ -222,6 +222,7 @@ tr.playing td,tr.playing td a{color:#fff!important;text-shadow:0 0 10px rgba(255
 body::before{z-index:0!important}header,main,#player{position:relative;z-index:1}#player{position:fixed}main{padding-left:7.5%!important}table{width:61%!important}#lyricbox{right:7%!important;width:23%!important;top:110px!important}
 #lyricbox{overflow:visible!important}
 #lyriclines div{transition:color .6s,opacity .6s}
+td a:hover{color:#fff!important;text-shadow:0 0 8px #fff}
 </style>
 </head>
 <body>
@@ -734,7 +735,7 @@ function render(){
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
-      +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:#fff;text-decoration:none;text-shadow:0 0 6px rgba(255,255,255,.6)" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td>'
+      +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:#fff;text-decoration:none" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
       +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+heartSvg(isFav(t))+'</button>'
       +'<button class="iconbtn" title="加入歌单" onclick="addToPlaylist(currentList()['+i+'])">＋</button>'
