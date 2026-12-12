@@ -243,9 +243,7 @@ tr.song:hover .iconbtn{opacity:1;border-color:rgba(255,255,255,.35)}
     <span id="dur">00:00</span>
   </div>
   <div id="modesrow" style="display:contents">
-  <button class="modebtn" id="mode-list" onclick="setMode('list')" title="列表循环"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M17 2l3 3-3 3"/><path d="M3 11v-1a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v1a4 4 0 0 1-4 4H4"/></svg></button>
-  <button class="modebtn" id="mode-one" onclick="setMode('one')" title="单曲循环"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M17 2l3 3-3 3"/><path d="M3 11v-1a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v1a4 4 0 0 1-4 4H4"/><text x="12" y="15" font-size="8" fill="#fff" stroke="none" text-anchor="middle">1</text></svg></button>
-  <button class="modebtn" id="mode-shuffle" onclick="setMode('shuffle')" title="列表随机"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h4l10 12h4"/><path d="M18 15l3 3-3 3"/><path d="M3 18h4l2.5-3"/><path d="M14.5 9L17 6h4"/><path d="M18 3l3 3-3 3"/></svg></button>
+  <button class="modebtn" id="modebtn" onclick="cycleMode()" title="播放模式"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M17 2l3 3-3 3"/><path d="M3 11v-1a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v1a4 4 0 0 1-4 4H4"/></svg></button>
   <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏"></button>
   <button class="iconbtn" onclick="downloadCurrent()" title="下载"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.85)"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2zM5 19h14v2H5z"/></svg></button>
   </div>
@@ -565,7 +563,9 @@ function next(manual){
   playTrack(queue[i],queue,i);
 }
 function prev(){if(!queue.length)return;let i=qIndex-1;if(i<0)i=queue.length-1;playTrack(queue[i],queue,i);}
-function setMode(m){if(mode===m)m='none';mode=m;['list','one','shuffle'].forEach(k=>$('mode-'+k).classList.toggle('on',k===m));
+const MODE_ICONS={list:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M17 2l3 3-3 3"/><path d="M3 11v-1a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v1a4 4 0 0 1-4 4H4"/></svg>',one:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M17 2l3 3-3 3"/><path d="M3 11v-1a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v1a4 4 0 0 1-4 4H4"/><text x="12" y="15" font-size="8" fill="#fff" stroke="none" text-anchor="middle">1</text></svg>',shuffle:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h4l10 12h4"/><path d="M18 15l3 3-3 3"/><path d="M3 18h4l2.5-3"/><path d="M14.5 9L17 6h4"/><path d="M18 3l3 3-3 3"/></svg>'};
+const MODE_NAME={none:'不循环',list:'列表循环',one:'单曲循环',shuffle:'列表随机'};
+function cycleMode(){const order=['none','list','one','shuffle'];mode=order[(order.indexOf(mode)+1)%4];$('modebtn').innerHTML=MODE_ICONS[mode==='none'?'list':mode];$('modebtn').classList.toggle('on',mode!=='none');$('modebtn').title=MODE_NAME[mode];toast(MODE_NAME[mode]);}
   toast('播放模式：'+{list:'列表循环',one:'单曲循环',shuffle:'列表随机',none:'不循环'}[m]);}
 function seekTo(v){if(audio.duration)audio.currentTime=audio.duration*v/100;}
 async function downloadCurrent(){
