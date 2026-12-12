@@ -332,7 +332,7 @@ async function doSearch(){
   const max=Math.max(0,...all.map(a=>a.length));
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i])results.push(a[i]);});
   tab='results';syncTabs();render();
-  $('status').textContent='共 '+results.length+' 首（'+all.map(a=>a.length).join('/')+'），下拉加载更多';
+  $('status').textContent='下拉加载更多';
 }
 /* 下拉到底继续请求（借鉴 musicsquare 的加载更多：每源上限逐次加大） */
 async function loadMore(){
@@ -345,7 +345,7 @@ async function loadMore(){
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i]&&!seen.has(a[i].uid)){seen.add(a[i].uid);fresh.push(a[i]);}});
   results.push(...fresh);render();
   if(!fresh.length){noMore=true;$('status').textContent='共 '+results.length+' 首，已到底';}
-  else{$('status').textContent='共 '+results.length+' 首，下拉加载更多';}
+  else{$('status').textContent='下拉加载更多';}
   loadingMore=false;
 }
 window.addEventListener('scroll',()=>{
