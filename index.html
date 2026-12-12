@@ -123,7 +123,7 @@ tr.playing td{color:#2fd08c}
 #player{background:transparent;border-top:none;backdrop-filter:blur(20px);padding:16px 40px}
 #cover{border-radius:0}
 #partist{color:rgba(255,255,255,.65)}
-.controls{gap:28px}
+.controls{gap:52px}
 .controls button{color:#fff;font-size:24px}
 .controls button:hover{color:#2fd08c}
 #playbtn{background:none;width:auto;height:auto}
@@ -204,9 +204,9 @@ select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255
   <img id="cover" alt="">
   <div id="pinfo"><div id="ptitle">未播放</div><div id="partist">搜索并点击一首歌</div></div>
   <div class="controls">
-    <button onclick="prev()" title="上一首">⏮</button>
-    <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg></button>
-    <button onclick="next(true)" title="下一首">⏭</button>
+    <button onclick="prev()" title="上一首"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6 5h2.5v14H6zM20 5.14v13.72c0 .8-.87 1.3-1.56.88l-8.5-5.86a1.04 1.04 0 0 1 0-1.76l8.5-5.86A1.04 1.04 0 0 1 20 5.14z"/></svg></button>
+    <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg></button>
+    <button onclick="next(true)" title="下一首"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M15.5 5H18v14h-2.5zM4 5.14v13.72c0 .8.87 1.3 1.56.88l8.5-5.86a1.04 1.04 0 0 0 0-1.76l-8.5-5.86A1.04 1.04 0 0 0 4 5.14z"/></svg></button>
   </div>
   <div class="progress">
     <span id="cur">00:00</span>
@@ -234,8 +234,8 @@ const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
 function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function fmt(s){if(!isFinite(s))return '00:00';s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
-const ICON_PLAY='<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>';
-const ICON_PAUSE='<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>';
+const ICON_PLAY='<svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>';
+const ICON_PAUSE='<svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
 const SRCNAME={qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'};
 
 /* ---------- 歌单存储（与原站同格式，可互相导入导出） ---------- */
