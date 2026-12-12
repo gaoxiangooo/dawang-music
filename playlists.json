@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-12T16:01:40.148Z",
+  "savedAt": "2026-12-12T16:01:47.877Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -336,30 +336,6 @@
       "songid": "004HdPmN0HZipA",
       "songMid": "004HdPmN0HZipA",
       "keyword": "因为爱情",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-004NFs8H4V8meS",
-      "source": "qq",
-      "title": "宁夏",
-      "artist": "梁静茹",
-      "album": "",
-      "cover": null,
-      "songid": "004NFs8H4V8meS",
-      "songMid": "004NFs8H4V8meS",
-      "keyword": "宁夏",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-000YU69H3N55rZ",
-      "source": "qq",
-      "title": "梦一场",
-      "artist": "那英",
-      "album": "",
-      "cover": null,
-      "songid": "000YU69H3N55rZ",
-      "songMid": "000YU69H3N55rZ",
-      "keyword": "梦一场",
       "displayIndex": 1
     },
     {
