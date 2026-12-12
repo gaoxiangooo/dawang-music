@@ -469,7 +469,7 @@ function toggleFav(t){if(isFav(t))favorites=favorites.filter(x=>x.uid!==t.uid);e
   saveLib();render();updateFavBtn();toast(isFav(t)?'已收藏':'已取消收藏');}
 function toggleFavCurrent(){if(current)toggleFav(current);}
 function updateFavBtn(){$('favbtn').textContent=current&&isFav(current)?'♡':'♡';
-  $('favbtn').className='iconbtn'+(current&&isFav(current)?' fav':'');$('favbtn').textContent='♡';}
+  $('favbtn').className='iconbtn'+(current&&isFav(current)?' fav':'');$('favbtn').textContent=(current&&isFav(current))?'♥':'♡';}
 function newPlaylist(){const name=prompt('歌单名字');if(!name)return;
   playlists.push({id:'pl-'+Date.now(),name,tracks:[]});saveLib();render();toast('已新建歌单「'+name+'」');}
 function addToPlaylist(t){
@@ -507,7 +507,7 @@ function render(){
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
       +'<td>'+esc(t.artist)+'</td><td>'+esc(t.album||'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
-      +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+'♡'+'</button>'
+      +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+(isFav(t)?'♥':'♡')+'</button>'
       +'<button class="iconbtn" title="加入歌单" onclick="addToPlaylist(currentList()['+i+'])">＋</button>'
       +'</td></tr>';
   }).join('');
