@@ -133,6 +133,9 @@ input[type=range]{accent-color:#31c27c}
   </table>
   <div class="empty" id="empty" style="display:none"></div>
 </main>
+<div id="lyricbox" style="display:none;position:fixed;left:0;right:0;bottom:76px;max-height:52vh;overflow-y:auto;background:rgba(250,250,250,.97);border-top:1px solid #eee;text-align:center;padding:18px 12px;z-index:5">
+  <div id="lyriclines" style="color:#a6a6a6;font-size:15px;line-height:2.2"></div>
+</div>
 <div id="player">
   <img id="cover" alt="">
   <div id="pinfo"><div id="ptitle">未播放</div><div id="partist">搜索并点击一首歌</div></div>
@@ -151,6 +154,7 @@ input[type=range]{accent-color:#31c27c}
   <button class="modebtn" id="mode-shuffle" onclick="setMode('shuffle')">🔀 列表随机</button>
   <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏"></button>
   <button class="iconbtn" onclick="downloadCurrent()" title="下载">⬇</button>
+  <button class="modebtn" id="lyricbtn" onclick="toggleLyrics()">词</button>
   <input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,#31c27c '+this.value+'%,#e3e3e3 '+this.value+'%)'" style="width:80px;background:linear-gradient(to right,#31c27c 100%,#e3e3e3 100%)">
 </div>
 <div id="toast"></div>
@@ -399,7 +403,7 @@ async function ensureUrl(t){
     const r=await fetch('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));
     const d=await r.json();
     t.audioUrl=d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url||t.audioUrl;
-    t.cover=d.album_pic||d.singer_pic||t.cover;t.album=d.album_name||t.album;
+    t.cover=d.album_pic||d.singer_pic||t.cover;t.album=d.album_name||t.album;t.lyricLrc=d.song_lyric||'';
     if(d.song_play_url_sq||d.song_play_url_pq)t.quality={label:(((d.song_filename_sq||d.song_filename_pq||'').match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
   }else if(t.source==='kuwo'){
     const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&n='+(t.displayIndex||1)+'&br=1');
@@ -426,7 +430,7 @@ async function playTrack(t,list,idx){
   try{await ensureUrl(t);}catch(e){}
   if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playbtn').textContent='▶';return;}
   $('cover').src=t.cover||'';$('ptitle').innerHTML=esc(t.title)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();
-  audio.src=t.audioUrl;audio.play().catch(()=>toast('播放失败，可能是链接过期'));
+  loadLyrics(t);audio.src=t.audioUrl;audio.play().catch(()=>toast('播放失败，可能是链接过期'));
 }
 function togglePlay(){if(!current){if(results.length)playTrack(results[0],results,0);return;}
   if(audio.paused)audio.play();else audio.pause();}
@@ -461,8 +465,36 @@ audio.addEventListener('play',()=>$('playbtn').textContent='⏸');
 audio.addEventListener('pause',()=>$('playbtn').textContent='▶');
 audio.addEventListener('ended',()=>next(false));
 audio.addEventListener('timeupdate',()=>{$('cur').textContent=fmt(audio.currentTime);
-  if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#31c27c '+pc+'%,#e3e3e3 '+pc+'%)';}});
+  syncLyrics();if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#31c27c '+pc+'%,#e3e3e3 '+pc+'%)';}});
 audio.addEventListener('loadedmetadata',()=>$('dur').textContent=fmt(audio.duration));
+
+
+/* ---------- 歌词 ---------- */
+let lyricData=[],lyricOn=false,lyricIdx=-1;
+function parseLrc(txt){const out=[];(txt||'').split(/\n/).forEach(line=>{
+  const tags=[...line.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];
+  const text=line.replace(/\[[^\]]*\]/g,'').trim();
+  tags.forEach(m=>out.push({t:+m[1]*60+ +m[2],text}));});
+  return out.sort((a,b)=>a.t-b.t);}
+async function loadLyrics(t){
+  lyricData=[];lyricIdx=-1;$('lyriclines').innerHTML='<div>歌词加载中…</div>';
+  try{
+    if(t.source==='netease'&&t.songid&&!t.lyricLrc){
+      const r=await fetch('https://api.qijieya.cn/meting/?server=netease&type=lrc&id='+encodeURIComponent(t.songid));
+      t.lyricLrc=await r.text();}
+  }catch(e){}
+  lyricData=parseLrc(t.lyricLrc);
+  $('lyriclines').innerHTML=lyricData.length?lyricData.map((l,i)=>'<div id="ly-'+i+'">'+esc(l.text||' ')+'</div>').join(''):'<div>暂无歌词</div>';
+}
+function toggleLyrics(){lyricOn=!lyricOn;$('lyricbox').style.display=lyricOn?'block':'none';
+  $('lyricbtn').classList.toggle('on',lyricOn);}
+function syncLyrics(){if(!lyricOn||!lyricData.length)return;
+  let i=lyricData.findIndex(l=>l.t>audio.currentTime)-1;if(i<-1)i=lyricData.length-1;
+  if(i===lyricIdx)return;
+  if(lyricIdx>=0&&$('ly-'+lyricIdx)){$('ly-'+lyricIdx).style.color='';$('ly-'+lyricIdx).style.fontWeight='';$('ly-'+lyricIdx).style.fontSize='';}
+  lyricIdx=i;
+  if(i>=0&&$('ly-'+i)){$('ly-'+i).style.color='#31c27c';$('ly-'+i).style.fontWeight='bold';$('ly-'+i).style.fontSize='18px';
+    $('ly-'+i).scrollIntoView({block:'center',behavior:'smooth'});}}
 
 /* ---------- 收藏与歌单 ---------- */
 function isFav(t){return favorites.some(x=>x.uid===t.uid);}
