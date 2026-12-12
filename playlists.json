@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-12T15:59:08.361Z",
+  "savedAt": "2026-12-12T16:00:00.263Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -139,8 +139,8 @@
       "source": "qq",
       "title": "此去半生 (青衣戏腔版)",
       "artist": "京剧·吴昊",
-      "album": "",
-      "cover": null,
+      "album": "此去半生",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000eyjQF0Kaube_5.jpg",
       "songid": "0037R9rC3J6T2x",
       "songMid": "0037R9rC3J6T2x",
       "keyword": "此去半生 - 青衣戏腔版 昊轩京剧-吴昊",
@@ -159,24 +159,12 @@
       "displayIndex": 1
     },
     {
-      "uid": "qq-002bChfZ1sw9ed",
-      "source": "qq",
-      "title": "挪威的森林",
-      "artist": "伍佰",
-      "album": "",
-      "cover": null,
-      "songid": "002bChfZ1sw9ed",
-      "songMid": "002bChfZ1sw9ed",
-      "keyword": "挪威的森林 Wu Bai",
-      "displayIndex": 1
-    },
-    {
       "uid": "qq-003n7rSV0G3pG5",
       "source": "qq",
       "title": "末班车 (DJ Du remix)",
       "artist": "DJ Du",
-      "album": "",
-      "cover": null,
+      "album": "车载音乐 DJ 专属对白 6",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002VkPez2bGiVU_8.jpg",
       "songid": "003n7rSV0G3pG5",
       "songMid": "003n7rSV0G3pG5",
       "keyword": "末班车 - DJ Du remix DJ Du",
