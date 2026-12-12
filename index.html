@@ -448,24 +448,23 @@ function setMode(m){if(mode===m)m='none';mode=m;['list','one','shuffle'].forEach
 function seekTo(v){if(audio.duration)audio.currentTime=audio.duration*v/100;}
 async function downloadCurrent(){
   if(!current||!current.audioUrl){toast('先播放一首歌再下载');return;}
-  if(nasDir&&await nasPermission(true)){
-    try{
-      toast('正在下载到 NAS…');
-      let r;try{r=await fetch(current.audioUrl);if(!r.ok)throw new Error('HTTP '+r.status);}
-      catch(e1){try{r=await fetch('https://corsproxy.io/?url='+encodeURIComponent(current.audioUrl));
-        if(!r.ok)throw new Error('HTTP '+r.status);}
-        catch(e2){r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(current.audioUrl));
-        if(!r.ok)throw new Error('HTTP '+r.status);}}
-      const blob=await r.blob();
-      const ext=(current.audioUrl.split('?')[0].match(/\.(\w+)$/)||[])[1]||'mp3';
-      const name=(current.artist+' - '+current.title).replace(/[\\/:*?"<>|]/g,'_')+'.'+ext;
-      await writeNasFile(name,blob);
-      toast('已存到 NAS：'+name);return;
-    }catch(e){toast('直存 NAS 没成功，改用浏览器下载，下载完把文件挪到 NAS 即可');}
+  const ext=(current.audioUrl.split('?')[0].match(/\.(\w+)$/)||[])[1]||'mp3';
+  const name=(current.artist+' - '+current.title).replace(/[\\/:*?"<>|]/g,'_')+'.'+ext;
+  toast('正在下载…');
+  const urls=[current.audioUrl,
+    'https://corsproxy.io/?url='+encodeURIComponent(current.audioUrl),
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(current.audioUrl)];
+  for(const u of urls){
+    try{const r=await fetch(u);if(!r.ok)continue;const blob=await r.blob();
+      if(blob.size<10000)continue;
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      toast('已开始下载：'+name);return;}catch(e){}
   }
   const a=document.createElement('a');a.href=current.audioUrl;a.target='_blank';a.rel='noopener';
-  a.download=(current.artist+' - '+current.title).replace(/[\\/:*?"<>|]/g,'_');
   document.body.appendChild(a);a.click();a.remove();
+  toast('已打开音频页，在新页面按 Ctrl+S 保存');
 }
 audio.addEventListener('play',()=>$('playbtn').textContent='⏸');
 audio.addEventListener('pause',()=>$('playbtn').textContent='▶');
