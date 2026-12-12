@@ -139,8 +139,8 @@ select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255
 #vol::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#31c27c;cursor:pointer}
 #seek{-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:rgba(255,255,255,.35);outline:none;flex:1}
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;cursor:pointer}
-.modebtn{background:none;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.85);border-radius:999px;padding:5px 12px;cursor:pointer}
-.modebtn.on{color:#2fd08c;border-color:#2fd08c}
+.modebtn{background:none;border:none;color:rgba(255,255,255,.85);border-radius:999px;padding:5px 12px;cursor:pointer}
+.modebtn.on svg{stroke:#2fd08c}.modebtn{opacity:.75}.modebtn.on{opacity:1}
 </style>
 </head>
 <body>
@@ -223,9 +223,9 @@ select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255
     <span id="dur">00:00</span>
   </div>
   <div id="modesrow" style="display:contents">
-  <button class="modebtn" id="mode-list" onclick="setMode('list')">🔁 列表循环</button>
-  <button class="modebtn" id="mode-one" onclick="setMode('one')">🔂 单曲循环</button>
-  <button class="modebtn" id="mode-shuffle" onclick="setMode('shuffle')">🔀 列表随机</button>
+  <button class="modebtn" id="mode-list" onclick="setMode('list')" title="列表循环"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M17 2l3 3-3 3"/><path d="M3 11v-1a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v1a4 4 0 0 1-4 4H4"/></svg></button>
+  <button class="modebtn" id="mode-one" onclick="setMode('one')" title="单曲循环"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M17 2l3 3-3 3"/><path d="M3 11v-1a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v1a4 4 0 0 1-4 4H4"/><text x="12" y="15" font-size="8" fill="#fff" stroke="none" text-anchor="middle">1</text></svg></button>
+  <button class="modebtn" id="mode-shuffle" onclick="setMode('shuffle')" title="列表随机"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h4l10 12h4"/><path d="M18 15l3 3-3 3"/><path d="M3 18h4l2.5-3"/><path d="M14.5 9L17 6h4"/><path d="M18 3l3 3-3 3"/></svg></button>
   <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏"></button>
   <button class="iconbtn" onclick="downloadCurrent()" title="下载"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.85)"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2zM5 19h14v2H5z"/></svg></button>
   <button class="modebtn" id="lyricbtn" onclick="toggleLyrics()">词</button>
