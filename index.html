@@ -213,6 +213,8 @@ main{padding:4px 7% 120px!important}header{padding:10px 24px!important}table{wid
 main{padding-bottom:160px!important}
 #lyriclines{position:relative;height:297px;padding:132px 0;box-sizing:border-box}
 #lyricmeta{line-height:1.9!important;margin-top:6px}#lyriclines{margin-top:2px}
+#lyricbox{top:70px!important;bottom:90px!important}
+#lyricmeta{line-height:1.65!important}
 </style>
 </head>
 <body>
@@ -645,7 +647,7 @@ audio.addEventListener('play',()=>$('playicon').className='qqicon qi-pause');
 audio.addEventListener('pause',()=>$('playicon').className='qqicon qi-play');
 audio.addEventListener('ended',()=>next(false));
 audio.addEventListener('timeupdate',()=>{$('cur').textContent=fmt(audio.currentTime);
-  syncLyrics();if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#31c27c '+pc+'%,#e3e3e3 '+pc+'%)';}});
+  syncLyrics();if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#fff '+pc+'%,rgba(255,255,255,.35) '+pc+'%)';}});
 audio.addEventListener('loadedmetadata',()=>$('dur').textContent=fmt(audio.duration));
 
 
@@ -673,7 +675,7 @@ function syncLyrics(){if(!lyricOn||!lyricData.length)return;
   if(i===lyricIdx)return;
   lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(e){e.style.color='';e.style.opacity='';}});
   lyricIdx=i;
-  lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(!e)return;const d=k-i;e.style.opacity=d<0?Math.max(.25,1+d*.22):Math.max(.45,1-d*.1);if(d===-1)e.style.color='rgba(49,194,124,.55)';if(d===-2)e.style.color='rgba(49,194,124,.3)';});if(i>=0&&$('ly-'+i)){$('ly-'+i).style.color='#31c27c';$('ly-'+i).style.opacity='1';
+  lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(!e)return;const d=k-i;e.style.opacity=d<0?Math.max(.25,1+d*.22):Math.max(.45,1-d*.1);if(d===-1)e.style.color='rgba(49,194,124,.55)';if(d===-2)e.style.color='rgba(49,194,124,.3)';});if(i>=0&&$('ly-'+i)){$('ly-'+i).style.color='#fff';$('ly-'+i).style.opacity='1';
     const box=$('lyriclines'),el=$('ly-'+i);box.scrollTo({top:el.offsetTop-box.clientHeight/2+el.offsetHeight/2,behavior:'smooth'});}}
 
 /* ---------- 收藏与歌单 ---------- */
