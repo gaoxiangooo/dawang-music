@@ -35,8 +35,12 @@ tr.playing td{color:#31c27c}
 td.title{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;margin-left:8px;vertical-align:1px}
 .tag.src{background:#eef7f1;color:#31c27c}
-.tag.lossless{background:#fff3e0;color:#e65100}
-.tag.k{background:#f0f0f0;color:#888}
+.tag.src-qq{background:rgba(77,208,225,.15);color:#0097a7}
+.tag.src-netease{background:rgba(255,107,107,.13);color:#e53935}
+.tag.src-kuwo{background:rgba(186,104,200,.13);color:#8e24aa}
+.tag.src-joox{background:rgba(101,247,196,.18);color:#00897b}
+.tag.lossless{background:#0d523c;color:#a4ffe0;border:1px solid rgba(164,255,224,.6);border-radius:999px;padding:1px 8px}
+.tag.k{background:#f0f0f0;color:#888;border-radius:999px;padding:1px 8px}
 .iconbtn{background:none;border:none;cursor:pointer;font-size:16px;color:#bbb;padding:2px 6px}
 .iconbtn:hover{color:#31c27c}
 .iconbtn.fav{color:#f44336}
@@ -233,11 +237,40 @@ async function doSearch(){
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i])results.push(a[i]);});
   tab='results';syncTabs();render();
   $('status').textContent='共 '+results.length+' 首（'+all.map((a,i)=>a.length).join('/')+'）';
+  enrichQuality(results);
+}
+
+
+/* 搜索后逐首查音质，在歌名后标注无损/320K */
+async function enrichQuality(list){
+  const jobs=list.filter(t=>!t.quality);
+  let i=0;
+  async function worker(){
+    while(i<jobs.length){
+      const t=jobs[i++];
+      try{
+        if(t.source==='qq'){
+          const r=await fetch('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));
+          const d=await r.json();
+          if(d.song_play_url_sq||d.song_play_url_pq)t.quality={label:'LOSSLESS',cls:'lossless'};
+          else if(d.song_play_url_hq)t.quality={label:'320K',cls:'k'};
+          else if(d.song_play_url_standard)t.quality={label:'128K',cls:'k'};
+          t.audioUrl=t.audioUrl||d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url;
+          t.cover=t.cover||d.album_pic||d.singer_pic;t.album=t.album||d.album_name||'';
+          if(t.audioUrl)t.detailsLoaded=true;
+        }else if(t.audioUrl){
+          t.quality=qualityFromUrl(t.audioUrl);
+        }
+      }catch(e){}
+      if(tab==='results')render();
+    }
+  }
+  await Promise.all([worker(),worker(),worker(),worker(),worker()]);
 }
 
 /* ---------- 取播放直链 ---------- */
 function qualityFromUrl(u){if(!u)return null;const m=u.split('?')[0].match(/\.(\w+)$/);
-  if(m&&['flac','wav','ape','alac','aiff'].includes(m[1].toLowerCase()))return{label:'无损',cls:'lossless'};
+  if(m&&['flac','wav','ape','alac','aiff'].includes(m[1].toLowerCase()))return{label:'LOSSLESS',cls:'lossless'};
   return{label:'320K',cls:'k'};}
 async function ensureUrl(t){
   if(t.audioUrl&&t.detailsLoaded)return;
@@ -246,7 +279,7 @@ async function ensureUrl(t){
     const d=await r.json();
     t.audioUrl=d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url||t.audioUrl;
     t.cover=d.album_pic||d.singer_pic||t.cover;t.album=d.album_name||t.album;
-    if(d.song_play_url_sq||d.song_play_url_pq)t.quality={label:'无损',cls:'lossless'};
+    if(d.song_play_url_sq||d.song_play_url_pq)t.quality={label:'LOSSLESS',cls:'lossless'};
   }else if(t.source==='kuwo'){
     const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&n='+(t.displayIndex||1)+'&br=1');
     const j=await r.json();const d=j.data||{};
@@ -256,7 +289,7 @@ async function ensureUrl(t){
     const j=await r.json();const links=(j.data&&j.data['播放链接'])||{};
     const order=['Atmos全景声','无损FLAC','Hi-Res无损','母带无损','OGG 320','MP3 320','AAC 192','OGG 192','MP3 128'];
     for(const name of order){if(links[name]){t.audioUrl=links[name];
-      if(/无损|母带|hi-res|atmos/i.test(name))t.quality={label:'无损',cls:'lossless'};break;}}
+      if(/无损|母带|hi-res|atmos/i.test(name))t.quality={label:'LOSSLESS',cls:'lossless'};break;}}
   }else if(t.source==='netease'){
     if(!t.audioUrl&&t.songid)t.audioUrl='https://api.qijieya.cn/meting/?server=netease&type=url&id='+encodeURIComponent(t.songid);
   }
@@ -350,7 +383,7 @@ function render(){
     const q=t.quality?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
-      +'<td class="title">'+esc(t.title)+'<span class="tag src">'+SRCNAME[t.source]+'</span>'+q+'</td>'
+      +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
       +'<td>'+esc(t.artist)+'</td><td>'+esc(t.album||'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
       +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+(isFav(t)?'♥':'♡')+'</button>'
