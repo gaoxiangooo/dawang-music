@@ -245,9 +245,9 @@ body{margin:0;border:none;border-radius:0}
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
     <button class="btn" id="nasbtn" onclick="setupNas()">♡ 同步至NAS</button>
-    <button class="btn" id="ghbtn" onclick="setupGithub()">⊞ 手动同步GitHub</button>
-    <button class="btn" onclick="exportData()">⇩ 导出歌单</button>
-    <button class="btn" onclick="document.getElementById('importfile').click()">⇧ 导入歌单</button>
+    <button class="btn" id="ghbtn" onclick="setupGithub()">♡ 手动同步GitHub</button>
+    <button class="btn" onclick="exportData()">♡ 导出歌单</button>
+    <button class="btn" onclick="document.getElementById('importfile').click()">♡ 导入歌单</button>
     </div>
     <input type="file" id="importfile" accept=".json" style="display:none" onchange="importData(this)">
   </div>
@@ -703,7 +703,7 @@ function render(){
       if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
     const q=t.quality?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
-      +'<td>'+(i+1)+'</td>'
+      +'<td><input type="checkbox" onclick="event.stopPropagation()"> '+(i+1)+'</td>'
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
       +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:#31c27c" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
