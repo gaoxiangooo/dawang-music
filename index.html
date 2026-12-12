@@ -206,8 +206,8 @@ select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255
   <div class="toolbar"><div class="trow"><span id="status">搜一首歌试试</span> <button class="btn" id="prevpage" onclick="prevPage()">上一页</button> <span id="pageinfo"></span> <button class="btn" id="nextpage" onclick="nextPage()">下一页</button></div></div>
   <div class="empty" id="empty" style="display:none"></div>
 </main>
-<div id="lyricbox" style="display:none;position:fixed;right:16px;width:min(430px,92vw);bottom:84px;max-height:58vh;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow-y:auto;background:rgba(250,250,250,.97);border-top:1px solid #eee;text-align:center;padding:18px 12px;z-index:5">
-  <div id="lyriclines" style="color:#a6a6a6;font-size:15px;line-height:2.2"></div>
+<div id="lyricbox" style="display:block;position:fixed;right:16px;width:min(430px,92vw);bottom:84px;max-height:58vh;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow-y:auto;background:transparent;border:none;box-shadow:none;text-align:center;padding:18px 12px;z-index:5">
+  <div id="lyricmeta" style="text-align:center;color:rgba(255,255,255,.8);font-size:15px;line-height:2"></div><div id="lyriclines" style="color:rgba(255,255,255,.85);font-size:15px;line-height:2.2"></div>
 </div>
 <div id="player">
   <img id="cover" alt="">
@@ -228,7 +228,6 @@ select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255
   <button class="modebtn" id="mode-shuffle" onclick="setMode('shuffle')" title="列表随机"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h4l10 12h4"/><path d="M18 15l3 3-3 3"/><path d="M3 18h4l2.5-3"/><path d="M14.5 9L17 6h4"/><path d="M18 3l3 3-3 3"/></svg></button>
   <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏"></button>
   <button class="iconbtn" onclick="downloadCurrent()" title="下载"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.85)"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2zM5 19h14v2H5z"/></svg></button>
-  <button class="modebtn" id="lyricbtn" onclick="toggleLyrics()">词</button>
   </div>
   <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,#fff '+this.value+'%,rgba(255,255,255,.35) '+this.value+'%)'" style="width:80px;background:linear-gradient(to right,#fff 100%,rgba(255,255,255,.35) 100%)">
 </div>
@@ -580,7 +579,7 @@ audio.addEventListener('loadedmetadata',()=>$('dur').textContent=fmt(audio.durat
 
 
 /* ---------- 歌词 ---------- */
-let lyricData=[],lyricOn=false,lyricIdx=-1;
+let lyricData=[],lyricOn=true,lyricIdx=-1;
 function parseLrc(txt){const out=[];(txt||'').split(/\n/).forEach(line=>{
   const tags=[...line.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];
   const text=line.replace(/\[[^\]]*\]/g,'').trim();
@@ -594,10 +593,10 @@ async function loadLyrics(t){
       t.lyricLrc=await r.text();}
   }catch(e){}
   lyricData=parseLrc(t.lyricLrc);
-  $('lyriclines').innerHTML=lyricData.length?lyricData.map((l,i)=>'<div id="ly-'+i+'">'+esc(l.text||' ')+'</div>').join(''):'<div>暂无歌词</div>';
+  $('lyricmeta').innerHTML=lyricData.length?'':'<img src="'+(t.cover||'')+'" style="width:210px;height:210px;object-fit:cover"><div>歌曲名：'+esc(t.title)+'</div><div>歌手：'+esc(t.artist)+'</div><div>专辑：'+esc(t.album||'')+'</div>';
+  $('lyriclines').innerHTML=lyricData.length?lyricData.map((l,i)=>'<div id="ly-'+i+'">'+esc(l.text||' ')+'</div>').join(''):'';
 }
-function toggleLyrics(){lyricOn=!lyricOn;$('lyricbox').style.display=lyricOn?'block':'none';
-  $('lyricbtn').classList.toggle('on',lyricOn);}
+
 function syncLyrics(){if(!lyricOn||!lyricData.length)return;
   let i=lyricData.findIndex(l=>l.t>audio.currentTime)-1;if(i<-1)i=lyricData.length-1;
   if(i===lyricIdx)return;
