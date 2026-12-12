@@ -218,8 +218,10 @@ main{padding-bottom:160px!important}
 #lyriclines{line-height:33px!important;font-size:15px!important}
 #lyricbox{right:4%!important;width:28%!important}
 main{padding-left:7%!important}table{width:62%!important}#lyricbox{right:7%!important;width:24%!important}
-tr.playing td,tr.playing td a{color:#fff!important;text-shadow:0 0 6px rgba(255,255,255,.7)}
+tr.playing td,tr.playing td a{color:#fff!important;text-shadow:0 0 10px rgba(255,255,255,1);font-weight:bold}
 body::before{z-index:0!important}header,main,#player{position:relative;z-index:1}#player{position:fixed}main{padding-left:7.5%!important}table{width:61%!important}#lyricbox{right:7%!important;width:23%!important;top:110px!important}
+#lyricbox{overflow:visible!important}
+#lyriclines div{transition:color .6s,opacity .6s}
 </style>
 </head>
 <body>
@@ -681,7 +683,7 @@ function syncLyrics(){if(!lyricOn||!lyricData.length)return;
   lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(e){e.style.color='';e.style.opacity='';}});
   lyricIdx=i;
   lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(!e)return;const d=k-i;e.style.opacity=d<0?Math.max(.25,1+d*.22):Math.max(.45,1-d*.1);if(d===-1)e.style.color='rgba(49,194,124,.55)';if(d===-2)e.style.color='rgba(49,194,124,.3)';});if(i>=0&&$('ly-'+i)){$('ly-'+i).style.color='#fff';$('ly-'+i).style.opacity='1';$('ly-'+i).style.textShadow='0 0 8px rgba(255,255,255,.8)';
-    const box=$('lyriclines'),el=$('ly-'+i);box.scrollTo({top:el.offsetTop-box.clientHeight/2+el.offsetHeight/2,behavior:'smooth'});}}
+    const box=$('lyriclines'),el=$('ly-'+i);box.scrollTo({top:el.offsetTop-66,behavior:'smooth'});}}
 
 /* ---------- 收藏与歌单 ---------- */
 function isFav(t){return favorites.some(x=>x.uid===t.uid);}
@@ -732,7 +734,7 @@ function render(){
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
-      +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:#31c27c;text-decoration:none" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td>'
+      +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:#fff;text-decoration:none;text-shadow:0 0 6px rgba(255,255,255,.6)" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
       +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+heartSvg(isFav(t))+'</button>'
       +'<button class="iconbtn" title="加入歌单" onclick="addToPlaylist(currentList()['+i+'])">＋</button>'
