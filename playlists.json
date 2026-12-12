@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-12T16:00:00.263Z",
+  "savedAt": "2026-12-12T16:00:24.276Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -171,24 +171,12 @@
       "displayIndex": 1
     },
     {
-      "uid": "qq-001YvIdG3Cj40c",
-      "source": "qq",
-      "title": "Pacific Rim (feat. Tom Morello)",
-      "artist": "Ramin Djawadi",
-      "album": "",
-      "cover": null,
-      "songid": "001YvIdG3Cj40c",
-      "songMid": "001YvIdG3Cj40c",
-      "keyword": "Pacific Rim (feat. Tom Morello) Ramin Djawadi",
-      "displayIndex": 1
-    },
-    {
       "uid": "qq-003BIyA14TxbEW",
       "source": "qq",
       "title": "Star Sky",
       "artist": "Two Steps From Hell",
-      "album": "",
-      "cover": null,
+      "album": "Battlecry",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002hKKCC1LSc8y_5.jpg",
       "songid": "003BIyA14TxbEW",
       "songMid": "003BIyA14TxbEW",
       "keyword": "Star Sky Two Steps from Hell",
