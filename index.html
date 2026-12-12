@@ -98,6 +98,40 @@ body{padding-bottom:172px}
 #toast{bottom:182px;max-width:90vw;text-align:center}
 }
 .toolbar{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.trow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* QQ音乐播放页风格：深色模糊背景+白色细线图标 */
+body{background:#2e3a36;color:#f5f5f5}
+body::before{content:'';position:fixed;inset:-60px;background:var(--bgimg,linear-gradient(135deg,#3f5a52,#55553f,#5c4f3d)) center/cover;filter:blur(70px) brightness(.65);z-index:-1}
+header{background:transparent;border-bottom:none}
+.logo{color:rgba(255,255,255,.85)}
+.searchbox input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff}
+.searchbox input::placeholder{color:rgba(255,255,255,.5)}
+.sources{color:rgba(255,255,255,.75)}
+.tabs{border-bottom:1px solid rgba(255,255,255,.15)}
+.tabs button{color:rgba(255,255,255,.8)}
+.tabs button.active{color:#2fd08c;border-bottom-color:#2fd08c}
+.toolbar{color:rgba(255,255,255,.65)}
+.btn{background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:4px;color:#fff;padding:8px 20px;font-size:15px}
+.btn:hover{border-color:rgba(255,255,255,.6);color:#fff}
+th{color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.12)}
+td{border-bottom:1px solid rgba(255,255,255,.07);padding:16px 8px}
+tr.song:hover td{background:rgba(255,255,255,.06)}
+tr.playing td{color:#2fd08c}
+.tag.src{background:none;border:1px solid #2fd08c;color:#2fd08c}
+.tag.lossless,.tag.k{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.75)}
+.iconbtn{color:rgba(255,255,255,.6)}
+#player{background:transparent;border-top:none;backdrop-filter:blur(20px);padding:16px 40px}
+#cover{border-radius:0}
+#partist{color:rgba(255,255,255,.65)}
+.controls{gap:28px}
+.controls button{color:#fff;font-size:24px}
+.controls button:hover{color:#2fd08c}
+#playbtn{background:none;width:auto;height:auto}
+#playbtn:hover{background:none;color:#2fd08c}
+.progress{color:rgba(255,255,255,.75)}
+input[type=range]{accent-color:#fff}
+.empty{color:rgba(255,255,255,.5)}
+select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:6px}
 </style>
 </head>
 <body>
@@ -453,7 +487,7 @@ async function ensureUrl(t){
     const r=await fetch('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));
     const d=await r.json();
     t.audioUrl=d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url||t.audioUrl;
-    t.cover=d.album_pic||d.singer_pic||t.cover;t.album=d.album_name||t.album;t.lyricLrc=d.song_lyric||'';
+    t.cover=d.album_pic||d.singer_pic||t.cover;if(t.cover)document.body.style.setProperty('--bgimg','url('+t.cover+')');t.album=d.album_name||t.album;t.lyricLrc=d.song_lyric||'';
     if(d.song_play_url_sq||d.song_play_url_pq)t.quality={label:(((d.song_filename_sq||d.song_filename_pq||'').match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
     else if(d.song_play_url_hq)t.quality={label:'320K',cls:'k'};
     else if(d.song_play_url_standard)t.quality={label:'128K',cls:'k'};
