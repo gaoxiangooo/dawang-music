@@ -150,7 +150,7 @@ body{padding-bottom:172px}
     <span class="sp"></span>
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
-    <button class="btn" id="nasbtn" onclick="setupNas()">设置NAS文件夹</button>
+    <button class="btn" id="nasbtn" onclick="setupNas()">同步至NAS</button>
     <button class="btn" id="ghbtn" onclick="setupGithub()">GitHub同步</button>
     <button class="btn" onclick="exportData()">导出歌单</button>
     <button class="btn" onclick="document.getElementById('importfile').click()">导入歌单</button>
@@ -247,12 +247,12 @@ async function nasPermission(write,ask){
   if(!ask)return false;
   try{return await nasDir.requestPermission(opt)==='granted';}catch(e){return false;}
 }
-async function setupNas(){
+async function setupNas(){if(nasDir){await backupToNas(true);return;}
   if(!window.showDirectoryPicker){toast('这个浏览器不支持选文件夹，请用 Chrome');return;}
   try{
     nasDir=await showDirectoryPicker({mode:'readwrite'});
     await idbSet('nasDir',nasDir);
-    $('nasbtn').textContent='NAS：'+nasDir.name;
+    $('nasbtn').textContent='同步至NAS';
     toast('已设置 NAS 文件夹：'+nasDir.name);
     backupToNas(true);
   }catch(e){ if(e.name!=='AbortError')toast('设置失败：'+e.message); }
@@ -273,7 +273,7 @@ async function backupToNas(manual){
   }catch(e){if(manual)toast('备份到 NAS 失败：'+e.message);}
 }
 async function restoreNas(){
-  try{const h=await idbGet('nasDir');if(h){nasDir=h;$('nasbtn').textContent='NAS：'+h.name;}}catch(e){}
+  try{const h=await idbGet('nasDir');if(h){nasDir=h;$('nasbtn').textContent='同步至NAS';}}catch(e){}
 }
 
 
