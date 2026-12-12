@@ -211,6 +211,8 @@ td{padding:10px 8px!important}th{padding:6px 8px!important}main{padding-top:8px!
 #player{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 main{padding:4px 7% 120px!important}header{padding:10px 24px!important}table{width:68%!important}td{padding:8px!important}.tabs button{padding:6px 2px!important}
 main{padding-bottom:160px!important}
+#lyriclines{position:relative;height:297px;padding:132px 0;box-sizing:content-box}
+#lyricmeta{line-height:1.9!important;margin-top:6px}#lyriclines{margin-top:2px}
 </style>
 </head>
 <body>
@@ -672,7 +674,7 @@ function syncLyrics(){if(!lyricOn||!lyricData.length)return;
   lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(e){e.style.color='';e.style.opacity='';}});
   lyricIdx=i;
   lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(!e)return;const d=k-i;e.style.opacity=d<0?Math.max(.25,1+d*.22):Math.max(.45,1-d*.1);if(d===-1)e.style.color='rgba(49,194,124,.55)';if(d===-2)e.style.color='rgba(49,194,124,.3)';});if(i>=0&&$('ly-'+i)){$('ly-'+i).style.color='#31c27c';$('ly-'+i).style.opacity='1';
-    const box=$('lyriclines'),el=$('ly-'+i);box.scrollTo({top:el.offsetTop-box.clientHeight/2,behavior:'smooth'});}}
+    const box=$('lyriclines'),el=$('ly-'+i);box.scrollTo({top:el.offsetTop-box.clientHeight/2+el.offsetHeight/2,behavior:'smooth'});}}
 
 /* ---------- 收藏与歌单 ---------- */
 function isFav(t){return favorites.some(x=>x.uid===t.uid);}
