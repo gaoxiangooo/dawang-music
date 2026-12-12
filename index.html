@@ -161,6 +161,20 @@ tr.song:hover .iconbtn{opacity:1;border-color:rgba(255,255,255,.35)}
 #seek{width:100%}
 @media(max-width:760px){table{width:100%}#lyricbox{display:none!important}#player{padding:12px 16px 24px}}
 #lyricbox{scrollbar-width:none}#lyricbox::-webkit-scrollbar{display:none}html{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.qqicon{display:inline-block;background-image:url(https://y.gtimg.cn/mediastyle/yqq/img/player.png);background-repeat:no-repeat;opacity:.8}
+button:hover .qqicon{opacity:1}
+.qi-prev{width:19px;height:20px;background-position:0 -30px}
+.qi-play{width:21px;height:29px;background-position:0 0}
+.qi-pause{width:21px;height:29px;background-position:-30px 0}
+.qi-next{width:19px;height:20px;background-position:0 -52px}
+.qi-random{width:25px;height:19px;background-position:0 -74px}
+.qi-like{width:23px;height:21px;background-position:0 -96px}
+.qi-liked{width:23px;height:21px;background-position:-30px -96px;opacity:1}
+.qi-down{width:22px;height:21px;background-position:0 -120px}
+.qi-voice{width:26px;height:21px;background-position:0 -144px}
+.qi-list{width:26px;height:25px;background-position:0 -205px}
+.qi-single{width:26px;height:25px;background-position:0 -232px}
+.qi-order{width:23px;height:20px;background-position:0 -260px}
 </style>
 </head>
 <body>
@@ -232,9 +246,9 @@ tr.song:hover .iconbtn{opacity:1;border-color:rgba(255,255,255,.35)}
 <div id="player">
   <img id="cover" alt="" style="display:none"><div id="pinfo" style="display:none"><div id="ptitle"></div><div id="partist"></div></div>
   <div class="controls">
-    <button onclick="prev()" title="上一首"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6 5h2.5v14H6zM20 5.14v13.72c0 .8-.87 1.3-1.56.88l-8.5-5.86a1.04 1.04 0 0 1 0-1.76l8.5-5.86A1.04 1.04 0 0 1 20 5.14z"/></svg></button>
-    <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg></button>
-    <button onclick="next(true)" title="下一首"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M15.5 5H18v14h-2.5zM4 5.14v13.72c0 .8.87 1.3 1.56.88l8.5-5.86a1.04 1.04 0 0 0 0-1.76l-8.5-5.86A1.04 1.04 0 0 0 4 5.14z"/></svg></button>
+    <button onclick="prev()" title="上一首"><span class="qqicon qi-prev"></span></button>
+    <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><span class="qqicon qi-play" id="playicon"></span></button>
+    <button onclick="next(true)" title="下一首"><span class="qqicon qi-next"></span></button>
   </div>
   <div class="progress">
     <span id="cur">00:00</span>
@@ -242,11 +256,11 @@ tr.song:hover .iconbtn{opacity:1;border-color:rgba(255,255,255,.35)}
     <span id="dur">00:00</span>
   </div>
   <div id="modesrow" style="display:contents">
-  <button class="modebtn" id="modebtn" onclick="cycleMode()" title="播放模式"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M17 2l3 3-3 3"/><path d="M3 11v-1a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v1a4 4 0 0 1-4 4H4"/></svg></button>
-  <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏"></button>
-  <button class="iconbtn" onclick="downloadCurrent()" title="下载"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.85)"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2zM5 19h14v2H5z"/></svg></button>
+  <button class="modebtn" id="modebtn" onclick="cycleMode()" title="播放模式"><span class="qqicon qi-order" id="modeicon"></span></button>
+  <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏"><span class="qqicon qi-like" id="favicon"></span></button>
+  <button class="iconbtn" onclick="downloadCurrent()" title="下载"><span class="qqicon qi-down"></span></button>
   </div>
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,#fff '+this.value+'%,rgba(255,255,255,.35) '+this.value+'%)'" style="width:110px;background:linear-gradient(to right,#fff 100%,rgba(255,255,255,.35) 100%)">
+  <span class="qqicon qi-voice"></span><input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,#fff '+this.value+'%,rgba(255,255,255,.35) '+this.value+'%)'" style="width:110px;background:linear-gradient(to right,#fff 100%,rgba(255,255,255,.35) 100%)">
 </div>
 <div id="toast"></div>
 <audio id="audio"></audio>
@@ -545,9 +559,9 @@ async function ensureUrl(t){
 async function playTrack(t,list,idx){
   queue=list;qIndex=idx;current=t;
   $('ptitle').textContent=t.title;$('partist').textContent=t.artist+' · '+SRCNAME[t.source];
-  $('cover').src=t.cover||'';$('playbtn').innerHTML=ICON_PLAY;render();updateFavBtn();
+  $('cover').src=t.cover||'';$('playicon').className='qqicon qi-play';render();updateFavBtn();
   try{await ensureUrl(t);}catch(e){}
-  if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playbtn').innerHTML=ICON_PLAY;return;}
+  if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playicon').className='qqicon qi-play';return;}
   $('cover').src=t.cover||'';$('ptitle').innerHTML=esc(t.title)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();
   loadLyrics(t);audio.src=t.audioUrl;audio.play().catch(()=>toast('播放失败，可能是链接过期'));
 }
@@ -562,9 +576,9 @@ function next(manual){
   playTrack(queue[i],queue,i);
 }
 function prev(){if(!queue.length)return;let i=qIndex-1;if(i<0)i=queue.length-1;playTrack(queue[i],queue,i);}
-const MODE_ICONS={list:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M17 2l3 3-3 3"/><path d="M3 11v-1a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v1a4 4 0 0 1-4 4H4"/></svg>',one:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"><path d="M17 2l3 3-3 3"/><path d="M3 11v-1a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v1a4 4 0 0 1-4 4H4"/><text x="12" y="15" font-size="8" fill="#fff" stroke="none" text-anchor="middle">1</text></svg>',shuffle:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h4l10 12h4"/><path d="M18 15l3 3-3 3"/><path d="M3 18h4l2.5-3"/><path d="M14.5 9L17 6h4"/><path d="M18 3l3 3-3 3"/></svg>'};
+const MODE_ICONS={none:'qi-order',list:'qi-list',one:'qi-single',shuffle:'qi-random'};
 const MODE_NAME={none:'不循环',list:'列表循环',one:'单曲循环',shuffle:'列表随机'};
-function cycleMode(){const order=['none','list','one','shuffle'];mode=order[(order.indexOf(mode)+1)%4];$('modebtn').innerHTML=MODE_ICONS[mode==='none'?'list':mode];$('modebtn').classList.toggle('on',mode!=='none');$('modebtn').title=MODE_NAME[mode];toast(MODE_NAME[mode]);}
+function cycleMode(){const order=['none','list','one','shuffle'];mode=order[(order.indexOf(mode)+1)%4];$('modeicon').className='qqicon '+MODE_ICONS[mode];$('modebtn').classList.toggle('on',mode!=='none');$('modebtn').title=MODE_NAME[mode];toast(MODE_NAME[mode]);}
   toast('播放模式：'+{list:'列表循环',one:'单曲循环',shuffle:'列表随机',none:'不循环'}[m]);}
 function seekTo(v){if(audio.duration)audio.currentTime=audio.duration*v/100;}
 async function downloadCurrent(){
@@ -589,8 +603,8 @@ async function downloadCurrent(){
     toast('直下失败，已打开音频页，按 Ctrl+S 保存');
   }
 }
-audio.addEventListener('play',()=>$('playbtn').innerHTML=ICON_PAUSE);
-audio.addEventListener('pause',()=>$('playbtn').innerHTML=ICON_PLAY);
+audio.addEventListener('play',()=>$('playicon').className='qqicon qi-pause');
+audio.addEventListener('pause',()=>$('playicon').className='qqicon qi-play');
 audio.addEventListener('ended',()=>next(false));
 audio.addEventListener('timeupdate',()=>{$('cur').textContent=fmt(audio.currentTime);
   syncLyrics();if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#31c27c '+pc+'%,#e3e3e3 '+pc+'%)';}});
@@ -631,7 +645,7 @@ function toggleFav(t){if(isFav(t))favorites=favorites.filter(x=>x.uid!==t.uid);e
 function toggleFavCurrent(){if(current)toggleFav(current);}
 function heartSvg(fav){return '<svg width="18" height="18" viewBox="0 0 24 24" style="display:block"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" '+(fav?'fill="#fa2c55"':'fill="none" stroke="#bdbdbd" stroke-width="1.6"')+'/></svg>';}
 function updateFavBtn(){
-  $('favbtn').className='iconbtn'+(current&&isFav(current)?' fav':'');$('favbtn').innerHTML=heartSvg(current&&isFav(current));}
+  $('favbtn').className='iconbtn'+(current&&isFav(current)?' fav':'');$('favicon').className='qqicon '+((current&&isFav(current))?'qi-liked':'qi-like');}
 function newPlaylist(){const name=prompt('歌单名字');if(!name)return;
   playlists.push({id:'pl-'+Date.now(),name,tracks:[]});saveLib();render();toast('已新建歌单「'+name+'」');}
 function addToPlaylist(t){
