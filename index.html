@@ -409,6 +409,8 @@ async function ensureUrl(t){
     const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&n='+(t.displayIndex||1)+'&br=1');
     const j=await r.json();const d=j.data||{};
     t.audioUrl=d.url||t.audioUrl;t.cover=d.picture||t.cover;t.album=d.album||t.album;
+    if(d.format){const f=String(d.format).toLowerCase();
+      t.quality=['flac','wav','ape','alac','aiff'].includes(f)?{label:f.toUpperCase(),cls:'lossless'}:{label:(d.bitrate?Math.round(d.bitrate/1000)+'K':'320K'),cls:'k'};}
   }else if(t.source==='joox'){
     const r=await fetch('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(t.keyword)+'&n='+(t.jooxIndex||t.displayIndex||1)+'&token='+JOOX_TOKEN+'&br=4');
     const j=await r.json();const links=(j.data&&j.data['播放链接'])||{};
