@@ -2001,6 +2001,18 @@
    "name": "民调局异闻录",
    "tracks": [
     {
+     "uid": "kuwo-MUSIC_640350252",
+     "source": "kuwo",
+     "title": "000民调局异闻录-片花",
+     "artist": "蓝歆阁&喜马拉雅",
+     "album": "民调局异闻录大全集 | 多人有声剧，昊澜领衔",
+     "cover": "https://img3.kuwo.cn/star/albumcover/800/s3s64/95/2411000023.jpg",
+     "songid": "MUSIC_640350252",
+     "keyword": "民调局异闻录大全集",
+     "displayIndex": 275,
+     "kuwoPage": 2
+    },
+    {
      "uid": "kuwo-MUSIC_640348460",
      "source": "kuwo",
      "title": "001民调局异闻录-怪物",
@@ -2037,18 +2049,6 @@
      "kuwoPage": 2
     },
     {
-     "uid": "kuwo-MUSIC_640348335",
-     "source": "kuwo",
-     "title": "005民调局异闻录-一月又一月啊",
-     "artist": "蓝歆阁&喜马拉雅",
-     "album": "民调局异闻录大全集 | 多人有声剧，昊澜领衔",
-     "cover": "https://img1.kuwo.cn/star/albumcover/800/s3s64/95/2411000023.jpg",
-     "songid": "MUSIC_640348335",
-     "keyword": "民调局异闻录大全集",
-     "displayIndex": 243,
-     "kuwoPage": 2
-    },
-    {
      "uid": "kuwo-MUSIC_640350621",
      "source": "kuwo",
      "title": "004民调局异闻录-开天眼了？【越往后越精彩，不要错过】",
@@ -2061,15 +2061,15 @@
      "kuwoPage": 2
     },
     {
-     "uid": "kuwo-MUSIC_640350706",
+     "uid": "kuwo-MUSIC_640348335",
      "source": "kuwo",
-     "title": "008民调局异闻录-这山洞很奇怪啊",
+     "title": "005民调局异闻录-一月又一月啊",
      "artist": "蓝歆阁&喜马拉雅",
      "album": "民调局异闻录大全集 | 多人有声剧，昊澜领衔",
-     "cover": "https://kwimg3.kuwo.cn/star/albumcover/800/s3s64/95/2411000023.jpg",
-     "songid": "MUSIC_640350706",
+     "cover": "https://img1.kuwo.cn/star/albumcover/800/s3s64/95/2411000023.jpg",
+     "songid": "MUSIC_640348335",
      "keyword": "民调局异闻录大全集",
-     "displayIndex": 253,
+     "displayIndex": 243,
      "kuwoPage": 2
     },
     {
@@ -2097,15 +2097,15 @@
      "kuwoPage": 2
     },
     {
-     "uid": "kuwo-MUSIC_640350252",
+     "uid": "kuwo-MUSIC_640350706",
      "source": "kuwo",
-     "title": "000民调局异闻录-片花",
+     "title": "008民调局异闻录-这山洞很奇怪啊",
      "artist": "蓝歆阁&喜马拉雅",
      "album": "民调局异闻录大全集 | 多人有声剧，昊澜领衔",
-     "cover": "https://img3.kuwo.cn/star/albumcover/800/s3s64/95/2411000023.jpg",
-     "songid": "MUSIC_640350252",
+     "cover": "https://kwimg3.kuwo.cn/star/albumcover/800/s3s64/95/2411000023.jpg",
+     "songid": "MUSIC_640350706",
      "keyword": "民调局异闻录大全集",
-     "displayIndex": 275,
+     "displayIndex": 253,
      "kuwoPage": 2
     },
     {
