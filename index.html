@@ -203,10 +203,11 @@ async function idbSet(k,v){const db=await idb();return new Promise((res,rej)=>{
 async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{
   const rq=db.transaction('kv').objectStore('kv').get(k);
   rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);});}
-async function nasPermission(write){
+async function nasPermission(write,ask){
   if(!nasDir)return false;
   const opt={mode:write?'readwrite':'read'};
   if(await nasDir.queryPermission(opt)==='granted')return true;
+  if(!ask)return false;
   try{return await nasDir.requestPermission(opt)==='granted';}catch(e){return false;}
 }
 async function setupNas(){
@@ -225,7 +226,7 @@ async function writeNasFile(name,blob){
 }
 async function backupToNas(manual){
   if(!nasDir)return;
-  if(!await nasPermission(true)){if(manual)toast('没有 NAS 文件夹写入权限');return;}
+  if(!await nasPermission(true,manual)){if(manual)toast('没有 NAS 文件夹写入权限');return;}
   try{
     const payload={version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),
       playlists:playlists.map(p=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)}))};
