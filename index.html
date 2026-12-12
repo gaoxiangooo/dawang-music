@@ -63,7 +63,8 @@ input[type=range]{accent-color:#31c27c}
 #seek::-moz-range-track{height:4px;border-radius:2px;background:#e3e3e3}
 #seek::-moz-range-progress{height:4px;border-radius:2px;background:#31c27c}
 #seek::-moz-range-thumb{width:12px;height:12px;border:none;border-radius:50%;background:#31c27c}
-#modebtn{font-size:13px;border:1px solid #ddd;border-radius:14px;padding:4px 12px}
+.modebtn{font-size:13px;border:1px solid #ddd;border-radius:14px;padding:4px 12px;background:#fff;color:#555;cursor:pointer}
+.modebtn.on{background:#31c27c;border-color:#31c27c;color:#fff}
 #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:9px 20px;border-radius:20px;font-size:13px;display:none;z-index:30}
 @media(max-width:760px){.sources{display:none}#pinfo{min-width:110px}header{gap:14px;padding:12px 14px}main{padding:12px 14px}}
 </style>
@@ -143,7 +144,9 @@ input[type=range]{accent-color:#31c27c}
     <input type="range" id="seek" value="0" min="0" max="100" step="0.1" oninput="seekTo(this.value)">
     <span id="dur">00:00</span>
   </div>
-  <button id="modebtn" onclick="cycleMode()">列表循环</button>
+  <button class="modebtn on" id="mode-list" onclick="setMode('list')">🔁 列表循环</button>
+  <button class="modebtn" id="mode-one" onclick="setMode('one')">🔂 单曲循环</button>
+  <button class="modebtn" id="mode-shuffle" onclick="setMode('shuffle')">🔀 列表随机</button>
   <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏">♡</button>
   <button class="iconbtn" onclick="downloadCurrent()" title="下载">⬇</button>
   <input type="range" id="vol" value="100" min="0" max="100" style="width:80px" oninput="audio.volume=this.value/100">
@@ -432,8 +435,8 @@ function next(manual){
   playTrack(queue[i],queue,i);
 }
 function prev(){if(!queue.length)return;let i=qIndex-1;if(i<0)i=queue.length-1;playTrack(queue[i],queue,i);}
-function cycleMode(){mode=mode==='list'?'one':mode==='one'?'shuffle':'list';
-  $('modebtn').textContent={list:'列表循环',one:'单曲循环',shuffle:'随机播放'}[mode];toast('播放模式：'+$('modebtn').textContent);}
+function setMode(m){mode=m;['list','one','shuffle'].forEach(k=>$('mode-'+k).classList.toggle('on',k===m));
+  toast('播放模式：'+{list:'列表循环',one:'单曲循环',shuffle:'列表随机'}[m]);}
 function seekTo(v){if(audio.duration)audio.currentTime=audio.duration*v/100;}
 async function downloadCurrent(){
   if(!current||!current.audioUrl){toast('先播放一首歌再下载');return;}
