@@ -399,7 +399,7 @@ async function fetchSources(kw,limit){
     await new Promise(r=>setTimeout(r,1200*(a+1)));}return [];};
   const jobs=[];
   if($('src-qq').checked)jobs.push(retry(searchQQ));
-  if($('src-kuwo').checked)jobs.push(retry(searchKuwo));
+  if($('src-kuwo').checked||albumMode)jobs.push(retry(searchKuwo));
   if($('src-netease').checked)jobs.push(retry(searchNetease));
   if($('src-joox').checked)jobs.push(retry(searchJoox));
   return Promise.all(jobs);
@@ -416,7 +416,7 @@ async function doSearch(fromAlbum){albumMode=!!fromAlbum;$('sortbtn').style.disp
   const kw=$('kw').value.trim();if(!kw){toast('先输入歌名或歌手');return;}
   lastKw=kw;curLimit=500;curPage=1;noMore=false;
   $('status').textContent='搜索中…';results=[];
-  const all=await fetchSources(albumMode?kw+' 第':kw,curLimit);
+  const all=await fetchSources(kw,curLimit);
   const max=Math.max(0,...all.map(a=>a.length));
   for(let i=0;i<max;i++)all.forEach(a=>{if(a[i])results.push(a[i]);});
   if(albumMode){const f=results.filter(t=>t.title.includes(kw)||(t.album&&t.album.includes(kw)));if(f.length)results=f;}
