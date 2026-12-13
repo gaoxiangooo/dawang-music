@@ -617,7 +617,7 @@ async function ensureUrl(t){
     else if(d.song_play_url_hq)t.quality={label:'320K',cls:'k'};
     else if(d.song_play_url_standard)t.quality={label:'128K',cls:'k'};
   }else if(t.source==='kuwo'){
-    const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br='+( /iPhone|iPad/.test(navigator.userAgent)?2:1)+');
+    const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br='+( /iPhone|iPad/.test(navigator.userAgent)?2:1));
     const j=await r.json();const d=j.data||{};
     t.audioUrl=d.url||t.audioUrl;t.cover=d.picture||t.cover;t.album=d.album||t.album;
     if(d.format){const f=String(d.format).toLowerCase();
