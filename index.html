@@ -566,7 +566,7 @@ async function doSearch(){
   $('status').textContent='搜索中…';results=[];
   const all=await fetchSources(kw,curLimit);
   const max=Math.max(0,...all.map(a=>a.length));
-  const seen=new Set();for(let i=0;i<max;i++)all.forEach(a=>{if(a[i]&&!seen.has(a[i].uid)){seen.add(a[i].uid);results.push(a[i]);}});
+  const seen=new Set();for(let i=0;i<max;i++)all.forEach(a=>{if(a[i]&&!seen.has(a[i].source+'|'+a[i].title+'|'+a[i].artist)){seen.add(a[i].source+'|'+a[i].title+'|'+a[i].artist);results.push(a[i]);}});
   tab='results';pageNum=1;syncTabs();render();
   $('status').textContent='共 '+results.length+' 首';
 }
@@ -578,7 +578,7 @@ async function loadMore(){
   const all=await fetchSources(lastKw,curLimit);
   const seen=new Set(results.map(t=>t.uid));const fresh=[];
   const max=Math.max(0,...all.map(a=>a.length));
-  for(let i=0;i<max;i++)all.forEach(a=>{if(a[i]&&!seen.has(a[i].uid)){seen.add(a[i].uid);fresh.push(a[i]);}});
+  for(let i=0;i<max;i++)all.forEach(a=>{if(a[i]&&!seen.has(a[i].source+'|'+a[i].title+'|'+a[i].artist)){seen.add(a[i].uid);fresh.push(a[i]);}});
   results.push(...fresh);render();
   if(!fresh.length){noMore=true;$('status').textContent='共 '+results.length+' 首，已到底';}
   else{$('status').textContent='共 '+results.length+' 首';}
@@ -760,7 +760,7 @@ function render(){
   $('empty').style.display=list.length?'none':'block';
   $('empty').textContent=tab==='results'?'还没有搜索结果':tab==='favorites'?'还没有收藏，点歌曲右边的 ♡ 收藏':'歌单是空的，在搜索结果里点 ＋ 加入';
   const paged=true;const pages=paged?Math.max(1,Math.ceil(list.length/PAGE_SIZE)):1;if(pageNum>pages)pageNum=pages;
-  $('status').textContent='共 '+list.length+' 首';$('pageinfo').textContent=paged?'第 '+pageNum+' / '+pages+' 页':'';$('prevpage').disabled=pageNum<=1;$('nextpage').disabled=pageNum>=pages&&noMore;
+  $('status').textContent='共 '+list.length+' 首';$('pageinfo').textContent=paged?'第 '+pageNum+' / '+pages+' 页':'';$('prevpage').disabled=pageNum<=1;$('nextpage').disabled=pageNum>=pages;
   $('prevpage').style.display=$('nextpage').style.display=paged?'':'none';
   const start=paged?(pageNum-1)*PAGE_SIZE:0;
   tb.innerHTML=(paged?list.slice(start,start+PAGE_SIZE):list).map((t,ri)=>{const i=start+ri;
