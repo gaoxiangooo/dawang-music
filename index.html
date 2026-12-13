@@ -276,6 +276,7 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
 #pllist{order:99}
 #pllist{flex-direction:column!important;gap:0!important}.plchip{display:flex!important;width:100%;box-sizing:border-box;border:none!important;border-bottom:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;padding:14px 8px!important;font-size:15px}.plnum{width:28px;text-align:center;color:rgba(255,255,255,.65)}
 .plchip{color:rgba(255,255,255,.85)!important}.plchip.on{color:#fff!important;border-color:transparent!important}
+.plhead{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 8px;color:rgba(255,255,255,.55);font-size:13px;border-bottom:1px solid rgba(255,255,255,.12)}.plh-check{width:18px;flex:none}.plchip{gap:10px}.plname{flex:1}.plcount{width:70px;text-align:right;color:rgba(255,255,255,.65);flex:none}.plnum{flex:none}
 </style>
 </head>
 <body>
@@ -775,7 +776,7 @@ function syncTabs(){document.body.dataset.tab=tab;['results','favorites','playli
 function render(){
   const sel=$('plselect');const keep=sel.value;
   sel.innerHTML=playlists.map((p,pi)=>'<option value="'+p.id+'">'+esc(p.name)+'（'+p.tracks.length+'）</option>').join('');
-  if(keep)sel.value=keep;$('pllist').innerHTML=playlists.map((p,pi)=> '<label class="plchip'+(p.id===sel.value?' on':'')+'"><input type="checkbox" class="plcheck" value="'+p.id+'" onclick="event.stopPropagation()"><span class="plnum">'+(pi+1)+'</span><span onclick="document.getElementById(\'plselect\').value=\''+p.id+'\';pageNum=1;render()">'+esc(p.name)+'（'+p.tracks.length+'）</span></label>').join('');
+  if(keep)sel.value=keep;$('pllist').innerHTML='<div class="plhead"><span class="plh-check"></span><span class="plnum">序号</span><span class="plname">歌单名称</span><span class="plcount">歌曲数</span></div>'+playlists.map((p,pi)=> '<label class="plchip'+(p.id===sel.value?' on':'')+'"><input type="checkbox" class="plcheck" value="'+p.id+'" onclick="event.stopPropagation()"><span class="plnum">'+(pi+1)+'</span><span class="plname" onclick="document.getElementById(\'plselect\').value=\''+p.id+'\';pageNum=1;render()">'+esc(p.name)+'（'+p.tracks.length+'）</span></label>').join('');
   const list=currentList();const tb=$('list');
   $('empty').style.display=list.length?'none':'block';
   $('empty').textContent=tab==='results'?'还没有搜索结果':tab==='favorites'?'还没有收藏，点歌曲右边的 ♡ 收藏':'歌单是空的，在搜索结果里点 ＋ 加入';
