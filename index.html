@@ -270,6 +270,8 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
 @media(max-width:760px){#tools .trow{display:flex!important;flex-wrap:wrap;gap:8px}#tools .btn{flex:1 1 30%!important}#plselect{flex:1 1 100%}}
 @media(max-width:760px){body[data-tab=favorites] #tools .btn:nth-last-child(-n+2){flex:1 1 45%!important}}
 @media(max-width:760px){#plselect{display:none!important}main{padding-bottom:175px!important}#modesrow{display:flex!important;align-items:center;justify-content:space-between;gap:10px;width:100%}#modesrow button{flex:none!important}#vol{display:block!important;width:42%!important;flex:none}}
+@media(min-width:761px){#player{display:flex!important;align-items:center;gap:28px;padding:14px 36px}.progwrap{flex:1;min-width:0}#pinfo{display:flex!important;align-items:baseline;gap:8px;max-width:none!important;margin-bottom:8px}#ptitle{font-size:14px;color:#fff}#partist{font-size:14px;color:rgba(255,255,255,.85);margin:0}.ptime{margin-left:auto;color:rgba(255,255,255,.85);font-size:13px;white-space:nowrap}.progress{width:100%}#seek{flex:1}#modesrow{display:contents}#vol{width:110px!important}}
+@media(max-width:760px){.progwrap{display:contents}#pinfo{display:none!important}.ptime{display:none}}
 </style>
 </head>
 <body>
@@ -340,17 +342,14 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
   <div id="lyricmeta" style="text-align:center;color:rgba(255,255,255,.8);font-size:15px;line-height:2"></div><div id="lyriclines" style="color:rgba(255,255,255,.85);font-size:15px;line-height:2.2"></div>
 </div>
 <div id="player">
-  <img id="cover" alt="" style="display:none"><div id="pinfo" style="display:none"><div id="ptitle"></div><div id="partist"></div></div>
+  <img id="cover" alt="" style="display:none">
   <div class="controls">
     <button onclick="prev()" title="上一首"><span class="qqicon qi-prev"></span></button>
     <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><span class="qqicon qi-play" id="playicon"></span></button>
     <button onclick="next(true)" title="下一首"><span class="qqicon qi-next"></span></button>
   </div>
-  <div class="progress">
-    <span id="cur">00:00</span>
-    <input type="range" id="seek" value="0" min="0" max="100" step="0.1" oninput="seekTo(this.value)">
-    <span id="dur">00:00</span>
-  </div>
+  <div class="progwrap"><div id="pinfo"><span id="ptitle"></span><span id="partist"></span><span class="ptime"><span id="cur">00:00</span> / <span id="dur">00:00</span></span></div>
+  <div class="progress"><input type="range" id="seek" value="0" min="0" max="100" step="0.1" oninput="seekTo(this.value)"></div></div>
   <div id="modesrow" style="display:contents">
   <button class="modebtn" id="modebtn" onclick="cycleMode()" title="播放模式"><span class="qqicon qi-order" id="modeicon"></span></button>
   <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏"><span class="qqicon qi-like" id="favicon"></span></button>
