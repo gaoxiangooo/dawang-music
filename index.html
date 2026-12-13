@@ -410,7 +410,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
   <div class="progress"><input type="range" id="seek" value="0" min="0" max="100" step="0.1" oninput="seekTo(this.value)"></div></div>
   <div id="modesrow" style="display:contents">
   <button class="modebtn" id="modebtn" onclick="cycleMode()" title="播放模式"><span class="qqicon qi-order" id="modeicon"></span></button>
-  <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏"></button>
+  <button class="iconbtn" id="favbtn" data-x="1" onclick="toggleFavCurrent()" title="收藏"><span class="qqicon qi-like" id="favicon"></span></button>
   <button class="iconbtn" onclick="downloadCurrent()" title="下载"><span class="qqicon qi-down"></span></button>
   <button class="iconbtn" id="volbtn" onclick="toggleMute(this)" title="静音"><span class="qqicon qi-voice"></span></button>
   <input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,rgba(255,255,255,.45) '+this.value+'%,rgba(255,255,255,.18) '+this.value+'%)'" style="width:110px;background:linear-gradient(to right,rgba(255,255,255,.45) 100%,rgba(255,255,255,.18) 100%)">
