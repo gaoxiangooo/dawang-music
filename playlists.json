@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-13T14:47:05.244Z",
+  "savedAt": "2026-12-13T15:07:21.392Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -547,8 +547,8 @@
       "source": "qq",
       "title": "Beyond the Trail of Tears",
       "artist": "Nicole",
-      "album": "",
-      "cover": null,
+      "album": "Passion Spirit",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000003msswK05OSxw_4.jpg",
       "songid": "001C5SGi0vuZg3",
       "songMid": "001C5SGi0vuZg3",
       "keyword": "Beyond the Trail of Tears",
@@ -571,8 +571,8 @@
       "source": "qq",
       "title": "BITE ME (Explicit)",
       "artist": "NEFFEX",
-      "album": "",
-      "cover": null,
+      "album": "NO TURNING BACK: THE COLLECTION (Explicit)",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000NVmsI2XZpCi_1.jpg",
       "songid": "001FLQDc12iJCz",
       "songMid": "001FLQDc12iJCz",
       "keyword": "BITE ME (Explicit)",
@@ -583,8 +583,8 @@
       "source": "qq",
       "title": "Eramaan Viimeinen (Instrumental)",
       "artist": "Nightwish",
-      "album": "",
-      "cover": null,
+      "album": "Eramaan Viimeinen",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000uhbHo0lML6j_1.jpg",
       "songid": "004R7U6X1uk3EO",
       "songMid": "004R7U6X1uk3EO",
       "keyword": "Eramaan Viimeinen (Instrumental)",
@@ -595,8 +595,8 @@
       "source": "qq",
       "title": "Palladio",
       "artist": "Escala",
-      "album": "",
-      "cover": null,
+      "album": "Escala",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000JxdQq129dhc_2.jpg",
       "songid": "000507kb18s4Ek",
       "songMid": "000507kb18s4Ek",
       "keyword": "Palladio",
@@ -612,18 +612,6 @@
       "songid": "000zR7cv2QHXks",
       "songMid": "000zR7cv2QHXks",
       "keyword": "APT.",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-004YR7Dn03a2ge",
-      "source": "qq",
-      "title": "孤独颂歌",
-      "artist": "陈文非",
-      "album": "",
-      "cover": null,
-      "songid": "004YR7Dn03a2ge",
-      "songMid": "004YR7Dn03a2ge",
-      "keyword": "孤独颂歌",
       "displayIndex": 1
     },
     {
@@ -2018,5 +2006,6 @@
       "name": "2",
       "tracks": []
     }
-  ]
+  ],
+  "deletedPlaylists": []
 }
