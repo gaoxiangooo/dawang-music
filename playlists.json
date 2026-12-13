@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-13T13:50:46.775Z",
+  "savedAt": "2026-12-13T14:47:01.504Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -2007,16 +2007,5 @@
       "displayIndex": 1
     }
   ],
-  "playlists": [
-    {
-      "id": "pl-1797167431456",
-      "name": "1",
-      "tracks": []
-    },
-    {
-      "id": "pl-1797168058206",
-      "name": "2",
-      "tracks": []
-    }
-  ]
+  "playlists": []
 }
