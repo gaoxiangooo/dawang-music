@@ -118,7 +118,7 @@ td{border-bottom:1px solid rgba(255,255,255,.07);padding:16px 8px}
 tr.song:hover td{background:rgba(255,255,255,.06)}
 tr.playing td{color:#2fd08c}
 .tag.src{background:none;border:1px solid #2fd08c;color:#2fd08c}
-.tag.lossless,.tag.k{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.75)}
+.tag.lossless,.tag.k{border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.75)}
 .iconbtn{color:rgba(255,255,255,.6)}
 #player{background:transparent;border-top:none;backdrop-filter:blur(20px);padding:16px 40px}
 #cover{border-radius:0}
@@ -137,7 +137,7 @@ select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255
 #lyricbtn{background:rgba(255,255,255,.92);color:#333;border:none;border-radius:999px;padding:6px 18px;font-size:15px}
 #vol{-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;outline:none}
 #vol::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;cursor:pointer}
-#seek{-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:rgba(255,255,255,.35);outline:none;flex:1}
+#seek{-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:rgba(255,255,255,.18);outline:none;flex:1}
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;cursor:pointer}
 .modebtn{background:none;border:none;color:rgba(255,255,255,.85);border-radius:999px;padding:5px 12px;cursor:pointer}
 .modebtn.on svg{stroke:#2fd08c}.modebtn{opacity:.75}.modebtn.on{opacity:1}
@@ -153,14 +153,14 @@ tr.playing td{color:#f2f2f2}tr.playing td.title{color:#2fd08c}
 .btn{height:44px;border-radius:3px;border-color:rgba(255,255,255,.28);font-size:16px;padding:0 24px}
 .btn:hover{border-color:rgba(255,255,255,.8)}
 .iconbtn{width:38px;height:38px;border:1px solid transparent;border-radius:50%;opacity:0}
-tr.song:hover .iconbtn{opacity:1;border-color:rgba(255,255,255,.35)}
+tr.song:hover .iconbtn{opacity:1;border-color:rgba(255,255,255,.18)}
 #lyricbox{top:110px;bottom:120px;right:40px;width:34%;max-height:none;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent);mask-image:linear-gradient(to bottom,#000 75%,transparent)}
 #lyriclines{font-size:16px;line-height:37px}
 #player{padding:20px 70px 40px;gap:36px}
 .controls{gap:48px}
 #seek{width:100%}
 @media(max-width:760px){table{width:100%}#lyricbox{display:none!important}#player{padding:12px 16px 24px}}
-#lyricbox{scrollbar-width:none}#lyricbox::-webkit-scrollbar{display:none}html{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+#lyricbox{scrollbar-width:none}#lyricbox::-webkit-scrollbar{display:none}html{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
 .qqicon{display:inline-block;background-image:url(https://y.gtimg.cn/mediastyle/yqq/img/player.png);background-repeat:no-repeat;opacity:.8}
 button:hover .qqicon{opacity:1}
 .qi-prev{width:19px;height:20px;background-position:0 -30px}
@@ -202,7 +202,7 @@ td .iconbtn{margin-left:12px}td .iconbtn:first-child{margin-left:0}
 .logo{font-size:24px;font-weight:200;letter-spacing:0;color:rgba(255,255,255,.38)}.logo:hover{color:rgba(255,255,255,.85)}
 .tabs{border-bottom:none}
 .logo{font-family:"Microsoft YaHei",sans-serif;font-weight:100;transform:scaleY(.92);transform-origin:left center}
-.logo{font-weight:300;color:rgba(255,255,255,.34);text-shadow:0 0 1px rgba(255,255,255,.35)}
+.logo{font-weight:300;color:rgba(255,255,255,.34);text-shadow:0 0 1px rgba(255,255,255,.18)}
 #lyriclines{scroll-behavior:smooth}
 button:hover,a:hover,.tabs button:hover,td a:hover,.logo:hover{filter:brightness(1.35)}input[type=checkbox]:hover{filter:brightness(1.4)}
 #lyriclines{height:333px;flex:none}
@@ -272,6 +272,7 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
 @media(max-width:760px){#plselect{display:none!important}main{padding-bottom:175px!important}#modesrow{display:flex!important;align-items:center;justify-content:space-between;gap:10px;width:100%}#modesrow button{flex:none!important}#vol{display:block!important;width:42%!important;flex:none}}
 @media(min-width:761px){#player{display:flex!important;align-items:center;gap:28px;padding:14px 36px}.progwrap{flex:1;min-width:0}#pinfo{display:flex!important;align-items:baseline;gap:8px;max-width:none!important;margin-bottom:8px}#ptitle{font-size:14px;color:#fff}#partist{font-size:14px;color:rgba(255,255,255,.85);margin:0}.ptime{margin-left:auto;color:rgba(255,255,255,.85);font-size:13px;white-space:nowrap}.progress{width:100%}#seek{flex:1}#modesrow{display:contents}#vol{width:110px!important}}
 @media(max-width:760px){.progwrap{display:contents}#pinfo{display:none!important}.ptime{display:none}}
+#seek,#vol{height:2px!important}#seek::-webkit-slider-thumb,#vol::-webkit-slider-thumb{width:10px!important;height:10px!important;background:#fff!important}
 </style>
 </head>
 <body>
@@ -355,7 +356,7 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
   <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏"><span class="qqicon qi-like" id="favicon"></span></button>
   <button class="iconbtn" onclick="downloadCurrent()" title="下载"><span class="qqicon qi-down"></span></button>
   <button class="iconbtn" id="volbtn" onclick="audio.muted=!audio.muted;this.style.opacity=audio.muted?.35:1" title="静音"><span class="qqicon qi-voice"></span></button>
-  <input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,#fff '+this.value+'%,rgba(255,255,255,.35) '+this.value+'%)'" style="width:110px;background:linear-gradient(to right,#fff 100%,rgba(255,255,255,.35) 100%)">
+  <input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,#fff '+this.value+'%,rgba(255,255,255,.18) '+this.value+'%)'" style="width:110px;background:linear-gradient(to right,#fff 100%,rgba(255,255,255,.18) 100%)">
   </div>
 </div>
 <div id="toast"></div>
@@ -703,7 +704,7 @@ audio.addEventListener('play',()=>$('playicon').className='qqicon qi-pause');
 audio.addEventListener('pause',()=>$('playicon').className='qqicon qi-play');
 audio.addEventListener('ended',()=>next(false));
 audio.addEventListener('timeupdate',()=>{$('cur').textContent=fmt(audio.currentTime);
-  syncLyrics();if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#fff '+pc+'%,rgba(255,255,255,.35) '+pc+'%)';}});
+  syncLyrics();if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#fff '+pc+'%,rgba(255,255,255,.18) '+pc+'%)';}});
 audio.addEventListener('loadedmetadata',()=>$('dur').textContent=fmt(audio.duration));
 
 
