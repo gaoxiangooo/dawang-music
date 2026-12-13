@@ -280,6 +280,7 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
 .plnum{width:40px!important}.plcheck{width:18px;height:18px;flex:none;margin:0}@media(hover:none){.plchip:hover,tr:hover td,a:hover{color:inherit!important}}
 .plchip,.plchip.on,.plname{color:rgba(255,255,255,.85)!important;font-weight:normal!important}
 #vol::-webkit-slider-thumb{background:rgba(255,255,255,.7)!important}@media(max-width:760px){#vol{margin-left:-20px!important}}
+@media(max-width:760px){.sources{display:flex!important;justify-content:space-between!important;width:100%}.sources label{flex:1;display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:14px}.sources label:last-child{flex:0 0 auto}}
 </style>
 </head>
 <body>
@@ -316,9 +317,9 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
     <button onclick="doSearch()">搜索</button>
   </div>
   <div class="sources">
-    <label><input type="checkbox" id="src-qq" checked> QQ</label>
-    <label><input type="checkbox" id="src-kuwo" checked> 酷我</label>
-    <label><input type="checkbox" id="src-netease" checked> 网易云</label>
+    <label><input type="checkbox" id="src-qq" checked> QQ音乐</label>
+    <label><input type="checkbox" id="src-kuwo" checked> 酷我音乐</label>
+    <label><input type="checkbox" id="src-netease" checked> 网易云音乐</label>
     <label><input type="checkbox" id="src-joox" checked> JOOX</label>
   </div>
 </header>
