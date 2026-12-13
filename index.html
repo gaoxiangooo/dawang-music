@@ -417,7 +417,7 @@ async function restoreNas(){
 
 
 /* ---------- GitHub 歌单同步（Contents API，令牌只存本机浏览器） ---------- */
-const GH_BLOB='KOg3rpsB0qhGrFw77VOmkg==.s1fsXsub+WENs7al.xwnVqSvjbcM42/3nV+gn2rJ7nsSShwntQIQbEInBznqXGy4vm89IWxwYrbyP0C5BQknF01UbsZQYxIl/NgmZByLWFq6nFlnSBvBP10rVswuFuRsnNzARr7GmT/uznwh3RHP0GzxZIFw7zSR9VIlZIG0uF6o1NL1QvNvuFXjfNDT0IN8MQJrMo874UymQRBm9nMbPKjclWhLannPs5ijFLA78C8um';
+const GH_BLOB='nRdujLfAc9YQgFroFX0AaA==.HH8K1KPUg8CgnvAE.YB8dITEqLUbuSvaocKnkqmyffHWHEI3bl7gblqr+SjO1QJbUEAt+d2xt7C70JzomxrSSi6UYvt3DMskcmJMzMzZzGu1tggtadtl3OXzlga6Lc+O0+1FdbeJRIt7z2O3H1K+vX0MlmCyDYrjLJ2+QnV9BSDO0Um6+0LCcQCIJqFPseIjGfwZSqyFqa1iRvTgIchPyGY3oNb0MYHXUKvNQe2SXrk3m';
 let ghCfg=null,ghSha=null,ghTimer=null;
 try{ghCfg=JSON.parse(localStorage.getItem('music-github-sync')||'null');}catch(e){}
 function ghHeaders(){return {'Authorization':'Bearer '+ghCfg.token,'Accept':'application/vnd.github+json'};}
