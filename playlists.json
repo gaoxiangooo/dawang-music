@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-13T05:38:20.555Z",
+  "savedAt": "2026-12-13T05:50:31.346Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1992,6 +1992,18 @@
       "songid": "003lflz30etBYc",
       "songMid": "003lflz30etBYc",
       "keyword": "Late Night Melancholy",
+      "displayIndex": 1
+    },
+    {
+      "uid": "qq-001T0nhP3gFjAR",
+      "source": "qq",
+      "title": "曲终人散",
+      "artist": "张宇",
+      "album": "消息",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000001cYjKl3kahNe_3.jpg",
+      "songid": "001T0nhP3gFjAR",
+      "songMid": "001T0nhP3gFjAR",
+      "keyword": "曲终人散",
       "displayIndex": 1
     }
   ],
