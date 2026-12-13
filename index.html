@@ -759,7 +759,7 @@ function render(){
   $('empty').style.display=list.length?'none':'block';
   $('empty').textContent=tab==='results'?'还没有搜索结果':tab==='favorites'?'还没有收藏，点歌曲右边的 ♡ 收藏':'歌单是空的，在搜索结果里点 ＋ 加入';
   const paged=true;const pages=paged?Math.max(1,Math.ceil(list.length/PAGE_SIZE)):1;if(pageNum>pages)pageNum=pages;
-  $('status').textContent='共 '+list.length+' 首';$('pageinfo').textContent=paged?'第 '+pageNum+' / '+pages+' 页':'';
+  $('status').textContent='共 '+list.length+' 首';$('pageinfo').textContent=paged?'第 '+pageNum+' / '+pages+' 页':'';$('prevpage').disabled=pageNum<=1;$('nextpage').disabled=pageNum>=pages&&noMore;
   $('prevpage').style.display=$('nextpage').style.display=paged?'':'none';
   const start=paged?(pageNum-1)*PAGE_SIZE:0;
   tb.innerHTML=(paged?list.slice(start,start+PAGE_SIZE):list).map((t,ri)=>{const i=start+ri;
