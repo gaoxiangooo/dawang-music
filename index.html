@@ -312,7 +312,7 @@ function savePrefs(){try{localStorage.setItem('music-prefs',JSON.stringify({src:
 document.querySelectorAll('input[id^=src-]').forEach(x=>x.addEventListener('change',savePrefs));
 document.getElementById('vol').addEventListener('input',savePrefs);
 const mb=document.getElementById('modebtn');if(mb)mb.addEventListener('click',()=>setTimeout(savePrefs,50));})();
-audio.addEventListener('error',()=>{if(current&&typeof playNext==='function')setTimeout(()=>playNext(),600)});
+audio.addEventListener('error',()=>{if(current&&typeof next==='function')setTimeout(()=>next(true),600)});
 function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」里新建一个歌单');return}
  if(playlists.length===1){const p=playlists[0];if(p.tracks.some(x=>x.uid===t.uid)){toast('歌单里已经有这首了');return}p.tracks.push(t);saveLib();toast('已加入「'+p.name+'」');return}
  let ov=document.getElementById('plpick');if(ov)ov.remove();ov=document.createElement('div');ov.id='plpick';
