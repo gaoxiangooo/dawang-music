@@ -260,6 +260,7 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
 #vol{background:rgba(255,255,255,.4)!important}
 #vol{height:20px!important;vertical-align:middle}
 #vol::-webkit-slider-runnable-track{height:4px;background:rgba(255,255,255,.4);border-radius:2px}
+@media(max-width:760px){td.title{display:flex!important;align-items:center;max-width:38vw!important}.tname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}td.title .tag{flex:none}}
 </style>
 </head>
 <body>
@@ -775,7 +776,7 @@ function render(){
     const q=t.quality?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
-      +'<td class="title">'+esc(t.title)+'<span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
+      +'<td class="title"><span class="tname">'+esc(t.title)+'</span><span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span>'+q+'</td>'
       +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:inherit;text-decoration:none" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td>'
       +'<td onclick="event.stopPropagation()">'
       +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+heartSvg(isFav(t))+'</button>'
