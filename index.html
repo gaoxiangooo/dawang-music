@@ -279,6 +279,7 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
 .plhead{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 8px;color:rgba(255,255,255,.55);font-size:13px;border-bottom:1px solid rgba(255,255,255,.12)}.plh-check{width:18px;flex:none}.plchip{gap:10px}.plname{flex:1}.plcount{width:70px;text-align:right;color:rgba(255,255,255,.65);flex:none}.plnum{flex:none}
 .plnum{width:40px!important}.plcheck{width:18px;height:18px;flex:none;margin:0}@media(hover:none){.plchip:hover,tr:hover td,a:hover{color:inherit!important}}
 .plchip,.plchip.on,.plname{color:rgba(255,255,255,.85)!important;font-weight:normal!important}
+#vol::-webkit-slider-thumb{background:rgba(255,255,255,.7)!important}@media(max-width:760px){#vol{margin-left:-20px!important}}
 </style>
 </head>
 <body>
@@ -362,7 +363,7 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
   <button class="iconbtn" id="favbtn" onclick="toggleFavCurrent()" title="收藏"><span class="qqicon qi-like" id="favicon"></span></button>
   <button class="iconbtn" onclick="downloadCurrent()" title="下载"><span class="qqicon qi-down"></span></button>
   <button class="iconbtn" id="volbtn" onclick="audio.muted=!audio.muted;this.style.opacity=audio.muted?.35:1" title="静音"><span class="qqicon qi-voice"></span></button>
-  <input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,#fff '+this.value+'%,rgba(255,255,255,.18) '+this.value+'%)'" style="width:110px;background:linear-gradient(to right,#fff 100%,rgba(255,255,255,.18) 100%)">
+  <input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,rgba(255,255,255,.45) '+this.value+'%,rgba(255,255,255,.18) '+this.value+'%)'" style="width:110px;background:linear-gradient(to right,rgba(255,255,255,.45) 100%,rgba(255,255,255,.18) 100%)">
   </div>
 </div>
 <div id="toast"></div>
