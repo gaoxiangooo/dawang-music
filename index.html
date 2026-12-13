@@ -247,6 +247,8 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
 @media(max-width:760px){#player{display:block!important}.controls{justify-content:center!important}#seek{width:100%!important}}
 @media(max-width:760px){#toast{bottom:auto!important;top:70px!important}}
 @media(max-width:760px){#player{padding:12px!important}.modes{justify-content:center!important;gap:24px!important}}
+@media(max-width:760px){#player{position:fixed!important;left:0;right:0;bottom:0;background:rgba(20,20,20,.92);z-index:50}main{padding-bottom:190px!important}}
+@media(max-width:760px){.toolbar{flex-wrap:wrap}.toolbar .btn{flex:1 1 30%!important}}
 </style>
 </head>
 <body>
@@ -633,7 +635,7 @@ async function playTrack(t,list,idx){
   queue=list;qIndex=idx;current=t;if(t.cover)document.body.style.setProperty('--bgimg','url("'+t.cover.replace(/^http:/,'https:')+'")');
   $('ptitle').textContent=t.title;$('partist').textContent=t.artist+' · '+SRCNAME[t.source];
   $('cover').src=t.cover||'';$('playicon').className='qqicon qi-play';render();updateFavBtn();
-  try{await ensureUrl(t);}catch(e){}
+  audio.play().catch(()=>{});try{await ensureUrl(t);}catch(e){}
   if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playicon').className='qqicon qi-play';return;}
   $('cover').src=t.cover||'';$('ptitle').innerHTML=esc(t.title)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();
   loadLyrics(t);audio.src=t.audioUrl;audio.play().catch(()=>toast('播放失败，可能是链接过期'));
