@@ -734,7 +734,7 @@ function updateFavBtn(){
   $('favbtn').className='iconbtn'+(current&&isFav(current)?' fav':'');$('favicon').className='qqicon '+((current&&isFav(current))?'qi-liked':'qi-like');}
 function newPlaylist(){const name=prompt('歌单名字')||('歌单'+(playlists.length+1));
   playlists.push({id:'pl-'+Date.now(),name,tracks:[]});saveLib();render();toast('已新建歌单「'+name+'」');}
-function delPlaylist(){const sel=$('plselect');playlists=playlists.filter(x=>x.id!==sel.value);saveLib();render();toast('已删除歌单');}
+function delPlaylist(){if(!confirm('确定删除这个歌单？'))return;const sel=$('plselect');playlists=playlists.filter(x=>x.id!==sel.value);saveLib();render();toast('已删除歌单');}
 function addToPlaylist(t){
   if(!playlists.length){toast('先在「自建歌单」里新建一个歌单');return;}
   const names=playlists.map((p,i)=>(i+1)+'. '+p.name).join('\n');
