@@ -473,7 +473,7 @@ async function setupGithub(){toast("GitHub同步…");
     }catch(e){toast('密码不对');return;}
   }
   if(ghCfg&&confirm('已设置同步到 '+ghCfg.owner+'/'+ghCfg.repo+'。确定=立即同步，取消=更多设置')){
-    await ghPull(true);await ghPush(true);return;
+    await ghPull(true);await ghPush(true);toast('GitHub同步完成');return;
   }
   if(ghCfg&&confirm('确定=把令牌加密存入页面（以后输短密码解锁），取消=重新粘贴令牌')){
     await ghEmbed();return;
