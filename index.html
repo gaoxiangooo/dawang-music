@@ -562,7 +562,7 @@ async function fetchSources(kw,limit){
   return Promise.all(jobs);
 }
 async function doSearch(){
-  const kw=$('kw').value.trim();if(!kw){toast('先输入歌名或歌手');return;}
+  const kw=$('kw').value.trim();if(!document.querySelectorAll('.src:checked').length){toast('请至少选一个音源');return;}if(!kw){toast('先输入歌名或歌手');return;}
   lastKw=kw;curLimit=500;curPage=1;noMore=false;pageNum=1;
   $('status').textContent='搜索中…';results=[];
   const all=await fetchSources(kw,curLimit);
@@ -734,7 +734,7 @@ function newPlaylist(){const name=prompt('歌单名字')||('歌单'+(playlists.l
 function addToPlaylist(t){
   if(!playlists.length){toast('先在「自建歌单」里新建一个歌单');return;}
   const names=playlists.map((p,i)=>(i+1)+'. '+p.name).join('\n');
-  const n=parseInt(prompt('加到哪个歌单？输入序号\n'+names),10);
+  const n=playlists.length===1?1:parseInt(prompt('加到哪个歌单？输入序号\n'+names)||'1',10);
   if(!n||!playlists[n-1])return;
   const p=playlists[n-1];
   if(p.tracks.some(x=>x.uid===t.uid)){toast('歌单里已经有这首了');return;}
