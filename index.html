@@ -239,6 +239,8 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
 @media(max-width:760px){.controls{gap:16px!important}body{padding-bottom:0!important}main{padding-bottom:20px!important}#player{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}}
 @media(max-width:760px){#vol{display:block!important;width:70px!important}}
 @media(max-width:760px){.gatecard{max-width:92vw!important;padding:24px!important;box-sizing:border-box}}
+.toolbar .btn{width:180px!important;height:44px!important}
+@media(max-width:760px){header{padding:8px 12px!important}.logo{font-size:18px!important}.tabs button{font-size:14px!important;padding:8px 10px!important}}
 </style>
 </head>
 <body>
@@ -291,8 +293,8 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
     <div class="trow">
     <select id="plselect" style="display:none"></select>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button>
-    <button class="btn" id="playallbtn" onclick="playAllFav()">全部播放</button><button class="btn" id="nasbtn" onclick="setupNas()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步至NAS</button>
-    <button class="btn" id="ghbtn" onclick="setupGithub()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>手动同步GitHub</button>
+    <button class="btn" id="playallbtn" onclick="playAllFav()">全部播放</button><button class="btn" id="nasbtn" onclick="setupNas()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步NAS</button>
+    <button class="btn" id="ghbtn" onclick="setupGithub()"><span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步GitHub</button>
     <button class="btn" onclick="exportData()">⇩ 导出歌单</button>
     <button class="btn" onclick="document.getElementById('importfile').click()">⇧ 导入歌单</button>
     </div>
@@ -391,7 +393,7 @@ async function setupNas(){if(nasDir){await backupToNas(true);return;}
   try{
     nasDir=await showDirectoryPicker({mode:'readwrite'});
     await idbSet('nasDir',nasDir);
-    $('nasbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步至NAS';
+    $('nasbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步NAS';
     toast('已设置 NAS 文件夹：'+nasDir.name);
     backupToNas(true);
   }catch(e){ if(e.name!=='AbortError')toast('设置失败：'+e.message); }
@@ -412,12 +414,12 @@ async function backupToNas(manual){
   }catch(e){if(manual)toast('备份到 NAS 失败：'+e.message);}
 }
 async function restoreNas(){
-  try{const h=await idbGet('nasDir');if(h){nasDir=h;$('nasbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步至NAS';}}catch(e){}
+  try{const h=await idbGet('nasDir');if(h){nasDir=h;$('nasbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步NAS';}}catch(e){}
 }
 
 
 /* ---------- GitHub 歌单同步（Contents API，令牌只存本机浏览器） ---------- */
-const GH_BLOB='nRdujLfAc9YQgFroFX0AaA==.HH8K1KPUg8CgnvAE.YB8dITEqLUbuSvaocKnkqmyffHWHEI3bl7gblqr+SjO1QJbUEAt+d2xt7C70JzomxrSSi6UYvt3DMskcmJMzMzZzGu1tggtadtl3OXzlga6Lc+O0+1FdbeJRIt7z2O3H1K+vX0MlmCyDYrjLJ2+QnV9BSDO0Um6+0LCcQCIJqFPseIjGfwZSqyFqa1iRvTgIchPyGY3oNb0MYHXUKvNQe2SXrk3m';
+const GH_BLOB='KOg3rpsB0qhGrFw77VOmkg==.s1fsXsub+WENs7al.xwnVqSvjbcM42/3nV+gn2rJ7nsSShwntQIQbEInBznqXGy4vm89IWxwYrbyP0C5BQknF01UbsZQYxIl/NgmZByLWFq6nFlnSBvBP10rVswuFuRsnNzARr7GmT/uznwh3RHP0GzxZIFw7zSR9VIlZIG0uF6o1NL1QvNvuFXjfNDT0IN8MQJrMo874UymQRBm9nMbPKjclWhLannPs5ijFLA78C8um';
 let ghCfg=null,ghSha=null,ghTimer=null;
 try{ghCfg=JSON.parse(localStorage.getItem('music-github-sync')||'null');}catch(e){}
 function ghHeaders(){return {'Authorization':'Bearer '+ghCfg.token,'Accept':'application/vnd.github+json'};}
@@ -452,7 +454,7 @@ async function setupGithub(){toast("GitHub同步…");
     const pw=prompt('输解锁密码恢复 GitHub 同步');if(!pw)return;
     try{ghCfg=await ghDecrypt(pw);
       localStorage.setItem('music-github-sync',JSON.stringify(ghCfg));
-      $('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>自动同步GitHub';
+      $('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步GitHub';
       toast('同步已恢复');await ghPull(true);return;
     }catch(e){toast('密码不对');return;}
   }
@@ -467,7 +469,7 @@ async function setupGithub(){toast("GitHub同步…");
   const token=prompt('粘贴 GitHub 令牌（Fine-grained，只给这个仓库 Contents 读写权限）');if(!token)return;
   ghCfg={owner:owner.trim(),repo:repo.trim(),token:token.trim()};
   localStorage.setItem('music-github-sync',JSON.stringify(ghCfg));
-  $('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>自动同步GitHub';
+  $('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步GitHub';
   await ghPull(true);await ghPush(true);
 }
 async function ghPull(manual){
@@ -762,7 +764,7 @@ function render(){
   if(tab==='results')fillAlbums(list.slice(start,start+PAGE_SIZE));
 }
 $('plselect').addEventListener('change',()=>{pageNum=1;render();});
-loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>自动同步GitHub';ghPull(false);}else{$('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>手动同步GitHub';}
+loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步GitHub';ghPull(false);}else{$('ghbtn').innerHTML='<span class="qqicon qi-like" style="vertical-align:-2px;margin-right:6px;width:15px;height:14px;background-size:86px auto;background-position:0 -63px;opacity:.65"></span>同步GitHub';}
 try{
   const last=parseInt(localStorage.getItem('dawang-music-last-export')||'0',10);
   if((favorites.length||playlists.length)&&(!last||Date.now()-last>7*24*3600*1000))
