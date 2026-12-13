@@ -617,7 +617,7 @@ async function ensureUrl(t){
     else if(d.song_play_url_hq)t.quality={label:'320K',cls:'k'};
     else if(d.song_play_url_standard)t.quality={label:'128K',cls:'k'};
   }else if(t.source==='kuwo'){
-    const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br='+( /iPhone|iPad/.test(navigator.userAgent)?2:1));
+    const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br='+( /iPhone|iPad/.test(navigator.userAgent)?5:1));
     const j=await r.json();const d=j.data||{};
     t.audioUrl=d.url||t.audioUrl;t.cover=d.picture||t.cover;t.album=d.album||t.album;
     if(d.format){const f=String(d.format).toLowerCase();
@@ -625,7 +625,7 @@ async function ensureUrl(t){
   }else if(t.source==='joox'){
     const r=await fetch('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(t.keyword)+'&n='+(t.jooxIndex||t.displayIndex||1)+'&token='+JOOX_TOKEN+'&br=4');
     const j=await r.json();const links=(j.data&&j.data['播放链接'])||{};
-    const order=['Atmos全景声','无损FLAC','Hi-Res无损','母带无损','OGG 320','MP3 320','AAC 192','OGG 192','MP3 128'];
+    const order=/iPhone|iPad/.test(navigator.userAgent)?['MP3 320','AAC 192','MP3 128']:['Atmos全景声','无损FLAC','Hi-Res无损','母带无损','OGG 320','MP3 320','AAC 192','OGG 192','MP3 128'];
     for(const name of order){if(links[name]){t.audioUrl=links[name];
       if(/无损|母带|hi-res|atmos/i.test(name))t.quality={label:((links[name].split('?')[0].match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
       else t.quality={label:((name.match(/(\d+)$/)||[])[1]||'320')+'K',cls:'k'};break;}}
@@ -646,6 +646,7 @@ async function playTrack(t,list,idx){
   queue=list;qIndex=idx;current=t;if(t.cover)document.body.style.setProperty('--bgimg','url("'+t.cover.replace(/^http:/,'https:')+'")');
   $('ptitle').textContent=t.title;$('partist').textContent=t.artist+' · '+SRCNAME[t.source];
   $('cover').src=t.cover||'';$('playicon').className='qqicon qi-play';render();updateFavBtn();
+  try{audio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const up=audio.play();if(up)up.catch(()=>{});}catch(e){}
   try{await ensureUrl(t);}catch(e){}
   if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playicon').className='qqicon qi-play';return;}
   $('cover').src=t.cover||'';$('ptitle').innerHTML=esc(t.title)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();
