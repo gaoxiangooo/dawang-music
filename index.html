@@ -611,13 +611,13 @@ async function ensureUrl(t){
   if(t.source==='qq'){
     const r=await fetch('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));
     const d=await r.json();
-    t.audioUrl=(/iPhone|iPad/.test(navigator.userAgent)?(d.song_play_url_hq||d.song_play_url_standard):null)||d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url||t.audioUrl;
+    t.audioUrl=d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url||t.audioUrl;
     t.cover=d.album_pic||d.singer_pic||t.cover;if(t.cover)document.body.style.setProperty('--bgimg','url("'+t.cover.replace(/^http:/,'https:')+'")');t.album=d.album_name||t.album;t.lyricLrc=d.song_lyric||'';
     if(d.song_play_url_sq||d.song_play_url_pq)t.quality={label:(((d.song_filename_sq||d.song_filename_pq||'').match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
     else if(d.song_play_url_hq)t.quality={label:'320K',cls:'k'};
     else if(d.song_play_url_standard)t.quality={label:'128K',cls:'k'};
   }else if(t.source==='kuwo'){
-    const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br='+( /iPhone|iPad/.test(navigator.userAgent)?5:1));
+    const r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br=1');
     const j=await r.json();const d=j.data||{};
     t.audioUrl=d.url||t.audioUrl;t.cover=d.picture||t.cover;t.album=d.album||t.album;
     if(d.format){const f=String(d.format).toLowerCase();
@@ -625,7 +625,7 @@ async function ensureUrl(t){
   }else if(t.source==='joox'){
     const r=await fetch('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(t.keyword)+'&n='+(t.jooxIndex||t.displayIndex||1)+'&token='+JOOX_TOKEN+'&br=4');
     const j=await r.json();const links=(j.data&&j.data['播放链接'])||{};
-    const order=/iPhone|iPad/.test(navigator.userAgent)?['MP3 320','AAC 192','MP3 128']:['Atmos全景声','无损FLAC','Hi-Res无损','母带无损','OGG 320','MP3 320','AAC 192','OGG 192','MP3 128'];
+    const order=['Atmos全景声','无损FLAC','Hi-Res无损','母带无损','OGG 320','MP3 320','AAC 192','OGG 192','MP3 128'];
     for(const name of order){if(links[name]){t.audioUrl=links[name];
       if(/无损|母带|hi-res|atmos/i.test(name))t.quality={label:((links[name].split('?')[0].match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
       else t.quality={label:((name.match(/(\d+)$/)||[])[1]||'320')+'K',cls:'k'};break;}}
