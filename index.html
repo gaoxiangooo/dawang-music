@@ -807,7 +807,7 @@ function updateFavBtn(){
   $('favbtn').className='iconbtn'+(current&&isFav(current)?' fav':'');$('favicon').className='qqicon '+((current&&isFav(current))?'qi-liked':'qi-like');}
 function newPlaylist(){const raw=prompt('歌单名字');if(raw===null)return;const name=raw.trim()||('歌单'+(playlists.length+1));
   const pl={id:'pl-'+Date.now(),name,tracks:[]};playlists.push(pl);saveLib();render();$('plselect').value=pl.id;pageNum=1;render();toast('已新建歌单「'+name+'」');}
-function delPlaylist(){const ids=[...document.querySelectorAll('.plcheck:checked')].map(x=>x.value);if(!ids.length){toast('请先勾选要删除的歌单');return;}if(!confirm('确定删除已勾选的 '+ids.length+' 个歌单？'))return;deletedPlaylists=[...new Set([...deletedPlaylists,...ids])].slice(-200);playlists=playlists.filter(x=>!ids.includes(x.id));saveLib();render();toast('已删除 '+ids.length+' 个歌单');}
+function delPlaylist(){const ids=[...document.querySelectorAll('.plcheck:checked')].map(x=>x.value);if(!ids.length){toast('请先勾选要删除的歌单');return;}if(!confirm('确定删除已勾选的 '+ids.length+' 个歌单？'))return;deletedPlaylists=[...new Set([...deletedPlaylists,...ids])];playlists=playlists.filter(x=>!ids.includes(x.id));saveLib();render();toast('已删除 '+ids.length+' 个歌单');}
 function addToPlaylist(t){
   if(!playlists.length){toast('先在「自建歌单」里新建一个歌单');return;}
   const names=playlists.map((p,i)=>(i+1)+'. '+p.name).join('\n');
