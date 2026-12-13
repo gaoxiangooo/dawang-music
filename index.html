@@ -565,7 +565,7 @@ async function doSearch(){
   $('status').textContent='搜索中…';results=[];
   const all=await fetchSources(kw,curLimit);
   const max=Math.max(0,...all.map(a=>a.length));
-  for(let i=0;i<max;i++)all.forEach(a=>{if(a[i])results.push(a[i]);});
+  const seen=new Set();for(let i=0;i<max;i++)all.forEach(a=>{if(a[i]&&!seen.has(a[i].uid)){seen.add(a[i].uid);results.push(a[i]);}});
   tab='results';pageNum=1;syncTabs();render();
   $('status').textContent='共 '+results.length+' 首';
 }
