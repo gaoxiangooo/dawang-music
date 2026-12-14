@@ -732,11 +732,13 @@ async function ensureUrl(t){
     cand.push((async()=>{try{const rx=await fetchT('https://api.xunhuisi.store/API/QQMusic/Song.php?mid='+encodeURIComponent(t.songMid)+'&type=json',8000);
       const jx=await rx.json();return jx.music_url?{audioUrl:jx.music_url,cover:jx.cover,quality:{label:'192K',cls:'k'}}:null;}catch(e){return null;}})());
   }
-  const all=Promise.all(cand);
-  const got=await Promise.race([all,new Promise(r=>setTimeout(()=>r(null),4000))]);
-  let pick=null;
-  if(got)pick=got.filter(Boolean).sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0];
-  else{const first=await Promise.race(cand.map(c=>c.then(x=>x||new Promise(()=>{}))));pick=first;}
+  const orig=t.audioUrl;
+  const settled=[];
+  cand.forEach(c=>c.then(x=>{if(x)settled.push(x);}));
+  await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,3000))]);
+  if(!settled.length)await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,5000))]);
+  let pick=settled.sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0]||null;
+  if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;
     t.cover=t.cover||pick.cover;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}
   t.detailsLoaded=true;t._best=true;
