@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T15:58:27.728Z",
+  "savedAt": "2026-12-14T15:59:14.411Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1995,15 +1995,15 @@
       "displayIndex": 1
     },
     {
-      "uid": "kuwo-MUSIC_232505324",
+      "uid": "kuwo-MUSIC_222602047",
       "source": "kuwo",
-      "title": "此去半生 (青衣戏腔版)",
-      "artist": "京剧·吴昊",
+      "title": "此去半生",
+      "artist": "L（桃籽）",
       "album": "此去半生",
-      "cover": "https://img1.kuwo.cn/star/albumcover/800/37/69/3610691249.jpg",
-      "songid": "MUSIC_232505324",
+      "cover": "https://kwimg4.kuwo.cn/star/albumcover/800/87/6/812801254.jpg",
+      "songid": "MUSIC_222602047",
       "keyword": "此去半生",
-      "displayIndex": 1,
+      "displayIndex": 2,
       "kuwoPage": 1
     }
   ],
@@ -2014,6 +2014,7 @@
   ],
   "deletedFavorites": [
     "qq-0038BYlZ1cwshU",
-    "qq-0037R9rC3J6T2x"
+    "qq-0037R9rC3J6T2x",
+    "kuwo-MUSIC_232505324"
   ]
 }
