@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T16:14:42.996Z",
+  "savedAt": "2026-12-14T16:14:57.732Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -24,18 +24,6 @@
       "songid": "003IjyNn4ZQf7E",
       "songMid": "003IjyNn4ZQf7E",
       "keyword": "POLSKA JUMPSTYLE Mr. Polska",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-001BXQDf3XNkES",
-      "source": "qq",
-      "title": "The Golden Triangle",
-      "artist": "郑亦钧",
-      "album": "猎毒人 电视剧原声带",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002R0Ugo16aqBf_1.jpg",
-      "songid": "001BXQDf3XNkES",
-      "songMid": "001BXQDf3XNkES",
-      "keyword": "The Golden Triangle 郑亦钧",
       "displayIndex": 1
     },
     {
@@ -2028,6 +2016,7 @@
     "qq-0038BYlZ1cwshU",
     "qq-0037R9rC3J6T2x",
     "kuwo-MUSIC_232505324",
-    "qq-000W2Ezo0XDp2H"
+    "qq-000W2Ezo0XDp2H",
+    "qq-001BXQDf3XNkES"
   ]
 }
