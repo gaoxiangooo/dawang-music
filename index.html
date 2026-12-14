@@ -611,9 +611,13 @@ async function searchQQ(kw,limit){
   /* QQ接口无分页参数，一次最多20首；下拉加载时换关键词变体继续请求、去重追加 */
   const page=curPage;
   const q=kw+(QQ_VARIANTS[page-1]||'');
-  const r=await fetchT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(q)+'&type=json');
+  try{const r=await fetchT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(q)+'&type=json');
   const j=await r.json();const data=Array.isArray(j)?j:(j.data||[]);
-  return data.map((it,i)=>({uid:'qq-'+it.song_mid,source:'qq',title:it.song_title,artist:it.singer_name,album:'',cover:null,songid:it.song_mid,songMid:it.song_mid,keyword:kw,displayIndex:(curPage-1)*200+i+1}));
+  if(data.length)return data.map((it,i)=>({uid:'qq-'+it.song_mid,source:'qq',title:it.song_title,artist:it.singer_name,album:'',cover:null,songid:it.song_mid,songMid:it.song_mid,keyword:kw,displayIndex:(curPage-1)*200+i+1}));}catch(e){}
+  const r2=await fetchT('https://api.qijieya.cn/meting/?server=tencent&type=search&id='+encodeURIComponent(q));
+  const j2=await r2.json();if(!Array.isArray(j2))return [];
+  return j2.map((it,i)=>{let mid='';try{mid=new URL(it.url).searchParams.get('id')||'';}catch(e){}
+    return {uid:'qq-'+mid,source:'qq',title:it.name,artist:it.artist,album:'',cover:it.pic,songid:mid,songMid:mid,keyword:kw,displayIndex:i+1};});
 }
 async function searchKuwo(kw,limit){
   const r=await fetchT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(kw)+'&page='+curPage+'&limit=200');
@@ -687,8 +691,12 @@ function qualityFromUrl(u){if(!u)return null;const m=u.split('?')[0].match(/\.(\
 async function ensureUrl(t){
   if(t.audioUrl&&t.detailsLoaded)return;
   if(t.source==='qq'){
-    const r=await fetchT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));
-    const d=await r.json();
+    let d={};try{const r=await fetchT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));
+    d=await r.json();}catch(e){}
+    if(!(d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url)){
+      for(const q of [1,2,3,4]){try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(t.songMid||t.songid)+'&quality='+q);
+        const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url){t.audioUrl=jv.data.url;
+          t.quality=/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'};break;}}catch(e){}}}
     t.audioUrl=d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url||t.audioUrl;
     t.cover=d.album_pic||d.singer_pic||t.cover;if(t.cover)document.body.style.setProperty('--bgimg','url("'+t.cover.replace(/^http:/,'https:')+'")');t.album=d.album_name||t.album;t.lyricLrc=d.song_lyric||'';
     if(d.song_play_url_sq||d.song_play_url_pq)t.quality={label:(((d.song_filename_sq||d.song_filename_pq||'').match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
