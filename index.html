@@ -596,10 +596,14 @@ async function searchKuwo(kw,limit){
   return data.map((it,i)=>({uid:'kuwo-'+it.rid,source:'kuwo',title:it.song,artist:it.singer,album:it.album,cover:it.picture,songid:String(it.rid),keyword:kw,displayIndex:i+1,kuwoPage:curPage}));
 }
 async function searchNetease(kw,limit){
-  const r=await fetchT('https://api.qijieya.cn/meting/?type=search&id='+encodeURIComponent(kw)+'&limit='+(limit||20)+'&server=netease');
-  const j=await r.json();if(!Array.isArray(j))return [];
-  return j.map((it,i)=>{let id='';try{id=new URL(it.url).searchParams.get('id')||'';}catch(e){}
-    return {uid:'netease-'+(id||i),source:'netease',title:it.name,artist:it.artist,album:'',cover:it.pic,songid:id,audioUrl:it.url,keyword:kw,displayIndex:i+1};});
+  try{const r=await fetchT('https://api.qijieya.cn/meting/?type=search&id='+encodeURIComponent(kw)+'&limit='+(limit||20)+'&server=netease');
+  const j=await r.json();
+  if(Array.isArray(j)&&j.length)return j.map((it,i)=>{let id='';try{id=new URL(it.url).searchParams.get('id')||'';}catch(e){}
+    return {uid:'netease-'+(id||i),source:'netease',title:it.name,artist:it.artist,album:'',cover:it.pic,songid:id,audioUrl:it.url,keyword:kw,displayIndex:i+1};});}catch(e){}
+  const r2=await fetchT('https://api.i-meto.com/meting/api?server=netease&type=search&id='+encodeURIComponent(kw));
+  const j2=await r2.json();if(!Array.isArray(j2))return [];
+  return j2.map((it,i)=>{let id='';try{id=new URL(it.url).searchParams.get('id')||'';}catch(e){}
+    return {uid:'netease-'+(id||i),source:'netease',title:it.title,artist:it.author,album:'',cover:it.pic,songid:id,audioUrl:it.url,keyword:kw,displayIndex:i+1};});
 }
 async function searchJoox(kw){
   const r=await fetchT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(kw)+'&token='+JOOX_TOKEN+'&br=4');
@@ -692,7 +696,8 @@ async function ensureUrl(t){
       if(/无损|母带|hi-res|atmos/i.test(name))t.quality={label:((links[name].split('?')[0].match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
       else t.quality={label:((name.match(/(\d+)$/)||[])[1]||'320')+'K',cls:'k'};break;}}
   }else if(t.source==='netease'){
-    if(!t.audioUrl&&t.songid)t.audioUrl='https://api.qijieya.cn/meting/?server=netease&type=url&id='+encodeURIComponent(t.songid);
+    if(!t.audioUrl){try{const list=await searchNetease(t.title+' '+t.artist);
+      const m=list.find(x=>x.title===t.title)||list[0];if(m)t.audioUrl=m.audioUrl;}catch(e){}}
     t.quality={label:'320K',cls:'k'};
   }
   if(t.audioUrl)t.audioUrl=t.audioUrl.replace(/^http:/,'https:');
