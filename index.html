@@ -740,7 +740,7 @@ async function ensureUrlNative(t){
 }
 
 /* ---------- 播放 ---------- */
-function qRank(q,src){if(src==="netease")return Math.min(parseInt(q&&q.label)||0,150);if(!q)return 0;if(q.cls==='lossless')return 1000;return parseInt(q.label)||0;}
+function qRank(q,src){if(src==="netease")return Math.min(parseInt(q&&q.label)||0,150);if(!q)return 0;if(q.cls==='lossless')return /iPhone|iPad/.test(navigator.userAgent)?300:1000;return parseInt(q.label)||0;}
 async function ensureUrl(t){
   
   const kw=t.title+' '+t.artist;
