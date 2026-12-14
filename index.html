@@ -891,7 +891,7 @@ function render(){
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title"><div class="tcell"><span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span><span class="twrap"><span class="tname">'+esc(t.title)+'</span></span></div></td>'
-      +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:inherit;text-decoration:none" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td><td class="qcell"><div style="display:flex;justify-content:center;gap:4px">'+q+'</div></td>'
+      +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:inherit;text-decoration:none" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td><td class="qcell"><div style="display:flex;justify-content:center;align-items:center;gap:4px;width:100%">'+q+'</div></td>'
       +'<td onclick="event.stopPropagation()">'
       +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+heartSvg(isFav(t))+'</button>'
       +'<button class="iconbtn" title="加入歌单" onclick="addToPlaylist(currentList()['+i+'])">＋</button>'
