@@ -698,6 +698,8 @@ async function ensureUrl(t){
       for(const q of [1,2,3,4]){try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(t.songMid||t.songid)+'&quality='+q);
         const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url){t.audioUrl=jv.data.url;
           t.quality=/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'};break;}}catch(e){}}}
+    if(!t.audioUrl){for(let a=0;a<2&&!t.audioUrl;a++){try{const rx=await fetchT('https://api.xunhuisi.store/API/QQMusic/Song.php?mid='+encodeURIComponent(t.songMid||t.songid)+'&type=json',8000);
+        const jx=await rx.json();if(jx.music_url){t.audioUrl=jx.music_url;t.cover=jx.cover||t.cover;t.quality={label:'192K',cls:'k'};}}catch(e){}}}
     t.audioUrl=d.song_play_url_sq||d.song_play_url_pq||d.song_play_url_hq||d.song_play_url_standard||d.song_play_url||t.audioUrl;
     t.cover=d.album_pic||d.singer_pic||t.cover;if(t.cover)document.body.style.setProperty('--bgimg','url("'+t.cover.replace(/^http:/,'https:')+'")');t.album=d.album_name||t.album;t.lyricLrc=d.song_lyric||'';
     if(d.song_play_url_sq||d.song_play_url_pq)t.quality={label:(((d.song_filename_sq||d.song_filename_pq||'').match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
