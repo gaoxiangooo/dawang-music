@@ -737,9 +737,14 @@ async function ensureUrl(t){
   const cross=async(searchFn,src)=>{try{let list=await searchFn(kw);
     if(!list.length)list=await searchFn(t.title);
     const norm=x=>String(x||'').toLowerCase().replace(/[\s\(\)（）\[\]【】]/g,'');
-    const m=list.find(x=>norm(x.title)===norm(t.title))||list.find(x=>norm(x.title).includes(norm(t.title)))||list[0];if(!m)return null;
-    const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false};
-    await ensureUrlNative(tmp);return tmp.audioUrl?tmp:null;}catch(e){return null;}};
+    const ms=list.filter(x=>norm(x.title)===norm(t.title)).slice(0,3);
+    if(!ms.length)ms.push(list[0]);
+    let best=null;
+    for(const m of ms){if(!m)continue;const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false};
+      try{await ensureUrlNative(tmp);}catch(e){}
+      if(tmp.audioUrl&&(!best||qRank(tmp.quality)>qRank(best.quality)))best=tmp;
+      if(best&&best.quality&&best.quality.cls==='lossless')break;}
+    return best;}catch(e){return null;}};
   if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));
   if(t.source!=='joox')cand.push(cross(searchJoox,'joox'));
   if(t.source!=='netease')cand.push(cross(searchNetease,'netease'));
