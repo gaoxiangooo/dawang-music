@@ -746,8 +746,8 @@ async function ensureUrl(t){
   cand.forEach(c=>c.then(x=>{if(x)settled.push(x);}));
   await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,2500))]);
   if(!settled.length)await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,5000))]);
-  let pick=settled.sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0]||null;
-  Promise.all(cand).then(()=>{const best=settled.sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0];
+  let pick=settled.sort((a,b)=>(qRank(b.quality)-qRank(a.quality))||((a.source==="kuwo"?0:1)-(b.source==="kuwo"?0:1)))[0]||null;
+  Promise.all(cand).then(()=>{const best=settled.sort((a,b)=>(qRank(b.quality)-qRank(a.quality))||((a.source==="kuwo"?0:1)-(b.source==="kuwo"?0:1)))[0];
     if(best&&qRank(best.quality)>qRank(t.quality)&&typeof current!=='undefined'&&current===t&&!audio.paused){
       const ct=audio.currentTime;t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
       t.cover=t.cover||best.cover;audio.src=t.audioUrl;audio.currentTime=ct;audio.play().catch(()=>{});
