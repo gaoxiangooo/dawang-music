@@ -890,7 +890,7 @@ function render(){
   if(tab==='results')fillAlbums(list.slice(start,start+PAGE_SIZE));
 }
 $('plselect').addEventListener('change',()=>{pageNum=1;render();});
-document.querySelectorAll('input[id^=src-]').forEach(x=>x.checked=true);if(/iPhone|iPad/.test(navigator.userAgent))document.getElementById('vol').style.display='none';loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').innerHTML='同步GitHub';ghPull(false);}else{$('ghbtn').innerHTML='同步GitHub';}
+document.querySelectorAll('input[id^=src-]').forEach(x=>x.checked=true);loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').innerHTML='同步GitHub';ghPull(false);}else{$('ghbtn').innerHTML='同步GitHub';}
 try{
   const last=parseInt(localStorage.getItem('dawang-music-last-export')||'0',10);
   if((favorites.length||playlists.length)&&(!last||Date.now()-last>7*24*3600*1000))
