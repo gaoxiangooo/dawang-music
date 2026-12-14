@@ -736,8 +736,9 @@ async function ensureUrl(t){
   cand.push(nativeP);
   const cross=async(searchFn,src)=>{try{let list=await searchFn(kw);
     if(!list.length)list=await searchFn(t.title);
-    const norm=x=>String(x||'').toLowerCase().replace(/[\s\(\)（）\[\]【】]/g,'');
-    const ms=list.filter(x=>norm(x.title)===norm(t.title)).slice(0,5);
+    const norm=x=>String(x||'').toLowerCase().replace(/[\s\(\)（）\[\]【】]/g,'').replace(/風/g,'风').replace(/愛/g,'爱').replace(/夢/g,'梦').replace(/樂/g,'乐').replace(/國/g,'国').replace(/這/g,'这').replace(/裡/g,'里').replace(/們/g,'们').replace(/為/g,'为').replace(/與/g,'与').replace(/時/g,'时').replace(/間/g,'间').replace(/後/g,'后').replace(/來/g,'来').replace(/過/g,'过').replace(/還/g,'还').replace(/進/g,'进').replace(/遠/g,'远').replace(/邊/g,'边').replace(/聽/g,'听').replace(/說/g,'说').replace(/話/g,'话').replace(/語/g,'语').replace(/誰/g,'谁').replace(/麼/g,'么').replace(/麼/g,'么');
+    let ms=list.filter(x=>norm(x.title)===norm(t.title)).slice(0,5);
+    if(!ms.length){const l2=await searchFn(t.title);ms=l2.filter(x=>norm(x.title)===norm(t.title)).slice(0,5);if(ms.length)list=l2;}
     if(!ms.length)ms.push(list[0]);
     let best=null;
     for(const m of ms){if(!m)continue;const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false};
