@@ -345,7 +345,15 @@ function savePrefs(){try{localStorage.setItem('music-prefs',JSON.stringify({src:
 document.querySelectorAll('input[id^=src-]').forEach(x=>x.addEventListener('change',savePrefs));
 document.getElementById('vol').addEventListener('input',savePrefs);
 const mb=document.getElementById('modebtn');if(mb)mb.addEventListener('click',()=>setTimeout(savePrefs,50));})();
-audio.addEventListener('error',()=>{if(current&&typeof next==='function')setTimeout(()=>next(true),600)});
+function tryNextCand(){const t=current;if(!t||!t._cands||!t._cands.length)return false;
+ const c=t._cands.shift();if(!c||!c.audioUrl)return tryNextCand();
+ t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source||t.source;
+ audio.src=t.audioUrl;audio.play().catch(()=>{});render();return true;}
+audio.addEventListener('error',()=>{if(!tryNextCand()&&current&&typeof next==='function')setTimeout(()=>next(true),600)});
+setInterval(()=>{if(current&&!audio.paused&&audio.readyState<2&&audio.currentTime===0){
+  if(!current._stall)current._stall=Date.now();
+  else if(Date.now()-current._stall>6000){current._stall=0;tryNextCand();}
+}else if(current)current._stall=0;},2000);
 function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」里新建一个歌单');return}
  if(playlists.length===1){const p=playlists[0];if(p.tracks.some(x=>x.uid===t.uid)){toast('歌单里已经有这首了');return}p.tracks.push(t);saveLib();toast('已加入「'+p.name+'」');return}
  let ov=document.getElementById('plpick');if(ov)ov.remove();ov=document.createElement('div');ov.id='plpick';
@@ -746,7 +754,7 @@ async function ensureUrl(t){
   cand.forEach(c=>c.then(x=>{if(x)settled.push(x);}));
   await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,2500))]);
   if(!settled.length)await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,5000))]);
-  let pick=settled.sort((a,b)=>(qRank(b.quality)-qRank(a.quality))||((a.source==="kuwo"?0:1)-(b.source==="kuwo"?0:1)))[0]||null;
+  t._cands=settled.slice();let pick=settled.sort((a,b)=>(qRank(b.quality)-qRank(a.quality))||((a.source==="kuwo"?0:1)-(b.source==="kuwo"?0:1)))[0]||null;
   Promise.all(cand).then(()=>{const best=settled.sort((a,b)=>(qRank(b.quality)-qRank(a.quality))||((a.source==="kuwo"?0:1)-(b.source==="kuwo"?0:1)))[0];
     if(best&&qRank(best.quality)>qRank(t.quality)&&typeof current!=='undefined'&&current===t&&!audio.paused){
       const ct=audio.currentTime;t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
