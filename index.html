@@ -328,14 +328,6 @@ table,td,th{-webkit-user-select:none;user-select:none;text-decoration:none!impor
 </head>
 <body spellcheck="false">
 
-<div id="gate" style="display:none;position:fixed;inset:0;background:#fafafa;z-index:100;align-items:center;justify-content:center">
-  <div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:36px 40px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.06)">
-    <div style="font-size:22px;font-weight:bold;color:#31c27c;margin-bottom:18px">GG音乐</div>
-    <input id="gatepw" type="password" placeholder="请输入密码" style="height:38px;border:1px solid #ddd;border-radius:19px;padding:0 16px;font-size:14px;outline:none;width:220px" onkeydown="if(event.key==='Enter')checkGate()">
-    <button onclick="checkGate()" style="height:38px;padding:0 22px;border:none;border-radius:19px;background:#31c27c;color:#fff;font-size:14px;cursor:pointer;margin-left:8px">进入</button>
-    <div id="gateerr" style="color:#e53935;font-size:13px;margin-top:12px;height:16px"></div>
-  </div>
-</div>
 <script>window.onerror=function(m){var t=document.getElementById("toast");if(t){t.textContent="页面报错："+m;t.style.display="block";}};let prevVol=100;function toggleMute(btn){const v=document.getElementById('vol');if(!btn.classList.contains('muted')){prevVol=+v.value||100;audio.volume=0;v.value=0;btn.classList.add('muted')}else{v.value=prevVol;audio.volume=prevVol/100;btn.classList.remove('muted')}v.style.background='linear-gradient(to right,rgba(255,255,255,.45) '+v.value+'%,rgba(255,255,255,.18) '+v.value+'%)';btn.style.opacity=1}
 setInterval(()=>{try{if(audio&&isFinite(audio.duration)&&audio.duration>0){const pc=audio.currentTime/audio.duration*100;const sk=document.getElementById('seek');sk.value=pc;sk.style.background='linear-gradient(to right,#fff '+pc+'%,rgba(255,255,255,.18) '+pc+'%)';document.getElementById('cur').textContent=fmt(audio.currentTime)}}catch(e){}},500);
 // prefs persist + error skip + playlist selector
@@ -352,22 +344,6 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
  ov.innerHTML='<div style="background:#222;border-radius:14px;padding:18px;min-width:240px;max-width:86vw"><div style="color:#fff;margin-bottom:12px">加到哪个歌单？</div>'+playlists.map((p,i)=>'<button data-i="'+i+'" style="display:block;width:100%;text-align:left;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:10px 12px;margin-bottom:8px">'+esc(p.name)+'（'+p.tracks.length+' 首）</button>').join('')+'<button data-i="-1" style="display:block;width:100%;background:transparent;border:none;color:#aaa;padding:6px">取消</button></div>';
  document.body.appendChild(ov);ov.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===ov)ov.remove();return}const i=+b.dataset.i;ov.remove();if(i<0)return;const p=playlists[i];if(p.tracks.some(x=>x.uid===t.uid)){toast('歌单里已经有这首了');return}p.tracks.push(t);saveLib();toast('已加入「'+p.name+'」')}}
 
-</script>
-<script>
-(function(){
-  if(!location.hostname.endsWith('github.io'))return;
-  var HASH='5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8';
-  if(localStorage.getItem('music-gate')===HASH)return;
-  var g=document.getElementById('gate');g.style.display='flex';
-  document.getElementById('gatepw').focus();
-  window.checkGate=async function(){
-    var v=document.getElementById('gatepw').value;
-    var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
-    var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-    if(hex===HASH){localStorage.setItem('music-gate',HASH);g.style.display='none';}
-    else document.getElementById('gateerr').textContent='密码不对';
-  };
-})();
 </script>
 <header>
   <div class="logo" onclick="location.reload()"><span style="font-family:Verdana,Geneva,sans-serif;letter-spacing:-1px">GG</span><span>音乐</span></div>
