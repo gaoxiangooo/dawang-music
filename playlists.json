@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T02:28:22.303Z",
+  "savedAt": "2026-12-14T15:58:20.846Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -2005,6 +2005,18 @@
       "songMid": "001JPWWk4BC1p4",
       "keyword": "囚笼",
       "displayIndex": 1
+    },
+    {
+      "uid": "kuwo-MUSIC_232505324",
+      "source": "kuwo",
+      "title": "此去半生 (青衣戏腔版)",
+      "artist": "京剧·吴昊",
+      "album": "此去半生",
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/37/69/3610691249.jpg",
+      "songid": "MUSIC_232505324",
+      "keyword": "此去半生",
+      "displayIndex": 1,
+      "kuwoPage": 1
     }
   ],
   "playlists": [],
