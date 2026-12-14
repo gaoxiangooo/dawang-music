@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T16:07:31.827Z",
+  "savedAt": "2026-12-14T16:14:42.996Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1928,7 +1928,7 @@
       "title": "Yeah!",
       "artist": "Usher",
       "album": "",
-      "cover": null,
+      "cover": "https://kwimg3.kuwo.cn/star/albumcover/800/s4s57/51/3327576844.jpg",
       "songid": "003JI3F44fO4AK",
       "songMid": "003JI3F44fO4AK",
       "keyword": "Yeah! Usher",
@@ -2003,6 +2003,18 @@
       "cover": "https://img4.kuwo.cn/star/albumcover/800/s4s44/3/173107768.jpg",
       "songid": "MUSIC_204292717",
       "keyword": "Hero's Come Back!! (英雄归来！！)",
+      "displayIndex": 1,
+      "kuwoPage": 1
+    },
+    {
+      "uid": "kuwo-MUSIC_47445760",
+      "source": "kuwo",
+      "title": "The Golden Triangle-《猎毒人》电视剧配乐",
+      "artist": "郑亦钧",
+      "album": "猎毒人 电视剧原声带",
+      "cover": "https://img2.kuwo.cn/star/albumcover/800/73/72/139786849.jpg",
+      "songid": "MUSIC_47445760",
+      "keyword": "The Golden Triangle",
       "displayIndex": 1,
       "kuwoPage": 1
     }
