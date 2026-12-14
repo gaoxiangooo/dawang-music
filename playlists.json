@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T16:07:12.185Z",
+  "savedAt": "2026-12-14T16:07:31.827Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1992,6 +1992,18 @@
       "songid": "MUSIC_222602047",
       "keyword": "此去半生",
       "displayIndex": 2,
+      "kuwoPage": 1
+    },
+    {
+      "uid": "kuwo-MUSIC_204292717",
+      "source": "kuwo",
+      "title": "Hero’s Come Back!!-《火影忍者疾风传》TV动画第221-250集片头曲",
+      "artist": "nobodyknows+",
+      "album": "NARUTO  SUPER HITS 2006-2008",
+      "cover": "https://img4.kuwo.cn/star/albumcover/800/s4s44/3/173107768.jpg",
+      "songid": "MUSIC_204292717",
+      "keyword": "Hero's Come Back!! (英雄归来！！)",
+      "displayIndex": 1,
       "kuwoPage": 1
     }
   ],
