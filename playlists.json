@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T17:11:33.375Z",
+  "savedAt": "2026-12-14T17:11:41.842Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -288,18 +288,6 @@
       "songid": "0026PZw31pJLqc",
       "songMid": "0026PZw31pJLqc",
       "keyword": "希望",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-001jeRAY4CR72J",
-      "source": "qq",
-      "title": "不甘",
-      "artist": "小乐哥",
-      "album": "不甘",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000u5hxS38lnp6_4.jpg",
-      "songid": "001jeRAY4CR72J",
-      "songMid": "001jeRAY4CR72J",
-      "keyword": "不甘",
       "displayIndex": 1
     },
     {
@@ -2029,6 +2017,7 @@
     "qq-0037R9rC3J6T2x",
     "kuwo-MUSIC_232505324",
     "qq-000W2Ezo0XDp2H",
-    "qq-001BXQDf3XNkES"
+    "qq-001BXQDf3XNkES",
+    "qq-001jeRAY4CR72J"
   ]
 }
