@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T19:30:43.627Z",
+  "savedAt": "2026-12-14T19:31:18.493Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -12,7 +12,8 @@
       "songid": "001t89MJ0O0KH7",
       "songMid": "001t89MJ0O0KH7",
       "keyword": "为爱痴狂",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "prefSource": "kuwo"
     },
     {
       "uid": "qq-003IjyNn4ZQf7E",
@@ -25,7 +26,7 @@
       "songMid": "003IjyNn4ZQf7E",
       "keyword": "POLSKA JUMPSTYLE Mr. Polska",
       "displayIndex": 1,
-      "prefSource": "joox"
+      "prefSource": "qq"
     },
     {
       "uid": "qq-001l5K9i1sSZKW",
