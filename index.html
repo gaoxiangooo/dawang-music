@@ -776,7 +776,7 @@ async function ensureUrl(t){
   await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,2500))]);
   if(!settled.length)await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,5000))]);
   try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');if(m[t.uid])t.prefSource=m[t.uid];}catch(e){}let pick=settled.sort((a,b)=>(((b.source===t.prefSource)-(a.source===t.prefSource))*10000)+(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
-  Promise.all(cand).then(()=>{const best=settled.sort((a,b)=>(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0];
+  Promise.all(cand).then(()=>{t._all=settled.slice();const best=settled.sort((a,b)=>(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0];
     if(best&&qRank(best.quality,best.source)>qRank(t.quality,t.playSource)&&typeof current!=='undefined'&&current===t){
       const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
       t.cover=t.cover||best.cover;audio.src=t.audioUrl;audio.currentTime=ct;audio.play().catch(()=>{});
