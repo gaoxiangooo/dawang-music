@@ -775,7 +775,7 @@ async function playTrack(t,list,idx){
   try{await ensureUrl(t);}catch(e){}
   if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playicon').className='qqicon qi-play';return;}
   $('cover').src=t.cover||'';$('ptitle').innerHTML=esc(t.title)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();
-  loadLyrics(t);audio.src=t.audioUrl;audio.play().catch(()=>toast('播放失败，可能是链接过期'));
+  loadLyrics(t);audio.src=t.audioUrl;audio.play().catch(()=>{if(!tryNextCand())toast('播放失败，可能是链接过期')});
 }
 function togglePlay(){if(!current){if(results.length)playTrack(results[0],results,0);return;}
   if(audio.paused)audio.play();else audio.pause();}
