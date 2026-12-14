@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T17:31:24.551Z",
+  "savedAt": "2026-12-14T17:32:04.954Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -680,22 +680,10 @@
       "title": "Such A Whora",
       "artist": "李牌牌",
       "album": "",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s19/89/4095607609.jpg",
       "songid": "000llO6G3s4EU7",
       "songMid": "000llO6G3s4EU7",
       "keyword": "Such A Whora",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-004a6D4b14LK4E",
-      "source": "qq",
-      "title": "萬千花蕊慈母悲哀",
-      "artist": "珂拉琪 Collage",
-      "album": "",
-      "cover": null,
-      "songid": "004a6D4b14LK4E",
-      "songMid": "004a6D4b14LK4E",
-      "keyword": "萬千花蕊慈母悲哀",
       "displayIndex": 1
     },
     {
@@ -1974,6 +1962,7 @@
     "qq-004ZsJZ30DxYyS",
     "qq-001xfrlS0fYS3z",
     "qq-001S1oNl4MXf91",
-    "qq-00006udG2OIaOC"
+    "qq-00006udG2OIaOC",
+    "qq-004a6D4b14LK4E"
   ]
 }
