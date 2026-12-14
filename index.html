@@ -743,7 +743,7 @@ async function ensureUrl(t){
   const settled=[];
   cand.forEach(c=>c.then(x=>{if(x)settled.push(x);}));
   await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,3000))]);
-  if(!settled.length)await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,5000))]);
+  if(!settled.some(x=>x.quality&&x.quality.cls==='lossless'))await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,4000))]);
   let pick=settled.sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0]||null;
   if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
