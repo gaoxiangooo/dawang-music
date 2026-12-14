@@ -665,7 +665,7 @@ function prevPage(){if(pageNum>1){pageNum--;render();window.scrollTo(0,0);}}
 function qualityFromUrl(u){if(!u)return null;const m=u.split('?')[0].match(/\.(\w+)$/);
   if(m&&['flac','wav','ape','alac','aiff'].includes(m[1].toLowerCase()))return{label:m[1].toUpperCase(),cls:'lossless'};
   return{label:'320K',cls:'k'};}
-async function ensureUrl(t){
+async function ensureUrlNative(t){
   if(t.audioUrl&&t.detailsLoaded)return;
   if(t.source==='qq'){
     let ok=false;
@@ -676,9 +676,9 @@ async function ensureUrl(t){
     if(!ok){/* QQ原接口挂了：用歌名+歌手去酷我/JOOX找同首歌播放 */
       const kw=t.title+' '+t.artist;
       const tryKuwo=(async()=>{try{const list=await searchKuwo(kw);const m=list.find(x=>x.title===t.title)||list[0];if(!m)return null;
-        const tmp={...m};await ensureUrl(tmp);return tmp.audioUrl?tmp:null;}catch(e){return null;}})();
+        const tmp={...m};await ensureUrlNative(tmp);return tmp.audioUrl?tmp:null;}catch(e){return null;}})();
       const tryJoox=(async()=>{try{const list=await searchJoox(kw);const m=list.find(x=>x.title===t.title)||list[0];if(!m)return null;
-        const tmp={...m,keyword:kw};await ensureUrl(tmp);return tmp.audioUrl?tmp:null;}catch(e){return null;}})();
+        const tmp={...m,keyword:kw};await ensureUrlNative(tmp);return tmp.audioUrl?tmp:null;}catch(e){return null;}})();
       const got=await Promise.all([tryKuwo,tryJoox]);
       const pick=got.find(x=>x&&x.quality&&x.quality.cls==='lossless')||got.find(Boolean);
       if(pick){t.audioUrl=pick.audioUrl;t.quality=pick.quality;t.cover=t.cover||pick.cover;}}
@@ -709,6 +709,37 @@ async function ensureUrl(t){
 }
 
 /* ---------- 播放 ---------- */
+function qRank(q){if(!q)return 0;if(q.cls==='lossless')return 1000;return parseInt(q.label)||0;}
+async function ensureUrl(t){
+  if(t.audioUrl&&t.detailsLoaded&&t._best)return;
+  const kw=t.title+' '+t.artist;
+  const cand=[];
+  const nativeP=(async()=>{const tmp={...t,audioUrl:null,detailsLoaded:false};try{await ensureUrlNative(tmp);}catch(e){}
+    return tmp.audioUrl?tmp:null;})();
+  cand.push(nativeP);
+  const cross=async(searchFn,src)=>{try{const list=await searchFn(kw);
+    const m=list.find(x=>x.title===t.title)||list[0];if(!m)return null;
+    const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false};
+    await ensureUrlNative(tmp);return tmp.audioUrl?tmp:null;}catch(e){return null;}};
+  if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));
+  if(t.source!=='joox')cand.push(cross(searchJoox,'joox'));
+  if(t.source!=='netease')cand.push(cross(searchNetease,'netease'));
+  if(t.source==='qq'&&t.songMid){ /* QQ备用接口 */
+    cand.push((async()=>{for(const q of [1,4]){try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(t.songMid)+'&quality='+q,5000);
+      const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url)return{audioUrl:jv.data.url,quality:/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'}};}catch(e){}}return null;})());
+    cand.push((async()=>{try{const rx=await fetchT('https://api.xunhuisi.store/API/QQMusic/Song.php?mid='+encodeURIComponent(t.songMid)+'&type=json',8000);
+      const jx=await rx.json();return jx.music_url?{audioUrl:jx.music_url,cover:jx.cover,quality:{label:'192K',cls:'k'}}:null;}catch(e){return null;}})());
+  }
+  const all=Promise.all(cand);
+  const got=await Promise.race([all,new Promise(r=>setTimeout(()=>r(null),4000))]);
+  let pick=null;
+  if(got)pick=got.filter(Boolean).sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0];
+  else{const first=await Promise.race(cand.map(c=>c.then(x=>x||new Promise(()=>{}))));pick=first;}
+  if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;
+    t.cover=t.cover||pick.cover;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}
+  t.detailsLoaded=true;t._best=true;
+}
+
 async function playTrack(t,list,idx){
   queue=list;qIndex=idx;current=t;$('cur').textContent='00:00';$('dur').textContent='00:00';$('seek').value=0;if(t.cover)document.body.style.setProperty('--bgimg','url("'+t.cover.replace(/^http:/,'https:')+'")');
   $('ptitle').textContent=t.title;$('partist').textContent=t.artist+' · '+SRCNAME[t.source];
