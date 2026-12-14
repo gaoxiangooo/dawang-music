@@ -742,9 +742,15 @@ async function ensureUrl(t){
   const orig=t.audioUrl;
   const settled=[];
   cand.forEach(c=>c.then(x=>{if(x)settled.push(x);}));
-  await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,3000))]);
-  if(!settled.some(x=>x.quality&&x.quality.cls==='lossless'))await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,4000))]);
+  await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,2500))]);
+  if(!settled.length)await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,5000))]);
   let pick=settled.sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0]||null;
+  Promise.all(cand).then(()=>{const best=settled.sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0];
+    if(best&&qRank(best.quality)>qRank(t.quality)&&typeof current!=='undefined'&&current===t&&!audio.paused){
+      const ct=audio.currentTime;t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
+      t.cover=t.cover||best.cover;audio.src=t.audioUrl;audio.currentTime=ct;audio.play().catch(()=>{});
+      $('cover').src=t.cover||'';$('ptitle').innerHTML=esc(t.title)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');
+      $('partist').textContent=t.artist+' · '+SRCNAME[t.playSource];render();}});
   if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
     t.cover=t.cover||pick.cover||(settled.find(x=>x.cover)||{}).cover;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}
