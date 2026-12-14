@@ -726,8 +726,10 @@ async function ensureUrl(t){
   const nativeP=(async()=>{const tmp={...t,audioUrl:null,detailsLoaded:false};try{await ensureUrlNative(tmp);}catch(e){}
     return tmp.audioUrl?tmp:null;})();
   cand.push(nativeP);
-  const cross=async(searchFn,src)=>{try{const list=await searchFn(kw);
-    const m=list.find(x=>x.title===t.title)||list[0];if(!m)return null;
+  const cross=async(searchFn,src)=>{try{let list=await searchFn(kw);
+    if(!list.length)list=await searchFn(t.title);
+    const norm=x=>String(x||'').toLowerCase().replace(/[\s\(\)（）\[\]【】]/g,'');
+    const m=list.find(x=>norm(x.title)===norm(t.title))||list.find(x=>norm(x.title).includes(norm(t.title)))||list[0];if(!m)return null;
     const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false};
     await ensureUrlNative(tmp);return tmp.audioUrl?tmp:null;}catch(e){return null;}};
   if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));
