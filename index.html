@@ -363,7 +363,7 @@ audio.addEventListener('error',()=>{if(!tryNextCand()&&current&&typeof next==='f
 setInterval(()=>{if(current&&audio.src&&!audio.ended){
   if(current._lt===audio.currentTime){
     if(!current._stall)current._stall=Date.now();
-    else if(Date.now()-current._stall>4000){current._stall=0;tryNextCand();}
+    else if(Date.now()-current._stall>3000){current._stall=0;tryNextCand();}
   }else{current._lt=audio.currentTime;current._stall=0;}
 }},2000);
 function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」里新建一个歌单');return}
