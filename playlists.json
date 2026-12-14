@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T17:30:55.361Z",
+  "savedAt": "2026-12-14T17:31:24.551Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -644,7 +644,7 @@
       "title": "출항 (Sailing)",
       "artist": "安艺恩",
       "album": "",
-      "cover": null,
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R300x300M000003lf85Q3FEB5F.jpg",
       "songid": "000CA7Qz0tjk5x",
       "songMid": "000CA7Qz0tjk5x",
       "keyword": "출항 (Sailing)",
@@ -656,7 +656,7 @@
       "title": "离别开出花 (弹唱版)",
       "artist": "就是南方凯",
       "album": "",
-      "cover": null,
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R300x300M000000xyAMz2BqIb7.jpg",
       "songid": "0025TjRq1JLmOa",
       "songMid": "0025TjRq1JLmOa",
       "keyword": "离别开出花 (弹唱版)",
@@ -668,22 +668,10 @@
       "title": "SHINING SOUL (Single Version)",
       "artist": "清水咲斗子",
       "album": "",
-      "cover": null,
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R300x300M000001OxhND2lmbrI.jpg",
       "songid": "000VwwzR4MRjTB",
       "songMid": "000VwwzR4MRjTB",
       "keyword": "SHINING SOUL (Single Version)",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-00006udG2OIaOC",
-      "source": "qq",
-      "title": "姑娘别哭泣",
-      "artist": "柯柯柯啊",
-      "album": "",
-      "cover": null,
-      "songid": "00006udG2OIaOC",
-      "songMid": "00006udG2OIaOC",
-      "keyword": "姑娘别哭泣",
       "displayIndex": 1
     },
     {
@@ -1985,6 +1973,7 @@
     "qq-001jeRAY4CR72J",
     "qq-004ZsJZ30DxYyS",
     "qq-001xfrlS0fYS3z",
-    "qq-001S1oNl4MXf91"
+    "qq-001S1oNl4MXf91",
+    "qq-00006udG2OIaOC"
   ]
 }
