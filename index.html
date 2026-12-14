@@ -345,6 +345,13 @@ function savePrefs(){try{localStorage.setItem('music-prefs',JSON.stringify({src:
 document.querySelectorAll('input[id^=src-]').forEach(x=>x.addEventListener('change',savePrefs));
 document.getElementById('vol').addEventListener('input',savePrefs);
 const mb=document.getElementById('modebtn');if(mb)mb.addEventListener('click',()=>setTimeout(savePrefs,50));})();
+function switchSource(t){if(!t||!t._all||!t._all.length){toast('先播放一次再切换音源');return;}
+ const srcs=[...new Set(t._all.map(c=>c.source).filter(Boolean))];
+ const cur=t.playSource;const nxt=srcs[(srcs.indexOf(cur)+1)%srcs.length];
+ const cands=t._all.filter(c=>c.source===nxt).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source));
+ if(!cands.length)return;const c=cands[0];
+ t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;
+ current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});render();}
 function tryNextCand(){const t=current;if(!t)return false;
  if(t._prev){const pv=t._prev;t._prev=null;t.audioUrl=pv.audioUrl;t.quality=pv.quality;t.playSource=pv.playSource;
   audio.src=t.audioUrl;audio.play().catch(()=>{});render();return true;}
@@ -766,7 +773,7 @@ async function ensureUrl(t){
   cand.forEach(c=>c.then(x=>{if(x)settled.push(x);}));
   await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,2500))]);
   if(!settled.length)await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,5000))]);
-  let pick=settled.sort((a,b)=>(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0]||null;t._cands=settled.slice(1);
+  let pick=settled.sort((a,b)=>(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
   Promise.all(cand).then(()=>{const best=settled.sort((a,b)=>(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0];
     if(best&&qRank(best.quality,best.source)>qRank(t.quality,t.playSource)&&typeof current!=='undefined'&&current===t){
       const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
@@ -908,7 +915,7 @@ function render(){
   tb.innerHTML=(paged?list.slice(start,start+PAGE_SIZE):list).map((t,ri)=>{const i=start+ri;
     if(!t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache-v2')||'{}');
       if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
-    const q=(tab!=='results'&&t.playSource)?'<span class="tag '+(t.quality?t.quality.cls:'k')+'">'+SRCNAME[t.playSource]+'</span>':'';
+    const q=(tab!=='results'&&t.playSource)?'<span class="tag '+(t.quality?t.quality.cls:'k')+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+SRCNAME[t.playSource]+'</span>':'';
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title"><div class="tcell"><span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span><span class="twrap"><span class="tname">'+esc(t.title)+'</span></span></div></td>'
