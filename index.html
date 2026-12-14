@@ -754,7 +754,7 @@ async function ensureUrl(t){
     return best;}catch(e){return null;}};
   if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));
   if(t.source!=='joox')cand.push(cross(searchJoox,'joox'));
-  if(t.source!=='netease')cand.push(cross(searchNetease,'netease'));
+  
   if(t.source==='qq'&&t.songMid){ /* QQ备用接口 */
     cand.push((async()=>{for(const q of [1,4]){try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(t.songMid)+'&quality='+q,5000);
       const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url)return{audioUrl:jv.data.url,quality:/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'}};}catch(e){}}return null;})());
