@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T15:58:20.846Z",
+  "savedAt": "2026-12-14T15:58:27.728Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -108,18 +108,6 @@
       "songid": "0028xm3V10ogwY",
       "songMid": "0028xm3V10ogwY",
       "keyword": "Witch Parade Assassin Ugress",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-0037R9rC3J6T2x",
-      "source": "qq",
-      "title": "此去半生 (青衣戏腔版)",
-      "artist": "京剧·吴昊",
-      "album": "此去半生",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000eyjQF0Kaube_5.jpg",
-      "songid": "0037R9rC3J6T2x",
-      "songMid": "0037R9rC3J6T2x",
-      "keyword": "此去半生 - 青衣戏腔版 昊轩京剧-吴昊",
       "displayIndex": 1
     },
     {
@@ -2025,6 +2013,7 @@
     "pl-1797168058206"
   ],
   "deletedFavorites": [
-    "qq-0038BYlZ1cwshU"
+    "qq-0038BYlZ1cwshU",
+    "qq-0037R9rC3J6T2x"
   ]
 }
