@@ -781,7 +781,7 @@ async function ensureUrl(t){
 
 async function playTrack(t,list,idx){
   queue=list;qIndex=idx;current=t;$('cur').textContent='00:00';$('dur').textContent='00:00';$('seek').value=0;if(t.cover)document.body.style.setProperty('--bgimg','url("'+t.cover.replace(/^http:/,'https:')+'")');
-  $('ptitle').textContent=t.title;$('partist').textContent=t.artist+' · '+SRCNAME[t.source];
+  $('ptitle').textContent=t.title;$('partist').textContent=t.artist+' · '+SRCNAME[t.playSource||t.source];
   $('cover').src=t.cover||'';$('playicon').className='qqicon qi-play';render();updateFavBtn();
   try{audio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const up=audio.play();if(up)up.catch(()=>{});}catch(e){}
   try{await ensureUrl(t);}catch(e){}
