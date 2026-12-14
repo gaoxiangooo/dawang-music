@@ -447,7 +447,7 @@ const ICON_PAUSE='<svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><p
 const SRCNAME={qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'};
 
 /* ---------- 歌单存储（与原站同格式，可互相导入导出） ---------- */
-function serialize(t){return {uid:t.uid,source:t.source,title:t.title,artist:t.artist,album:t.album,cover:t.cover,songid:t.songid,songMid:t.songMid,keyword:t.keyword,displayIndex:t.displayIndex,jooxIndex:t.jooxIndex,kuwoPage:t.kuwoPage};}
+function serialize(t){return {uid:t.uid,source:t.source,title:t.title,artist:t.artist,album:t.album,cover:t.cover,songid:t.songid,songMid:t.songMid,keyword:t.keyword,displayIndex:t.displayIndex,jooxIndex:t.jooxIndex,kuwoPage:t.kuwoPage,prefSource:t.prefSource};}
 function saveLib(){backupToNas(false);ghAutoPush();try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map((p,pi)=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)})),deletedPlaylists:deletedPlaylists,deletedFavorites:deletedFavorites}));}catch(e){}}
 function loadLib(){try{const d=JSON.parse(localStorage.getItem(LIB_KEY)||'null');if(!d)return;favorites=d.favorites||[];playlists=d.playlists||[];deletedPlaylists=d.deletedPlaylists||[];deletedFavorites=d.deletedFavorites||[];}catch(e){}}
 function exportData(){
