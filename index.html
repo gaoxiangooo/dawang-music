@@ -737,7 +737,7 @@ async function ensureUrl(t){
   const cross=async(searchFn,src)=>{try{let list=await searchFn(kw);
     if(!list.length)list=await searchFn(t.title);
     const norm=x=>String(x||'').toLowerCase().replace(/[\s\(\)（）\[\]【】]/g,'');
-    const ms=list.filter(x=>norm(x.title)===norm(t.title)).slice(0,3);
+    const ms=list.filter(x=>norm(x.title)===norm(t.title)).slice(0,5);
     if(!ms.length)ms.push(list[0]);
     let best=null;
     for(const m of ms){if(!m)continue;const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false};
