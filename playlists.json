@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T16:14:57.732Z",
+  "savedAt": "2026-12-14T17:11:33.375Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -248,7 +248,7 @@
       "title": "处处吻",
       "artist": "杨千嬅",
       "album": "",
-      "cover": null,
+      "cover": "https://img4.kuwo.cn/star/albumcover/800/57/52/2562818754.jpg",
       "songid": "001tqEqc0dkEni",
       "songMid": "001tqEqc0dkEni",
       "keyword": "处处吻",
@@ -260,7 +260,7 @@
       "title": "边界1999",
       "artist": "许美静",
       "album": "",
-      "cover": null,
+      "cover": "https://kwimg2.kuwo.cn/star/albumcover/800/s4s13/97/653769910.jpg",
       "songid": "002xYHDH1hWKGu",
       "songMid": "002xYHDH1hWKGu",
       "keyword": "边界1999",
@@ -272,7 +272,7 @@
       "title": "因为爱情",
       "artist": "陈奕迅",
       "album": "",
-      "cover": null,
+      "cover": "https://kwimg2.kuwo.cn/star/albumcover/800/32/94/2979737147.jpg",
       "songid": "004HdPmN0HZipA",
       "songMid": "004HdPmN0HZipA",
       "keyword": "因为爱情",
@@ -308,7 +308,7 @@
       "title": "没那么简单",
       "artist": "黄小琥",
       "album": "",
-      "cover": null,
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R300x300M000002Gbc9W0oOAS3.jpg",
       "songid": "003Ue6Ia32q4gl",
       "songMid": "003Ue6Ia32q4gl",
       "keyword": "没那么简单",
@@ -2003,6 +2003,18 @@
       "cover": "https://img2.kuwo.cn/star/albumcover/800/73/72/139786849.jpg",
       "songid": "MUSIC_47445760",
       "keyword": "The Golden Triangle",
+      "displayIndex": 1,
+      "kuwoPage": 1
+    },
+    {
+      "uid": "kuwo-MUSIC_623761785",
+      "source": "kuwo",
+      "title": "不甘",
+      "artist": "弦子",
+      "album": "不甘",
+      "cover": "https://kwimg3.kuwo.cn/star/albumcover/800/s4s87/67/2332229285.jpg",
+      "songid": "MUSIC_623761785",
+      "keyword": "不甘",
       "displayIndex": 1,
       "kuwoPage": 1
     }
