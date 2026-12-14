@@ -688,7 +688,7 @@ async function ensureUrlNative(t){
         const tmp={...m,keyword:kw};await ensureUrlNative(tmp);return tmp.audioUrl?tmp:null;}catch(e){return null;}})();
       const got=await Promise.all([tryKuwo,tryJoox]);
       const pick=got.find(x=>x&&x.quality&&x.quality.cls==='lossless')||got.find(Boolean);
-      if(pick){t.audioUrl=pick.audioUrl;t.quality=pick.quality;t.cover=t.cover||pick.cover;}}
+      if(pick){t.audioUrl=pick.audioUrl;t.quality=pick.quality;t.cover=t.cover||pick.cover||(settled.find(x=>x.cover)||{}).cover;}}
   }else if(t.source==='kuwo'){
     const r=await fetchT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br=1');
     const j=await r.json();const d=j.data||{};
@@ -745,7 +745,7 @@ async function ensureUrl(t){
   let pick=settled.sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0]||null;
   if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;
-    t.cover=t.cover||pick.cover;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}
+    t.cover=t.cover||pick.cover||(settled.find(x=>x.cover)||{}).cover;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}
   t.detailsLoaded=true;t._best=true;
 }
 
