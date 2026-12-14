@@ -720,7 +720,7 @@ async function ensureUrlNative(t){
 /* ---------- 播放 ---------- */
 function qRank(q){if(!q)return 0;if(q.cls==='lossless')return 1000;return parseInt(q.label)||0;}
 async function ensureUrl(t){
-  if(t.audioUrl&&t.detailsLoaded&&t._best)return;
+  
   const kw=t.title+' '+t.artist;
   const cand=[];
   const nativeP=(async()=>{const tmp={...t,audioUrl:null,detailsLoaded:false};try{await ensureUrlNative(tmp);}catch(e){}
