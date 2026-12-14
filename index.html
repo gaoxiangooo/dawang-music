@@ -772,7 +772,7 @@ async function ensureUrl(t){
       const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
       t.cover=t.cover||best.cover;audio.src=t.audioUrl;audio.currentTime=ct;audio.play().catch(()=>{});
       $('cover').src=t.cover||'';$('ptitle').innerHTML=esc(t.title)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');
-      $('partist').textContent=t.artist+' · '+SRCNAME[t.playSource];render();}});
+      $('partist').textContent=t.artist;render();}});
   if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
     t.cover=t.cover||pick.cover||(settled.find(x=>x.cover)||{}).cover;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}
@@ -781,7 +781,7 @@ async function ensureUrl(t){
 
 async function playTrack(t,list,idx){
   queue=list;qIndex=idx;current=t;$('cur').textContent='00:00';$('dur').textContent='00:00';$('seek').value=0;if(t.cover)document.body.style.setProperty('--bgimg','url("'+t.cover.replace(/^http:/,'https:')+'")');
-  $('ptitle').textContent=t.title;$('partist').textContent=t.artist+' · '+SRCNAME[t.playSource||t.source];
+  $('ptitle').textContent=t.title;$('partist').textContent=t.artist;
   $('cover').src=t.cover||'';$('playicon').className='qqicon qi-play';render();updateFavBtn();
   try{audio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const up=audio.play();if(up)up.catch(()=>{});}catch(e){}
   try{await ensureUrl(t);}catch(e){}
