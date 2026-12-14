@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T17:28:29.883Z",
+  "savedAt": "2026-12-14T17:30:55.361Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -164,7 +164,7 @@
       "title": "安和桥",
       "artist": "宋冬野",
       "album": "",
-      "cover": null,
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R300x300M000002VeS6r4L5fLZ.jpg",
       "songid": "001fpbwS2TUTjV",
       "songMid": "001fpbwS2TUTjV",
       "keyword": "安和桥 宋冬野",
@@ -212,7 +212,7 @@
       "title": "凄美地",
       "artist": "郭顶",
       "album": "",
-      "cover": null,
+      "cover": "https://img4.kuwo.cn/star/albumcover/800/s4s91/3/2667398452.jpg",
       "songid": "00057jkW1DsOrQ",
       "songMid": "00057jkW1DsOrQ",
       "keyword": "凄美地 郭顶",
@@ -296,7 +296,7 @@
       "title": "好心分手",
       "artist": "卢巧音",
       "album": "",
-      "cover": null,
+      "cover": "https://img2.kuwo.cn/star/albumcover/800/s4s13/2/2923414219.jpg",
       "songid": "0041tb0M0I8aNs",
       "songMid": "0041tb0M0I8aNs",
       "keyword": "好心分手",
@@ -308,7 +308,7 @@
       "title": "盛夏的果实",
       "artist": "莫文蔚",
       "album": "",
-      "cover": null,
+      "cover": "https://img3.kuwo.cn/star/albumcover/800/s4s49/58/3052577581.jpg",
       "songid": "0009BoCc0C2KFN",
       "songMid": "0009BoCc0C2KFN",
       "keyword": "盛夏的果实",
@@ -344,6 +344,7 @@
       "title": "来自天堂的魔鬼",
       "artist": "G.E.M.邓紫棋",
       "album": "",
+      "cover": "https://kwimg1.kuwo.cn/star/albumcover/800/s4s25/23/3583322828.jpg",
       "songid": "004dFFPd4JNv8q",
       "songMid": "004dFFPd4JNv8q",
       "keyword": "来自天堂的魔鬼",
@@ -607,7 +608,7 @@
       "title": "我的歌声里",
       "artist": "曲婉婷",
       "album": "",
-      "cover": null,
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R300x300M000001ZEgp33CTpK9.jpg",
       "songid": "003lIGUw2EDXaG",
       "songMid": "003lIGUw2EDXaG",
       "keyword": "我的歌声里",
@@ -619,22 +620,10 @@
       "title": "天下的乌鸦一般黑",
       "artist": "小炎同学",
       "album": "",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s3s99/7/3829896180.jpg",
       "songid": "004VApQx48Hw1s",
       "songMid": "004VApQx48Hw1s",
       "keyword": "天下的乌鸦一般黑",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-001S1oNl4MXf91",
-      "source": "qq",
-      "title": "Zhurek (halves)",
-      "artist": "Gim Bang",
-      "album": "",
-      "cover": null,
-      "songid": "001S1oNl4MXf91",
-      "songMid": "001S1oNl4MXf91",
-      "keyword": "Zhurek (halves)",
       "displayIndex": 1
     },
     {
@@ -643,7 +632,7 @@
       "title": "라라라 (啦啦啦)",
       "artist": "淑熙",
       "album": "",
-      "cover": null,
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R300x300M000003WD4Qq4VyeHX.jpg",
       "songid": "0016diYR2yZ3qe",
       "songMid": "0016diYR2yZ3qe",
       "keyword": "라라라 (啦啦啦)",
@@ -1995,6 +1984,7 @@
     "qq-001BXQDf3XNkES",
     "qq-001jeRAY4CR72J",
     "qq-004ZsJZ30DxYyS",
-    "qq-001xfrlS0fYS3z"
+    "qq-001xfrlS0fYS3z",
+    "qq-001S1oNl4MXf91"
   ]
 }
