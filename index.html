@@ -684,7 +684,7 @@ async function fillAlbums(list){let cache={};try{cache=JSON.parse(localStorage.g
       const d=await r.json();if(d.album_name){t.album=d.album_name;cache[t.uid]=d.album_name;changed=true;}}catch(e){}}));
   if(cached&&!changed)render();
   if(changed){try{localStorage.setItem('music-album-cache',JSON.stringify(cache));}catch(e){}render();}}
-function scrollPageTop(){const h=document.querySelector('header');if(h&&innerWidth<760)h.style.display=pageNum>1?'none':'';window.scrollTo(0,0);}
+function scrollPageTop(){const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.display=pageNum>1?'none':'';window.scrollTo(0,0);}
 async function nextPage(){const list=currentList();const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
   if(pageNum<pages){pageNum++;render();scrollPageTop();return;}
   if(tab==='results'&&!noMore){await loadMore();if(results.length>pageNum*PAGE_SIZE){pageNum++;render();scrollPageTop();}}}
