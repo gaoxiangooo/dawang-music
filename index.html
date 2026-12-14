@@ -324,6 +324,7 @@ table,td,th{-webkit-user-select:none;user-select:none;text-decoration:none!impor
 @media(max-width:760px){#player{display:flex!important;flex-direction:column!important;gap:22px!important}.controls{margin:6px 0!important}.progress{margin:4px 0!important}#modesrow{margin:6px 0 4px!important}}
 @media(max-width:760px){#player{gap:11px!important}.progwrap{width:100%!important}.progress{width:100%!important}#seek{width:100%!important;flex:1!important}}
 @media(min-width:761px){th:nth-child(5),td:nth-child(5){white-space:nowrap!important}}
+.sources{display:none!important}
 </style>
 </head>
 <body spellcheck="false">
@@ -883,7 +884,7 @@ function render(){
   if(tab==='results')fillAlbums(list.slice(start,start+PAGE_SIZE));
 }
 $('plselect').addEventListener('change',()=>{pageNum=1;render();});
-loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').innerHTML='同步GitHub';ghPull(false);}else{$('ghbtn').innerHTML='同步GitHub';}
+document.querySelectorAll('input[id^=src-]').forEach(x=>x.checked=true);loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').innerHTML='同步GitHub';ghPull(false);}else{$('ghbtn').innerHTML='同步GitHub';}
 try{
   const last=parseInt(localStorage.getItem('dawang-music-last-export')||'0',10);
   if((favorites.length||playlists.length)&&(!last||Date.now()-last>7*24*3600*1000))
