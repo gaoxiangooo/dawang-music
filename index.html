@@ -331,6 +331,7 @@ body[data-tab=favorites] td .tag[class*=src-],body[data-tab=playlists] td .tag[c
 @media(orientation:landscape) and (max-height:500px){.searchbox{margin-left:0!important}.logo{left:2vw!important;font-size:18px!important}td .iconbtn{display:inline-flex!important;vertical-align:middle}}
 @media(orientation:landscape) and (max-height:500px){header{gap:0!important}.logo{position:absolute!important;left:2vw!important}td:last-child{white-space:nowrap!important}td .iconbtn{display:inline-flex!important;width:30px!important;height:30px!important}}
 @media(orientation:landscape) and (max-height:500px){header{padding-left:16.5vw!important}.logo{left:1vw!important}.searchbox{width:50vw!important}main{padding-left:16.5vw!important;padding-right:2vw!important}table{width:76vw!important}.tabs,#tools{width:50vw!important}}
+.qcell{text-align:center!important;white-space:nowrap}
 </style>
 </head>
 <body spellcheck="false">
@@ -744,7 +745,7 @@ async function ensureUrl(t){
   if(!settled.length)await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,5000))]);
   let pick=settled.sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0]||null;
   if(!pick&&orig)t.audioUrl=orig;
-  if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;
+  if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
     t.cover=t.cover||pick.cover||(settled.find(x=>x.cover)||{}).cover;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}
   t.detailsLoaded=true;t._best=true;
 }
@@ -879,7 +880,7 @@ function render(){
   tb.innerHTML=(paged?list.slice(start,start+PAGE_SIZE):list).map((t,ri)=>{const i=start+ri;
     if(!t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache-v2')||'{}');
       if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
-    const q=t.quality?'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
+    const q=t.quality?((tab!=='results'&&t.playSource)?'<span class="tag '+t.quality.cls+'">'+SRCNAME[t.playSource]+'</span> ':'')+'<span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'';
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title"><div class="tcell"><span class="tag src src-'+t.source+'">'+SRCNAME[t.source]+'</span><span class="twrap"><span class="tname">'+esc(t.title)+'</span></span></div></td>'
