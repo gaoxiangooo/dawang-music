@@ -345,7 +345,10 @@ function savePrefs(){try{localStorage.setItem('music-prefs',JSON.stringify({src:
 document.querySelectorAll('input[id^=src-]').forEach(x=>x.addEventListener('change',savePrefs));
 document.getElementById('vol').addEventListener('input',savePrefs);
 const mb=document.getElementById('modebtn');if(mb)mb.addEventListener('click',()=>setTimeout(savePrefs,50));})();
-function tryNextCand(){const t=current;if(!t||!t._cands||!t._cands.length)return false;
+function tryNextCand(){const t=current;if(!t)return false;
+ if(t._prev){const pv=t._prev;t._prev=null;t.audioUrl=pv.audioUrl;t.quality=pv.quality;t.playSource=pv.playSource;
+  audio.src=t.audioUrl;audio.play().catch(()=>{});render();return true;}
+ if(!t._cands||!t._cands.length)return false;
  const c=t._cands.shift();if(!c||!c.audioUrl)return tryNextCand();
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source||t.source;
  audio.src=t.audioUrl;audio.play().catch(()=>{});render();return true;}
@@ -763,7 +766,7 @@ async function ensureUrl(t){
   let pick=settled.sort((a,b)=>(qRank(b.quality)-qRank(a.quality))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0]||null;t._cands=settled.slice(1);
   Promise.all(cand).then(()=>{const best=settled.sort((a,b)=>(qRank(b.quality)-qRank(a.quality))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0];
     if(best&&qRank(best.quality)>qRank(t.quality)&&typeof current!=='undefined'&&current===t&&!audio.paused){
-      const ct=audio.currentTime;t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
+      const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
       t.cover=t.cover||best.cover;audio.src=t.audioUrl;audio.currentTime=ct;audio.play().catch(()=>{});
       $('cover').src=t.cover||'';$('ptitle').innerHTML=esc(t.title)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');
       $('partist').textContent=t.artist+' · '+SRCNAME[t.playSource];render();}});
