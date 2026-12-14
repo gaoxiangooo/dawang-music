@@ -353,10 +353,12 @@ function tryNextCand(){const t=current;if(!t)return false;
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source||t.source;
  audio.src=t.audioUrl;audio.play().catch(()=>{});render();return true;}
 audio.addEventListener('error',()=>{if(!tryNextCand()&&current&&typeof next==='function')setTimeout(()=>next(true),600)});
-setInterval(()=>{if(current&&!audio.paused&&audio.readyState<2&&audio.currentTime===0){
-  if(!current._stall)current._stall=Date.now();
-  else if(Date.now()-current._stall>6000){current._stall=0;tryNextCand();}
-}else if(current)current._stall=0;},2000);
+setInterval(()=>{if(current&&!audio.paused){
+  if(current._lt===audio.currentTime){
+    if(!current._stall)current._stall=Date.now();
+    else if(Date.now()-current._stall>5000){current._stall=0;tryNextCand();}
+  }else{current._lt=audio.currentTime;current._stall=0;}
+}},2000);
 function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」里新建一个歌单');return}
  if(playlists.length===1){const p=playlists[0];if(p.tracks.some(x=>x.uid===t.uid)){toast('歌单里已经有这首了');return}p.tracks.push(t);saveLib();toast('已加入「'+p.name+'」');return}
  let ov=document.getElementById('plpick');if(ov)ov.remove();ov=document.createElement('div');ov.id='plpick';
