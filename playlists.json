@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-14T15:59:14.411Z",
+  "savedAt": "2026-12-14T16:07:12.185Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -12,18 +12,6 @@
       "songid": "001t89MJ0O0KH7",
       "songMid": "001t89MJ0O0KH7",
       "keyword": "为爱痴狂",
-      "displayIndex": 1
-    },
-    {
-      "uid": "qq-000W2Ezo0XDp2H",
-      "source": "qq",
-      "title": "Hero's Come Back!! (英雄归来！！)",
-      "artist": "nobodyknows+",
-      "album": "ヒーローズカムバック",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002GaU4m21PGb3_4.jpg",
-      "songid": "000W2Ezo0XDp2H",
-      "songMid": "000W2Ezo0XDp2H",
-      "keyword": "Hero's Come Back",
       "displayIndex": 1
     },
     {
@@ -2015,6 +2003,7 @@
   "deletedFavorites": [
     "qq-0038BYlZ1cwshU",
     "qq-0037R9rC3J6T2x",
-    "kuwo-MUSIC_232505324"
+    "kuwo-MUSIC_232505324",
+    "qq-000W2Ezo0XDp2H"
   ]
 }
