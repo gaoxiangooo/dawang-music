@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T10:42:36.271Z",
+  "savedAt": "2026-12-15T10:42:47.009Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -394,7 +394,8 @@
       "songid": "003lGbzY3YXO3o",
       "songMid": "003lGbzY3YXO3o",
       "keyword": "无赖",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "joox"
     },
     {
       "uid": "qq-000Sw6cm1GHNRw",
