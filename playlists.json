@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T11:29:08.943Z",
+  "savedAt": "2026-12-15T11:52:15.873Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1961,7 +1961,28 @@
       "lastGood": "kuwo"
     }
   ],
-  "playlists": [],
+  "playlists": [
+    {
+      "id": "pl-1797334802093",
+      "name": "歌单1",
+      "tracks": []
+    },
+    {
+      "id": "pl-1797335528529",
+      "name": "歌单2",
+      "tracks": []
+    },
+    {
+      "id": "pl-1797335532099",
+      "name": "歌单3",
+      "tracks": []
+    },
+    {
+      "id": "pl-1797335532871",
+      "name": "歌单4",
+      "tracks": []
+    }
+  ],
   "deletedPlaylists": [
     "pl-1797167431456",
     "pl-1797168058206",
