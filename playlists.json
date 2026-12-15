@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T11:00:39.561Z",
+  "savedAt": "2026-12-15T11:00:45.174Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -55,19 +55,6 @@
       "keyword": "夢のしずく Takako Matsu",
       "displayIndex": 1,
       "lastGood": "qq"
-    },
-    {
-      "uid": "qq-004eGDmg3mJNL5",
-      "source": "qq",
-      "title": "舞女泪 (乐队版)",
-      "artist": "脏手（指尖乐动）",
-      "album": "舞女泪 (乐队版)",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M0000023HDME0aS6TW_2.jpg",
-      "songid": "004eGDmg3mJNL5",
-      "songMid": "004eGDmg3mJNL5",
-      "keyword": "舞女泪 - 乐队版 脏手(指尖乐动)",
-      "displayIndex": 1,
-      "prefSource": "qq"
     },
     {
       "uid": "qq-002cBQzG0bBPqB",
@@ -1990,6 +1977,7 @@
     "qq-001xfrlS0fYS3z",
     "qq-001S1oNl4MXf91",
     "qq-00006udG2OIaOC",
-    "qq-004a6D4b14LK4E"
+    "qq-004a6D4b14LK4E",
+    "qq-004eGDmg3mJNL5"
   ]
 }
