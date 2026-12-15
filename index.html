@@ -898,7 +898,7 @@ function currentList(){
   const sel=$('plselect');const p=playlists.find(x=>x.id===sel.value)||playlists[0];
   return p?p.tracks:[];
 }
-function switchTab(t){tab=t;document.body.classList.toggle('pltab',t==='playlists');document.body.classList.toggle('restab',t==='results');pageNum=1;syncTabs();render();const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='hidden';}
+let plOpen=false;function switchTab(t){tab=t;plOpen=false;document.body.classList.toggle('pltab',t==='playlists');document.body.classList.toggle('restab',t==='results');pageNum=1;syncTabs();render();const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='hidden';}
 function playAllFav(){if(favorites.length)playTrack(favorites[0],favorites,0)}
 function syncTabs(){document.body.dataset.tab=tab;['results','favorites','playlists'].forEach(x=>$('tab-'+x).className=tab===x?'active':'');
   $('plselect').style.display='none';$('pllist').style.display=tab==='playlists'?'flex':'none';
@@ -906,8 +906,8 @@ function syncTabs(){document.body.dataset.tab=tab;['results','favorites','playli
 function render(){
   const sel=$('plselect');const keep=sel.value;
   sel.innerHTML=playlists.map((p,pi)=>'<option value="'+p.id+'">'+esc(p.name)+'（'+p.tracks.length+'）</option>').join('');
-  if(keep)sel.value=keep;$('pllist').innerHTML='<div class="plhead"><input type="checkbox" onclick="document.querySelectorAll(\'.plcheck\').forEach(x=>x.checked=this.checked)"><span class="plnum">序号</span><span class="plname">歌单名称</span><span class="plcount">歌曲数</span></div>'+playlists.map((p,pi)=> '<label class="plchip'+(p.id===sel.value?' on':'')+'"><input type="checkbox" class="plcheck" value="'+p.id+'" onclick="event.stopPropagation()"><span class="plnum">'+(pi+1)+'</span><span class="plname" onclick="document.getElementById(\'plselect\').value=\''+p.id+'\';pageNum=1;render()">'+esc(p.name)+'</span><span class="plcount">'+p.tracks.length+' 首</span></label>').join('');
-  const list=currentList();const tb=$('list');
+  if(keep)sel.value=keep;$('pllist').innerHTML='<div class="plhead"><input type="checkbox" onclick="document.querySelectorAll(\'.plcheck\').forEach(x=>x.checked=this.checked)"><span class="plnum">序号</span><span class="plname">歌单名称</span><span class="plcount">歌曲数</span></div>'+playlists.map((p,pi)=> '<label class="plchip'+(p.id===sel.value?' on':'')+'"><input type="checkbox" class="plcheck" value="'+p.id+'" onclick="event.stopPropagation()"><span class="plnum">'+(pi+1)+'</span><span class="plname" onclick="document.getElementById(\'plselect\').value=\''+p.id+'\';plOpen=true;pageNum=1;render()">'+esc(p.name)+'</span><span class="plcount">'+p.tracks.length+' 首</span></label>').join('');
+  const list=currentList();const tb=$('list');const hideSongs=tab==='playlists'&&!plOpen;document.querySelector('table').style.display=hideSongs?'none':'';$('pagerbar').style.display=hideSongs?'none':'';if(tab==='playlists'&&plOpen)$('pllist').innerHTML='<div class="plhead"><span class="plname" style="cursor:pointer" onclick="plOpen=false;render()">← 返回歌单</span></div>';
   $('empty').style.display=list.length?'none':'block';
   $('empty').textContent=tab==='results'?'还没有搜索结果':tab==='favorites'?'还没有收藏，点歌曲右边的 ♡ 收藏':'';
   const paged=true;const pages=paged?Math.max(1,Math.ceil(list.length/PAGE_SIZE)):1;if(pageNum>pages)pageNum=pages;
@@ -924,8 +924,7 @@ function render(){
       +'<td>'+esc(t.artist)+'</td><td>'+(t.album?'<a href="#" style="color:inherit;text-decoration:none" onclick="event.stopPropagation();event.preventDefault();searchAlbum(\''+esc(t.album).replace(/'/g,"\\'")+'\')">'+esc(t.album)+'</a>':'')+'</td><td class="qcell"><div style="display:flex;justify-content:center;align-items:center;gap:4px;width:100%">'+q+'</div></td>'
       +'<td onclick="event.stopPropagation()">'
       +'<button class="iconbtn'+(isFav(t)?' fav':'')+'" title="收藏" onclick="toggleFav(currentList()['+i+'])">'+heartSvg(isFav(t))+'</button>'
-      +'<button class="iconbtn" title="加入歌单" onclick="addToPlaylist(currentList()['+i+'])">＋</button>'
-      +'</td></tr>';
+      +'<button class="iconbtn" title="加入歌单" onclick="addToPlaylist(currentList()['+i+'])">＋</button>')+'</td></tr>';
   }).join('');
   if(tab==='results')fillAlbums(list.slice(start,start+PAGE_SIZE));
 }
