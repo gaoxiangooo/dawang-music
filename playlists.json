@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T10:42:53.738Z",
+  "savedAt": "2026-12-15T10:45:07.160Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -53,7 +53,8 @@
       "songid": "002gqg5T4PE8HR",
       "songMid": "002gqg5T4PE8HR",
       "keyword": "夢のしずく Takako Matsu",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq"
     },
     {
       "uid": "qq-004eGDmg3mJNL5",
