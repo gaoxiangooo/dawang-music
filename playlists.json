@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T12:47:06.612Z",
+  "savedAt": "2026-12-15T12:47:22.406Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1979,6 +1979,54 @@
           "keyword": "末班车",
           "displayIndex": 1,
           "jooxIndex": 1
+        },
+        {
+          "uid": "kuwo-MUSIC_929099",
+          "source": "kuwo",
+          "title": "末班车",
+          "artist": "萧煌奇",
+          "album": "孤独的和弦",
+          "cover": "https://img3.kuwo.cn/star/albumcover/800/27/95/209987294.jpg",
+          "songid": "MUSIC_929099",
+          "keyword": "末班车",
+          "displayIndex": 2,
+          "kuwoPage": 1
+        },
+        {
+          "uid": "kuwo-MUSIC_581283431",
+          "source": "kuwo",
+          "title": "末班车 (落日微醺烟嗓版)",
+          "artist": "落日微醺本薰",
+          "album": "末班车",
+          "cover": "https://img3.kuwo.cn/star/albumcover/800/s4s37/76/1271190765.jpg",
+          "songid": "MUSIC_581283431",
+          "keyword": "末班车",
+          "displayIndex": 3,
+          "kuwoPage": 1
+        },
+        {
+          "uid": "kuwo-MUSIC_618398492",
+          "source": "kuwo",
+          "title": "末班车 (烟嗓女版)",
+          "artist": "田园",
+          "album": "末班车（烟嗓女版）",
+          "cover": "https://img3.kuwo.cn/star/albumcover/800/s4s5/51/3485495128.jpg",
+          "songid": "MUSIC_618398492",
+          "keyword": "末班车",
+          "displayIndex": 5,
+          "kuwoPage": 1
+        },
+        {
+          "uid": "kuwo-MUSIC_15280463",
+          "source": "kuwo",
+          "title": "末班车 (Live)",
+          "artist": "林俊杰",
+          "album": "梦想的声音 第11期",
+          "cover": "https://img2.kuwo.cn/star/albumcover/800/s4s71/49/2295903681.jpg",
+          "songid": "MUSIC_15280463",
+          "keyword": "末班车",
+          "displayIndex": 6,
+          "kuwoPage": 1
         }
       ]
     },
