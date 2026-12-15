@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T12:43:54.755Z",
+  "savedAt": "2026-12-15T12:45:23.888Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -14,8 +14,7 @@
       "keyword": "为爱痴狂",
       "displayIndex": 1,
       "prefSource": "kuwo",
-      "lastGood": "joox",
-      "goodSource": "joox"
+      "lastGood": "joox"
     },
     {
       "uid": "qq-003IjyNn4ZQf7E",
@@ -28,8 +27,7 @@
       "songMid": "003IjyNn4ZQf7E",
       "keyword": "POLSKA JUMPSTYLE Mr. Polska",
       "displayIndex": 1,
-      "prefSource": "kuwo",
-      "lastGood": "qq"
+      "prefSource": "kuwo"
     },
     {
       "uid": "qq-001l5K9i1sSZKW",
@@ -54,8 +52,7 @@
       "songid": "002gqg5T4PE8HR",
       "songMid": "002gqg5T4PE8HR",
       "keyword": "夢のしずく Takako Matsu",
-      "displayIndex": 1,
-      "lastGood": "qq"
+      "displayIndex": 1
     },
     {
       "uid": "qq-002cBQzG0bBPqB",
@@ -68,7 +65,8 @@
       "songMid": "002cBQzG0bBPqB",
       "keyword": "壁上观 邓寓君(等什么君)",
       "displayIndex": 1,
-      "lastGood": "kuwo"
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-0028xm3V10ogwY",
@@ -212,8 +210,7 @@
       "songid": "00057jkW1DsOrQ",
       "songMid": "00057jkW1DsOrQ",
       "keyword": "凄美地 郭顶",
-      "displayIndex": 1,
-      "lastGood": "kuwo"
+      "displayIndex": 1
     },
     {
       "uid": "qq-001Ts3jJ0bykXN",
@@ -345,8 +342,7 @@
       "songid": "004dFFPd4JNv8q",
       "songMid": "004dFFPd4JNv8q",
       "keyword": "来自天堂的魔鬼",
-      "displayIndex": 1,
-      "lastGood": "joox"
+      "displayIndex": 1
     },
     {
       "uid": "qq-003bVCqX2SRdEW",
@@ -358,8 +354,7 @@
       "songid": "003bVCqX2SRdEW",
       "songMid": "003bVCqX2SRdEW",
       "keyword": "痴心绝对",
-      "displayIndex": 1,
-      "lastGood": "qq"
+      "displayIndex": 1
     },
     {
       "uid": "qq-0002b0CB4C7fTI",
@@ -371,8 +366,7 @@
       "songid": "0002b0CB4C7fTI",
       "songMid": "0002b0CB4C7fTI",
       "keyword": "手放开",
-      "displayIndex": 1,
-      "lastGood": "qq"
+      "displayIndex": 1
     },
     {
       "uid": "qq-003lGbzY3YXO3o",
@@ -384,8 +378,7 @@
       "songid": "003lGbzY3YXO3o",
       "songMid": "003lGbzY3YXO3o",
       "keyword": "无赖",
-      "displayIndex": 1,
-      "lastGood": "joox"
+      "displayIndex": 1
     },
     {
       "uid": "qq-000Sw6cm1GHNRw",
@@ -397,8 +390,7 @@
       "songid": "000Sw6cm1GHNRw",
       "songMid": "000Sw6cm1GHNRw",
       "keyword": "黄昏",
-      "displayIndex": 1,
-      "lastGood": "qq"
+      "displayIndex": 1
     },
     {
       "uid": "qq-000a1NuW1x8LMD",
