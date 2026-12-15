@@ -354,11 +354,11 @@ function switchSource(t){if(!t||!t._all||!t._all.length){toast('先播放一次�
  current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});render();}
 function tryNextCand(){const t=current;if(!t)return false;
  if(t._prev){const pv=t._prev;t._prev=null;t.audioUrl=pv.audioUrl;t.quality=pv.quality;t.playSource=pv.playSource;
-  audio.src=t.audioUrl;audio.play().catch(()=>{});render();return true;}
- if(!t._cands||!t._cands.length)return false;
+  audio.src=t.audioUrl;audio.play().catch(()=>tryNextCand());render();return true;}
+ if(!t._cands||!t._cands.length){if(!t._waitCand){t._waitCand=Date.now();const iv=setInterval(()=>{if(current!==t||Date.now()-t._waitCand>10000){clearInterval(iv);t._waitCand=0;return;}if(t._cands&&t._cands.length){clearInterval(iv);t._waitCand=0;tryNextCand();}},300);}return true;}
  const c=t._cands.shift();if(!c||!c.audioUrl)return tryNextCand();
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source||t.source;
- audio.src=t.audioUrl;audio.play().catch(()=>{});render();return true;}
+ audio.src=t.audioUrl;audio.play().catch(()=>tryNextCand());render();return true;}
 audio.addEventListener('waiting',()=>{setTimeout(()=>{if(audio.readyState<3)tryNextCand();},3000)});
 audio.addEventListener('error',()=>{if(!tryNextCand()&&current&&typeof next==='function')setTimeout(()=>next(true),600)});
 setInterval(()=>{if(current&&audio.src&&!audio.ended){
