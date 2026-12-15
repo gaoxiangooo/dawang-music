@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T10:11:25.835Z",
+  "savedAt": "2026-12-15T10:38:14.482Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -221,7 +221,8 @@
       "songid": "00057jkW1DsOrQ",
       "songMid": "00057jkW1DsOrQ",
       "keyword": "凄美地 郭顶",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "kuwo"
     },
     {
       "uid": "qq-001Ts3jJ0bykXN",
