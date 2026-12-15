@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T13:48:44.965Z",
+  "savedAt": "2026-12-15T13:48:53.422Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -2033,7 +2033,32 @@
     {
       "id": "pl-1797338823612",
       "name": "喜爱",
-      "tracks": []
+      "tracks": [
+        {
+          "uid": "netease-403710395",
+          "source": "netease",
+          "title": "末班车",
+          "artist": "苏见信 (信)",
+          "album": "",
+          "cover": "https://api.i-meto.com/meting/api?server=netease&type=pic&id=528865152667909&auth=b45f46ce14542ba8122882e92d4e34a49e756499",
+          "songid": "403710395",
+          "keyword": "末班车",
+          "displayIndex": 1,
+          "lastGood": "kuwo",
+          "goodSource": "kuwo"
+        },
+        {
+          "uid": "netease-168277",
+          "source": "netease",
+          "title": "末班车",
+          "artist": "萧煌奇",
+          "album": "",
+          "cover": "https://api.i-meto.com/meting/api?server=netease&type=pic&id=109951167239924603&auth=6e0bb5a356e23304e5f5c41755b9b736d3f77b43",
+          "songid": "168277",
+          "keyword": "末班车",
+          "displayIndex": 2
+        }
+      ]
     }
   ],
   "deletedPlaylists": [
