@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T12:46:55.932Z",
+  "savedAt": "2026-12-15T12:47:06.612Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1981,6 +1981,11 @@
           "jooxIndex": 1
         }
       ]
+    },
+    {
+      "id": "pl-1797338823612",
+      "name": "喜爱",
+      "tracks": []
     }
   ],
   "deletedPlaylists": [
