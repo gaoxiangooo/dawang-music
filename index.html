@@ -367,8 +367,98 @@ setInterval(()=>{if(current&&audio.src&&!audio.ended){
     else if(Date.now()-current._stall>3000){current._stall=0;tryNextCand();}
   }else{current._lt=audio.currentTime;current._stall=0;}
 }},2000);
-let addTrack=null;function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」里新建一个歌单');return;}addTrack=t;let d=document.getElementById('adddlg');if(!d){d=document.createElement('div');d.id='adddlg';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:99';document.body.appendChild(d);}d.innerHTML='<div style="background:#1f2b26;padding:24px;border-radius:12px;border:1px solid rgba(255,255,255,.15);display:flex;flex-direction:column;gap:10px;align-items:center;min-width:220px"><div style="color:#fff;font-size:15px">加入歌单</div>'+playlists.map((p,i)=>'<button onclick="confirmAdd('+i+')" style="padding:10px 18px;border-radius:8px;border:none;background:#31c27c;color:#fff;font-size:15px;cursor:pointer;width:100%">'+esc(p.name)+'</button>').join('')+'<button onclick="document.getElementById(\'adddlg\').style.display=\'none\'" style="padding:10px 18px;border-radius:8px;border:none;background:#31c27c;color:#fff;font-size:15px;cursor:pointer;width:100%">取消</button></div>';d.style.display='flex';}
-function confirmAdd(i){const p=playlists[i];document.getElementById('adddlg').style.display='none';if(!p||!addTrack)return;if(p.tracks.some(x=>x.uid===addTrack.uid)){toast('歌单里已经有这首了');return;}p.tracks.push(addTrack);saveLib();toast('已加入「'+p.name+'」');}
+function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」里新建一个歌单');return}
+ if(playlists.length===1){const p=playlists[0];if(p.tracks.some(x=>x.uid===t.uid)){toast('歌单里已经有这首了');return}p.tracks.push(t);saveLib();toast('已加入「'+p.name+'」');return}
+ let ov=document.getElementById('plpick');if(ov)ov.remove();ov=document.createElement('div');ov.id='plpick';
+ ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;display:flex;align-items:center;justify-content:center';
+ ov.innerHTML='<div style="background:#222;border-radius:14px;padding:18px;min-width:240px;max-width:86vw"><div style="color:#fff;margin-bottom:12px">加到哪个歌单？</div>'+playlists.map((p,i)=>'<button data-i="'+i+'" style="display:block;width:100%;text-align:left;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:10px 12px;margin-bottom:8px">'+esc(p.name)+'（'+p.tracks.length+' 首）</button>').join('')+'<button data-i="-1" style="display:block;width:100%;background:transparent;border:none;color:#aaa;padding:6px" style=\"padding:10px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:15px;cursor:pointer\">取消</button></div>';
+ document.body.appendChild(ov);ov.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===ov)ov.remove();return}const i=+b.dataset.i;ov.remove();if(i<0)return;const p=playlists[i];if(p.tracks.some(x=>x.uid===t.uid)){toast('歌单里已经有这首了');return}p.tracks.push(t);saveLib();toast('已加入「'+p.name+'」')}}
+
+</script>
+<header>
+  <div class="logo" onclick="location.reload()"><span style="font-family:Verdana,Geneva,sans-serif;letter-spacing:-1px">GG</span><span>音乐</span></div>
+  <div class="searchbox">
+    <input id="kw" placeholder="搜索歌曲、歌手" onkeydown="if(event.key==='Enter')doSearch()">
+    <button onclick="doSearch()">搜索</button>
+  </div>
+  <div class="sources">
+    <label><input type="checkbox" id="src-qq" checked> QQ音乐</label>
+    <label><input type="checkbox" id="src-kuwo" checked> 酷我音乐</label>
+    <label><input type="checkbox" id="src-netease" checked> 网易云音乐</label>
+    <label><input type="checkbox" id="src-joox" checked> JOOX</label>
+  </div>
+</header>
+<main>
+  <div class="tabs">
+    <button id="tab-results" onclick="switchTab('results')">搜索结果</button>
+    <button id="tab-favorites" class="active" onclick="switchTab('favorites')">我的收藏</button>
+    <button id="tab-playlists" onclick="switchTab('playlists')">自建歌单</button>
+  </div>
+  <div class="toolbar" id="tools">
+    <div class="trow">
+    <select id="plselect" style="display:none"></select><div id="pllist" style="display:none;flex:1 1 100%;flex-wrap:wrap;gap:8px"></div>
+    <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button> <button class="btn" id="delpl" style="display:none" onclick="delPlaylist()">删除歌单</button>
+    <button class="btn" id="playallbtn" onclick="playAllFav()">全部播放</button><button class="btn" id="nasbtn" onclick="setupNas()">同步NAS</button>
+    <button class="btn" id="ghbtn" onclick="setupGithub()">同步GitHub</button>
+    <button class="btn" onclick="exportData()">导出歌单</button>
+    <button class="btn" onclick="document.getElementById('importfile').click()">导入歌单</button>
+    </div>
+    <input type="file" id="importfile" accept=".json" style="display:none" onchange="importData(this)">
+  </div>
+  <table>
+    <thead><tr><th style="width:44px"></th><th>歌曲</th><th>歌手</th><th>专辑</th><th style="text-align:center">音源</th><th style="width:120px"></th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+  <div class="toolbar" id="pagerbar"><div class="trow"><span id="status">搜一首歌试试</span> <button class="btn" id="prevpage" onclick="prevPage();this.blur()">上一页</button> <span id="pageinfo"></span> <button class="btn" id="nextpage" onclick="nextPage();this.blur()">下一页</button></div></div>
+  <div class="empty" id="empty" style="display:none"></div>
+</main>
+<div id="lyricbox" style="display:block;position:fixed;right:16px;width:min(430px,92vw);bottom:84px;max-height:58vh;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow-y:auto;background:transparent;border:none;box-shadow:none;text-align:center;padding:18px 12px;z-index:5">
+  <div id="lyricmeta" style="text-align:center;color:rgba(255,255,255,.8);font-size:15px;line-height:2"></div><div id="lyriclines" style="color:rgba(255,255,255,.85);font-size:15px;line-height:2.2"></div>
+</div>
+<div id="player">
+  <img id="cover" alt="" style="display:none">
+  <div class="controls">
+    <button onclick="prev()" title="上一首"><span class="qqicon qi-prev"></span></button>
+    <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><span class="qqicon qi-play" id="playicon"></span></button>
+    <button onclick="next(true)" title="下一首"><span class="qqicon qi-next"></span></button>
+  </div>
+  <div class="progwrap"><div id="pinfo"><span id="ptitle"></span><span id="partist"></span><span class="ptime"><span id="cur">00:00</span> / <span id="dur">00:00</span></span></div>
+  <div class="progress"><input type="range" id="seek" value="0" min="0" max="100" step="0.1" oninput="seekTo(this.value)"></div></div>
+  <div id="modesrow" style="display:contents">
+  <button class="modebtn" id="modebtn" onclick="cycleMode()" title="播放模式"><span class="qqicon qi-order" id="modeicon"></span></button>
+  <button class="iconbtn" id="favbtn" data-x="1" onclick="toggleFavCurrent()" title="收藏"><span class="qqicon qi-like" id="favicon"></span></button>
+  <button class="iconbtn" onclick="downloadCurrent()" title="下载"><span class="qqicon qi-down"></span></button>
+  <button class="iconbtn" id="volbtn" onclick="toggleMute(this)" title="静音"><span class="qqicon qi-voice"></span></button>
+  <input type="range" id="vol" value="100" min="0" max="100" oninput="audio.volume=this.value/100;this.style.background='linear-gradient(to right,rgba(255,255,255,.45) '+this.value+'%,rgba(255,255,255,.18) '+this.value+'%)'" style="width:110px;background:linear-gradient(to right,rgba(255,255,255,.45) 100%,rgba(255,255,255,.18) 100%)">
+  </div>
+</div>
+<div id="toast"></div>
+<audio id="audio" playsinline preload="auto"></audio>
+<script>
+const JOOX_TOKEN='f84ao9lMF_q7husBWRfgUw';
+const LIB_KEY='pikachu-music-library-v1';
+const audio=document.getElementById('audio');
+let results=[],favorites=[],playlists=[],deletedPlaylists=[],deletedFavorites=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
+const $=id=>document.getElementById(id);
+function toast(m,ms){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms||2600);}
+function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function fmt(s){if(!isFinite(s))return '00:00';s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+const ICON_PLAY='<svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>';
+const ICON_PAUSE='<svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+const SRCNAME={qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'};
+
+/* ---------- 歌单存储（与原站同格式，可互相导入导出） ---------- */
+function serialize(t){return {uid:t.uid,source:t.source,title:t.title,artist:t.artist,album:t.album,cover:t.cover,songid:t.songid,songMid:t.songMid,keyword:t.keyword,displayIndex:t.displayIndex,jooxIndex:t.jooxIndex,kuwoPage:t.kuwoPage,prefSource:t.prefSource,lastGood:t.lastGood,goodSource:t.goodSource};}
+function saveLib(){backupToNas(false);ghAutoPush();try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map((p,pi)=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)})),deletedPlaylists:deletedPlaylists,deletedFavorites:deletedFavorites}));}catch(e){}}
+function loadLib(){try{const d=JSON.parse(localStorage.getItem(LIB_KEY)||'null');if(!d)return;favorites=d.favorites||[];playlists=d.playlists||[];deletedPlaylists=d.deletedPlaylists||[];deletedFavorites=d.deletedFavorites||[];}catch(e){}}
+function exportData(){
+  if(!favorites.length&&!playlists.length){toast('暂无可导出的歌单');return;}
+  const payload={version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map((p,pi)=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)})),deletedPlaylists:deletedPlaylists,deletedFavorites:deletedFavorites};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  a.download='音乐站歌单-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
+  try{localStorage.setItem('dawang-music-last-export',String(Date.now()));}catch(e){}
+  toast('已导出歌单文件，存好它清缓存也不怕');
+}
 function importData(input){
   const f=input.files[0];if(!f)return;
   f.text().then(txt=>{try{
