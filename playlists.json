@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T12:45:23.888Z",
+  "savedAt": "2026-12-15T12:45:36.532Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -78,7 +78,9 @@
       "songid": "0028xm3V10ogwY",
       "songMid": "0028xm3V10ogwY",
       "keyword": "Witch Parade Assassin Ugress",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "joox",
+      "goodSource": "joox"
     },
     {
       "uid": "qq-0033MFNn2V05n2",
