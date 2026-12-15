@@ -910,7 +910,7 @@ function syncTabs(){document.body.dataset.tab=tab;['results','favorites','playli
 function render(){
   const sel=$('plselect');const keep=sel.value;
   sel.innerHTML=playlists.map((p,pi)=>'<option value="'+p.id+'">'+esc(p.name)+'（'+p.tracks.length+'）</option>').join('');
-  if(keep)sel.value=keep;$('pllist').innerHTML='<div class="plhead"><span class="plh-check"></span><span class="plnum">序号</span><span class="plname">歌单名称</span><span class="plcount">歌曲数</span></div>'+playlists.map((p,pi)=> '<label class="plchip'+(p.id===sel.value?' on':'')+'"><input type="checkbox" class="plcheck" value="'+p.id+'" onclick="event.stopPropagation()"><span class="plnum">'+(pi+1)+'</span><span class="plname" onclick="document.getElementById(\'plselect\').value=\''+p.id+'\';pageNum=1;render()">'+esc(p.name)+'</span><span class="plcount">'+p.tracks.length+' 首</span></label>').join('');
+  if(keep)sel.value=keep;$('pllist').innerHTML='<div class="plhead"><input type="checkbox" onclick="document.querySelectorAll('.plcheck').forEach(x=>x.checked=this.checked)"><span class="plnum">序号</span><span class="plname">歌单名称</span><span class="plcount">歌曲数</span></div>'+playlists.map((p,pi)=> '<label class="plchip'+(p.id===sel.value?' on':'')+'"><input type="checkbox" class="plcheck" value="'+p.id+'" onclick="event.stopPropagation()"><span class="plnum">'+(pi+1)+'</span><span class="plname" onclick="document.getElementById(\'plselect\').value=\''+p.id+'\';pageNum=1;render()">'+esc(p.name)+'</span><span class="plcount">'+p.tracks.length+' 首</span></label>').join('');
   const list=currentList();const tb=$('list');
   $('empty').style.display=list.length?'none':'block';
   $('empty').textContent=tab==='results'?'还没有搜索结果':tab==='favorites'?'还没有收藏，点歌曲右边的 ♡ 收藏':'歌单是空的，在搜索结果里点 ＋ 加入';
