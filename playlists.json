@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T12:46:51.200Z",
+  "savedAt": "2026-12-15T12:46:55.932Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1966,7 +1966,21 @@
     {
       "id": "pl-1797338808200",
       "name": "自定义",
-      "tracks": []
+      "tracks": [
+        {
+          "uid": "joox-ZF02DE644C5065",
+          "source": "joox",
+          "title": "末班車",
+          "artist": "蕭煌奇",
+          "album": "孤獨的和絃",
+          "cover": null,
+          "songid": "795200",
+          "songMid": "ZF02DE644C5065",
+          "keyword": "末班车",
+          "displayIndex": 1,
+          "jooxIndex": 1
+        }
+      ]
     }
   ],
   "deletedPlaylists": [
