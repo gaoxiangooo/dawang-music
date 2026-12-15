@@ -942,5 +942,5 @@ try{
 }catch(e){}
 updateFavBtn();
 </script>
-</body>
+<script>setInterval(()=>{const th=document.querySelector('th:nth-child(5)');const btns=[...document.querySelectorAll('.toolbar .btn')].filter(b=>b.offsetParent);if(th&&btns.length){const b=btns[btns.length-1].getBoundingClientRect(),r=th.getBoundingClientRect();th.style.transform='translateX('+(b.left+b.width/2-(r.left+r.width/2))+'px)';}},1000);</script></body>
 </html>
