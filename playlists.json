@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T10:42:47.009Z",
+  "savedAt": "2026-12-15T10:42:53.738Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -407,7 +407,8 @@
       "songid": "000Sw6cm1GHNRw",
       "songMid": "000Sw6cm1GHNRw",
       "keyword": "黄昏",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq"
     },
     {
       "uid": "qq-000a1NuW1x8LMD",
