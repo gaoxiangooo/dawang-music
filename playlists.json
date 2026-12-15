@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T11:28:30.966Z",
+  "savedAt": "2026-12-15T11:28:46.805Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1961,7 +1961,13 @@
       "lastGood": "kuwo"
     }
   ],
-  "playlists": [],
+  "playlists": [
+    {
+      "id": "pl-1797334123801",
+      "name": "歌单1",
+      "tracks": []
+    }
+  ],
   "deletedPlaylists": [
     "pl-1797167431456",
     "pl-1797168058206",
