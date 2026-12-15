@@ -679,10 +679,9 @@ async function loadMore(){
 }
 function searchAlbum(name){$('kw').value=name;doSearch();}
 async function fillAlbums(list){let cache={};try{cache=JSON.parse(localStorage.getItem('music-album-cache')||'{}');}catch(e){}
-  let changed=false,cached=false;await Promise.all(list.filter(t=>t.source==='qq'&&!t.album).map(async t=>{
+  let changed=false,cached=false;await Promise.all(list.filter(t=>!t.album).map(async t=>{
     if(cache[t.uid]){t.album=cache[t.uid];cached=true;return;}
-    try{const r=await fetchT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));
-      const d=await r.json();if(d.album_name){t.album=d.album_name;cache[t.uid]=d.album_name;changed=true;}}catch(e){}}));
+    try{if(t.source==='qq'){const r=await fetchT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(t.keyword||t.title)+'&type=json&mid='+encodeURIComponent(t.songMid||t.songid));const d=await r.json();if(d.album_name){t.album=d.album_name;cache[t.uid]=d.album_name;changed=true;}}else{const c=await searchJoox(t.title+' '+t.artist,5);const m=c.find(x=>x.album);if(m){t.album=m.album;cache[t.uid]=m.album;changed=true;}}}catch(e){}}));
   if(cached&&!changed)render();
   if(changed){try{localStorage.setItem('music-album-cache',JSON.stringify(cache));}catch(e){}render();}}
 function scrollPageTop(){const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='hidden';}
