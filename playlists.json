@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T10:42:16.781Z",
+  "savedAt": "2026-12-15T10:42:36.271Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -381,7 +381,8 @@
       "songid": "0002b0CB4C7fTI",
       "songMid": "0002b0CB4C7fTI",
       "keyword": "手放开",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq"
     },
     {
       "uid": "qq-003lGbzY3YXO3o",
