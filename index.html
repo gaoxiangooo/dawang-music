@@ -448,7 +448,7 @@ const ICON_PAUSE='<svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><p
 const SRCNAME={qq:'QQ',kuwo:'酷我',netease:'网易云',joox:'JOOX'};
 
 /* ---------- 歌单存储（与原站同格式，可互相导入导出） ---------- */
-function serialize(t){return {uid:t.uid,source:t.source,title:t.title,artist:t.artist,album:t.album,cover:t.cover,songid:t.songid,songMid:t.songMid,keyword:t.keyword,displayIndex:t.displayIndex,jooxIndex:t.jooxIndex,kuwoPage:t.kuwoPage,prefSource:t.prefSource};}
+function serialize(t){return {uid:t.uid,source:t.source,title:t.title,artist:t.artist,album:t.album,cover:t.cover,songid:t.songid,songMid:t.songMid,keyword:t.keyword,displayIndex:t.displayIndex,jooxIndex:t.jooxIndex,kuwoPage:t.kuwoPage,prefSource:t.prefSource,lastGood:t.lastGood};}
 function saveLib(){backupToNas(false);ghAutoPush();try{localStorage.setItem(LIB_KEY,JSON.stringify({version:1,savedAt:new Date().toISOString(),favorites:favorites.map(serialize),playlists:playlists.map((p,pi)=>({id:p.id,name:p.name,tracks:p.tracks.map(serialize)})),deletedPlaylists:deletedPlaylists,deletedFavorites:deletedFavorites}));}catch(e){}}
 function loadLib(){try{const d=JSON.parse(localStorage.getItem(LIB_KEY)||'null');if(!d)return;favorites=d.favorites||[];playlists=d.playlists||[];deletedPlaylists=d.deletedPlaylists||[];deletedFavorites=d.deletedFavorites||[];}catch(e){}}
 function exportData(){
@@ -775,7 +775,7 @@ async function ensureUrl(t){
   cand.forEach(c=>c.then(x=>{if(x)settled.push(x);}));
   await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,2500))]);
   if(!settled.length)await Promise.race([Promise.all(cand),new Promise(r=>setTimeout(r,5000))]);
-  try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');if(m[t.uid])t.prefSource=m[t.uid];}catch(e){}let pick=settled.sort((a,b)=>(((b.source===t.prefSource)-(a.source===t.prefSource))*10000)+(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
+  try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');if(m[t.uid])t.prefSource=m[t.uid];try{const g=JSON.parse(localStorage.getItem('music-last-good')||'{}');if(g[t.uid])t.lastGood=g[t.uid];}catch(e){}}catch(e){}let pick=settled.sort((a,b)=>(((b.source===t.prefSource)-(a.source===t.prefSource))*10000+((b.source===t.lastGood)-(a.source===t.lastGood))*5000)+(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
   Promise.all(cand).then(async()=>{t._all=settled.slice();const best=settled.sort((a,b)=>(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0];
     if(best&&qRank(best.quality,best.source)>qRank(t.quality,t.playSource)&&typeof current!=='undefined'&&current===t){
       const probe=new Audio();probe.preload='auto';probe.src=best.audioUrl.replace(/^http:/,'https:');
@@ -842,7 +842,7 @@ async function downloadCurrent(){
 audio.addEventListener('play',()=>$('playicon').className='qqicon qi-pause');
 audio.addEventListener('pause',()=>$('playicon').className='qqicon qi-play');
 audio.addEventListener('ended',()=>next(false));
-audio.addEventListener('timeupdate',()=>{$('cur').textContent=fmt(audio.currentTime);
+audio.addEventListener('timeupdate',()=>{if(current&&audio.currentTime>3&&current.lastGood!==current.playSource){current.lastGood=current.playSource;try{const g=JSON.parse(localStorage.getItem('music-last-good')||'{}');g[current.uid]=current.playSource;localStorage.setItem('music-last-good',JSON.stringify(g));}catch(e){}saveLib();}$('cur').textContent=fmt(audio.currentTime);
   syncLyrics();if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#fff '+pc+'%,rgba(255,255,255,.18) '+pc+'%)';}});
 audio.addEventListener('loadedmetadata',()=>$('dur').textContent=fmt(audio.duration));
 
