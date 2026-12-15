@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T10:42:09.167Z",
+  "savedAt": "2026-12-15T10:42:16.781Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -368,7 +368,8 @@
       "songid": "003bVCqX2SRdEW",
       "songMid": "003bVCqX2SRdEW",
       "keyword": "痴心绝对",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq"
     },
     {
       "uid": "qq-0002b0CB4C7fTI",
