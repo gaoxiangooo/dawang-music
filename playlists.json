@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T15:05:57.719Z",
+  "savedAt": "2026-12-15T15:06:15.532Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -94,7 +94,8 @@
       "songid": "0033MFNn2V05n2",
       "songMid": "0033MFNn2V05n2",
       "keyword": "Children of the Dark Mono Inc.",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "prefSource": "kuwo"
     },
     {
       "uid": "qq-003n7rSV0G3pG5",
