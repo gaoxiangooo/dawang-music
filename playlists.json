@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T13:48:53.422Z",
+  "savedAt": "2026-12-15T13:48:58.633Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1962,105 +1962,7 @@
       "lastGood": "kuwo"
     }
   ],
-  "playlists": [
-    {
-      "id": "pl-1797338808200",
-      "name": "自定义",
-      "tracks": [
-        {
-          "uid": "joox-ZF02DE644C5065",
-          "source": "joox",
-          "title": "末班車",
-          "artist": "蕭煌奇",
-          "album": "孤獨的和絃",
-          "cover": null,
-          "songid": "795200",
-          "songMid": "ZF02DE644C5065",
-          "keyword": "末班车",
-          "displayIndex": 1,
-          "jooxIndex": 1
-        },
-        {
-          "uid": "kuwo-MUSIC_929099",
-          "source": "kuwo",
-          "title": "末班车",
-          "artist": "萧煌奇",
-          "album": "孤独的和弦",
-          "cover": "https://img3.kuwo.cn/star/albumcover/800/27/95/209987294.jpg",
-          "songid": "MUSIC_929099",
-          "keyword": "末班车",
-          "displayIndex": 2,
-          "kuwoPage": 1
-        },
-        {
-          "uid": "kuwo-MUSIC_581283431",
-          "source": "kuwo",
-          "title": "末班车 (落日微醺烟嗓版)",
-          "artist": "落日微醺本薰",
-          "album": "末班车",
-          "cover": "https://img3.kuwo.cn/star/albumcover/800/s4s37/76/1271190765.jpg",
-          "songid": "MUSIC_581283431",
-          "keyword": "末班车",
-          "displayIndex": 3,
-          "kuwoPage": 1
-        },
-        {
-          "uid": "kuwo-MUSIC_618398492",
-          "source": "kuwo",
-          "title": "末班车 (烟嗓女版)",
-          "artist": "田园",
-          "album": "末班车（烟嗓女版）",
-          "cover": "https://img3.kuwo.cn/star/albumcover/800/s4s5/51/3485495128.jpg",
-          "songid": "MUSIC_618398492",
-          "keyword": "末班车",
-          "displayIndex": 5,
-          "kuwoPage": 1
-        },
-        {
-          "uid": "kuwo-MUSIC_15280463",
-          "source": "kuwo",
-          "title": "末班车 (Live)",
-          "artist": "林俊杰",
-          "album": "梦想的声音 第11期",
-          "cover": "https://img2.kuwo.cn/star/albumcover/800/s4s71/49/2295903681.jpg",
-          "songid": "MUSIC_15280463",
-          "keyword": "末班车",
-          "displayIndex": 6,
-          "kuwoPage": 1
-        }
-      ]
-    },
-    {
-      "id": "pl-1797338823612",
-      "name": "喜爱",
-      "tracks": [
-        {
-          "uid": "netease-403710395",
-          "source": "netease",
-          "title": "末班车",
-          "artist": "苏见信 (信)",
-          "album": "",
-          "cover": "https://api.i-meto.com/meting/api?server=netease&type=pic&id=528865152667909&auth=b45f46ce14542ba8122882e92d4e34a49e756499",
-          "songid": "403710395",
-          "keyword": "末班车",
-          "displayIndex": 1,
-          "lastGood": "kuwo",
-          "goodSource": "kuwo"
-        },
-        {
-          "uid": "netease-168277",
-          "source": "netease",
-          "title": "末班车",
-          "artist": "萧煌奇",
-          "album": "",
-          "cover": "https://api.i-meto.com/meting/api?server=netease&type=pic&id=109951167239924603&auth=6e0bb5a356e23304e5f5c41755b9b736d3f77b43",
-          "songid": "168277",
-          "keyword": "末班车",
-          "displayIndex": 2
-        }
-      ]
-    }
-  ],
+  "playlists": [],
   "deletedPlaylists": [
     "pl-1797167431456",
     "pl-1797168058206",
@@ -2081,7 +1983,9 @@
     "pl-1797335584146",
     "pl-1797335587793",
     "pl-1797335591641",
-    "pl-1797335594706"
+    "pl-1797335594706",
+    "pl-1797338808200",
+    "pl-1797338823612"
   ],
   "deletedFavorites": [
     "qq-0038BYlZ1cwshU",
