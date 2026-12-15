@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T15:05:51.714Z",
+  "savedAt": "2026-12-15T15:05:57.719Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -69,7 +69,8 @@
       "songMid": "002cBQzG0bBPqB",
       "keyword": "壁上观 邓寓君(等什么君)",
       "displayIndex": 1,
-      "lastGood": "kuwo"
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-0028xm3V10ogwY",
