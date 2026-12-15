@@ -772,7 +772,7 @@ async function ensureUrl(t){
   }
   const orig=t.audioUrl;
   const settled=[];
-  cand.forEach(c=>c.then(x=>{if(x)settled.push(x);}));
+  cand.forEach(c=>c.then(x=>{if(x){settled.push(x);if(t._cands&&x!==settled[0])t._cands.push(x);}}));
   await Promise.race([Promise.all(cand),new Promise(r=>{const iv=setInterval(()=>{if(settled.length){clearInterval(iv);r();}},50);setTimeout(()=>{clearInterval(iv);r();},8000);})]);
   try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');if(m[t.uid])t.prefSource=m[t.uid];try{const g=JSON.parse(localStorage.getItem('music-last-good')||'{}');if(g[t.uid])t.lastGood=g[t.uid];}catch(e){}}catch(e){}let pick=settled[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
   Promise.all(cand).then(async()=>{t._all=settled.slice();const best=settled.filter(x=>x.quality&&x.quality.cls==='lossless').sort((a,b)=>((b.source===t.lastGood)-(a.source===t.lastGood))+(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0];
