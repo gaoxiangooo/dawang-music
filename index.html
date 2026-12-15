@@ -655,7 +655,7 @@ async function doSearch(){
   const kw=$('kw').value.trim();if(!document.querySelectorAll('input[id^=src-]:checked').length){toast('请至少选一个音源');return;}if(!kw){toast('先输入歌名或歌手');return;}
   lastKw=kw;curLimit=500;curPage=1;noMore=false;pageNum=1;
   $('status').textContent='搜索中…';results=[];
-  tab='results';pageNum=1;syncTabs();
+  tab='results';pageNum=1;syncTabs();{const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.display='none';}
   const seen=new Set();
   const all=await fetchSources(kw,curLimit,a=>{a.forEach(t=>{const k=t.source+'|'+t.title+'|'+t.artist;
     if(!seen.has(k)){seen.add(k);results.push(t);}});render();
