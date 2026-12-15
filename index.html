@@ -655,7 +655,7 @@ async function doSearch(){
   const kw=$('kw').value.trim();if(!document.querySelectorAll('input[id^=src-]:checked').length){toast('请至少选一个音源');return;}if(!kw){toast('先输入歌名或歌手');return;}
   lastKw=kw;curLimit=500;curPage=1;noMore=false;pageNum=1;
   $('status').textContent='搜索中…';results=[];
-  tab='results';pageNum=1;syncTabs();{const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.display='none';}
+  tab='results';pageNum=1;syncTabs();{const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='hidden';}
   const seen=new Set();
   const all=await fetchSources(kw,curLimit,a=>{a.forEach(t=>{const k=t.source+'|'+t.title+'|'+t.artist;
     if(!seen.has(k)){seen.add(k);results.push(t);}});render();
@@ -685,7 +685,7 @@ async function fillAlbums(list){let cache={};try{cache=JSON.parse(localStorage.g
       const d=await r.json();if(d.album_name){t.album=d.album_name;cache[t.uid]=d.album_name;changed=true;}}catch(e){}}));
   if(cached&&!changed)render();
   if(changed){try{localStorage.setItem('music-album-cache',JSON.stringify(cache));}catch(e){}render();}}
-function scrollPageTop(){const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.display='none';window.scrollTo(0,0);}
+function scrollPageTop(){const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='hidden';}
 async function nextPage(){const list=currentList();const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
   if(pageNum<pages){pageNum++;render();scrollPageTop();return;}
   if(tab==='results'&&!noMore){await loadMore();if(results.length>pageNum*PAGE_SIZE){pageNum++;render();scrollPageTop();}}}
@@ -903,7 +903,7 @@ function currentList(){
   const sel=$('plselect');const p=playlists.find(x=>x.id===sel.value)||playlists[0];
   return p?p.tracks:[];
 }
-function switchTab(t){tab=t;pageNum=1;syncTabs();render();const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.display='none';}
+function switchTab(t){tab=t;pageNum=1;syncTabs();render();const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='hidden';}
 function playAllFav(){if(favorites.length)playTrack(favorites[0],favorites,0)}
 function syncTabs(){document.body.dataset.tab=tab;['results','favorites','playlists'].forEach(x=>$('tab-'+x).className=tab===x?'active':'');
   $('plselect').style.display='none';$('pllist').style.display=tab==='playlists'?'flex':'none';
