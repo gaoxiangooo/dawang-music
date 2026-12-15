@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T10:41:40.606Z",
+  "savedAt": "2026-12-15T10:42:09.167Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -355,7 +355,8 @@
       "songid": "004dFFPd4JNv8q",
       "songMid": "004dFFPd4JNv8q",
       "keyword": "来自天堂的魔鬼",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "joox"
     },
     {
       "uid": "qq-003bVCqX2SRdEW",
