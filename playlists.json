@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-15T10:54:47.477Z",
+  "savedAt": "2026-12-15T10:58:02.529Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -66,7 +66,8 @@
       "songid": "004eGDmg3mJNL5",
       "songMid": "004eGDmg3mJNL5",
       "keyword": "舞女泪 - 乐队版 脏手(指尖乐动)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "prefSource": "qq"
     },
     {
       "uid": "qq-002cBQzG0bBPqB",
