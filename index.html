@@ -740,7 +740,7 @@ async function ensureUrlNative(t){
 }
 
 /* ---------- 播放 ---------- */
-function qRank(q,src){if(src==="netease")return Math.min(parseInt(q&&q.label)||0,150);if(!q)return 0;if(q.cls==='lossless')return /iPhone|iPad/.test(navigator.userAgent)?300:1000;return parseInt(q.label)||0;}
+function qRank(q,src){if(src==="netease")return Math.min(parseInt(q&&q.label)||0,150);if(!q)return 0;if(q.cls==='lossless')return 1000;return parseInt(q.label)||0;}
 async function ensureUrl(t){
   
   const kw=t.title+' '+t.artist;
@@ -778,6 +778,11 @@ async function ensureUrl(t){
   try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');if(m[t.uid])t.prefSource=m[t.uid];}catch(e){}let pick=settled.sort((a,b)=>(((b.source===t.prefSource)-(a.source===t.prefSource))*10000)+(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
   Promise.all(cand).then(()=>{t._all=settled.slice();const best=settled.sort((a,b)=>(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0];
     if(best&&qRank(best.quality,best.source)>qRank(t.quality,t.playSource)&&typeof current!=='undefined'&&current===t){
+      const probe=new Audio();probe.preload='auto';probe.src=best.audioUrl.replace(/^http:/,'https:');
+      const ok=await new Promise(r=>{const to=setTimeout(()=>r(false),4000);
+        probe.addEventListener('canplay',()=>{clearTimeout(to);r(true);},{once:true});
+        probe.addEventListener('error',()=>{clearTimeout(to);r(false);},{once:true});});
+      if(!ok||current!==t)return;
       const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
       t.cover=t.cover||best.cover;audio.src=t.audioUrl;audio.currentTime=ct;audio.play().catch(()=>{});
       $('cover').src=t.cover||'';$('ptitle').textContent=t.title;$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();}});
