@@ -790,7 +790,7 @@ async function ensureUrl(t){
   const cross=async searchFn=>{try{let list=await searchFn(kw);if(!list.length)list=await searchFn(t.title);
     let ms=list.filter(x=>norm(x.title)===norm(t.title)||norm(x.title).startsWith(norm(t.title))).slice(0,5);
     if(!ms.length){const l2=await searchFn(t.title);ms=l2.filter(x=>norm(x.title)===norm(t.title)||norm(x.title).startsWith(norm(t.title))).slice(0,5);}
-    ms=ms.filter(x=>/live/i.test(t.title)||!/live/i.test(x.title)).slice(0,5);
+    ms=ms.filter(x=>/live/i.test(t.title)||!/live/i.test(x.title)).sort((a,b)=>(norm(b.artist)===norm(t.artist))-(norm(a.artist)===norm(t.artist))).slice(0,2);
     if(!ms.length&&list[0])ms=[list[0]];
     ms.filter(Boolean).forEach(m=>variants(m,{_exact:norm(m.title)===norm(t.title),_artistOk:norm(m.artist)===norm(t.artist)||norm(m.artist).includes(norm(t.artist))||norm(t.artist).includes(norm(m.artist))}));}catch(e){}};
   if(t.source!=='kuwo')add(cross(searchKuwo).then(()=>null));
