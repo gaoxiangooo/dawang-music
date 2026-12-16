@@ -773,7 +773,7 @@ async function ensureUrl(t){
   Promise.all(cand).then(async()=>{t._all=settled.slice();const best=settled.filter(x=>x.quality&&x.quality.cls==='lossless').sort((a,b)=>((b.source===t.lastGood)-(a.source===t.lastGood))+(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0];
     if(best&&qRank(best.quality,best.source)>qRank(t.quality,t.playSource)&&typeof current!=='undefined'&&current===t){
       const probe=new Audio();probe.preload='auto';probe.src=best.audioUrl.replace(/^http:/,'https:');
-      const ok=await new Promise(r=>{const to=setTimeout(()=>r(false),4000);
+      const ok=await new Promise(r=>{const to=setTimeout(()=>r(true),4000);
         probe.addEventListener('canplay',()=>{clearTimeout(to);r(true);},{once:true});
         probe.addEventListener('error',()=>{clearTimeout(to);r(false);},{once:true});});
       if(!ok||current!==t)return;
