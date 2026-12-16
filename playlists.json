@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T11:16:07.766Z",
+  "savedAt": "2026-12-16T11:16:38.439Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -79,7 +79,7 @@
       "title": "Children Of The Dark",
       "artist": "Mono Inc.",
       "album": "Together Till the End",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M0000004N2oC1jyvrr_2.jpg",
+      "cover": "https://img4.kuwo.cn/star/albumcover/800/36/97/3428049820.jpg",
       "songid": "0033MFNn2V05n2",
       "songMid": "0033MFNn2V05n2",
       "keyword": "Children of the Dark Mono Inc.",
@@ -92,7 +92,7 @@
       "title": "末班车 (DJ Du remix)",
       "artist": "DJ Du",
       "album": "车载音乐 DJ 专属对白 6",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002VkPez2bGiVU_8.jpg",
+      "cover": null,
       "songid": "003n7rSV0G3pG5",
       "songMid": "003n7rSV0G3pG5",
       "keyword": "末班车 - DJ Du remix DJ Du",
@@ -104,7 +104,7 @@
       "title": "Star Sky",
       "artist": "Two Steps From Hell",
       "album": "Battlecry",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002hKKCC1LSc8y_5.jpg",
+      "cover": "https://img2.kuwo.cn/star/albumcover/800/s4s57/83/4245021973.jpg",
       "songid": "003BIyA14TxbEW",
       "songMid": "003BIyA14TxbEW",
       "keyword": "Star Sky Two Steps from Hell",
@@ -116,11 +116,13 @@
       "title": "The Mass",
       "artist": "Era",
       "album": "最HIGH的发烧低音测试碟",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000PRQWG2A8Tsv_16.jpg",
+      "cover": "https://img3.kuwo.cn/star/albumcover/800/s4s20/82/3192153315.png",
       "songid": "001WUxdz3xfIXP",
       "songMid": "001WUxdz3xfIXP",
       "keyword": "The Mass ERA",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "qq-003qBqiK1DVpGl",
