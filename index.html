@@ -352,7 +352,7 @@ function switchSource(t){if(!t||!t._all||!t._all.length){toast('先播放一次�
  const cands=t._all.filter(c=>c.source===nxt).sort((a,b)=>((a.quality&&a.quality.cls==='lossless')-(b.quality&&b.quality.cls==='lossless'))||qRank(b.quality,b.source)-qRank(a.quality,a.source));
  if(!cands.length)return;const c=cands[0];
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;t.prefSource=c.source;applyCandMeta(t,c);try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');m[t.uid]=c.source;localStorage.setItem('music-pref-source',JSON.stringify(m));}catch(e){}saveLib();
- current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();startLosslessWatch(t,true);toast('手动更换音源可试听无损',3000);}
+ current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();startLosslessWatch(t,true);if(!localStorage.getItem('music-manual-tip')){localStorage.setItem('music-manual-tip','1');toast('手动更换音源可试听无损',3000);}}
 function tryNextCand(){const t=current;if(!t)return false;
  if(t.quality&&t.quality.cls==='lossless'&&t._retried!==t.audioUrl){t._retried=t.audioUrl;const ct=audio.currentTime;audio.src=t.audioUrl;try{audio.currentTime=ct;}catch(e){}audio.play().catch(()=>tryNextCand());return true;}
  if(t._prev){const alt=(t._cands||[]).filter(x=>x.source===t.playSource&&x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&x.audioUrl!==t.audioUrl).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source))[0];
