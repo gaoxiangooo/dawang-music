@@ -671,9 +671,7 @@ async function doSearch(){
       if(parts.length>=2&&ti===parts[0]&&ar.includes(parts[1]))sc+=100;else if(ti===kw)sc+=80;
       else if(parts.length>=2&&ti.includes(parts[0])&&ar.includes(parts[1]))sc+=60;
       else if(ti.includes(kw)||ar.includes(kw))sc+=40;else if(parts.some(x=>ti.includes(x)))sc+=20;return sc;};
-    Object.values(buckets).forEach(b=>b.sort((a,b2)=>score(b2)-score(a)));
-    results=[];const srcs=Object.keys(buckets);const max=Math.max(0,...srcs.map(x=>buckets[x].length));
-    for(let i=0;i<max;i++)srcs.forEach(x=>{if(buckets[x][i])results.push(buckets[x][i]);});
+    results=Object.values(buckets).flat().sort((a,b2)=>score(b2)-score(a));
     render();$('status').textContent='共 '+results.length+' 首…';});
   render();
   $('status').textContent='共 '+results.length+' 首';
