@@ -353,10 +353,12 @@ function switchSource(t){if(!t||!t._all||!t._all.length){toast('先播放一次�
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;t.prefSource=c.source;applyCandMeta(t,c);try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');m[t.uid]=c.source;localStorage.setItem('music-pref-source',JSON.stringify(m));}catch(e){}saveLib();
  current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});render();}
 function tryNextCand(){const t=current;if(!t)return false;
- if(t._prev){const pv=t._prev;t._prev=null;t.audioUrl=pv.audioUrl;t.quality=pv.quality;t.playSource=pv.playSource;t.cover=pv.cover||null;t.lyricLrc=pv.lyricLrc||'';applyCoverBg(t);loadLyrics(t);
+ if(t._prev){const alt=(t._cands||[]).filter(x=>x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&x.audioUrl!==t.audioUrl).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source))[0];
+  if(alt){t._cands.splice(t._cands.indexOf(alt),1);const ct=audio.currentTime;t.audioUrl=alt.audioUrl.replace(/^http:/,'https:');t.quality=alt.quality;t.playSource=alt.source||t.source;applyCandMeta(t,alt);audio.src=t.audioUrl;try{audio.currentTime=ct;}catch(e){}audio.play().catch(()=>tryNextCand());render();return true;}
+  const pv=t._prev;t._prev=null;t.audioUrl=pv.audioUrl;t.quality=pv.quality;t.playSource=pv.playSource;t.cover=pv.cover||null;t.lyricLrc=pv.lyricLrc||'';applyCoverBg(t);loadLyrics(t);
   audio.src=t.audioUrl;audio.play().catch(()=>tryNextCand());render();setTimeout(()=>{if(t._upgrade)t._upgrade();},800);return true;}
  if(!t._cands||!t._cands.length){if(!t._waitCand){t._waitCand=Date.now();const iv=setInterval(()=>{if(current!==t||Date.now()-t._waitCand>25000){clearInterval(iv);t._waitCand=0;return;}if(t._cands&&t._cands.length){clearInterval(iv);t._waitCand=0;tryNextCand();}},300);}return true;}
- const c=t._cands.shift();if(!c||!c.audioUrl)return tryNextCand();
+ t._cands.sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source));const c=t._cands.shift();if(!c||!c.audioUrl)return tryNextCand();
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source||t.source;applyCandMeta(t,c);
  audio.src=t.audioUrl;audio.play().catch(()=>tryNextCand());render();return true;}
 audio.addEventListener('waiting',()=>{setTimeout(()=>{if(!audio.paused&&audio.readyState<3)tryNextCand();},1500)});
