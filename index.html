@@ -793,9 +793,7 @@ async function ensureUrl(t){
     ms=ms.filter(x=>/live/i.test(t.title)||!/live/i.test(x.title)).sort((a,b)=>(norm(b.artist)===norm(t.artist))-(norm(a.artist)===norm(t.artist))).slice(0,2);
     if(!ms.length&&list[0])ms=[list[0]];
     ms.filter(Boolean).forEach(m=>variants(m,{_exact:norm(m.title)===norm(t.title),_artistOk:norm(m.artist)===norm(t.artist)||norm(m.artist).includes(norm(t.artist))||norm(t.artist).includes(norm(m.artist))}));}catch(e){}};
-  if(t.source!=='kuwo')add(cross(searchKuwo).then(()=>null));
-  if(t.source!=='joox')add(cross(searchJoox).then(()=>null));
-  if(t.source!=='qq')add(cross(searchQQ).then(()=>null));if(t.source!=='落月')add(cross(searchLuoyue).then(()=>null));
+  add(cross(searchKuwo).then(()=>null));add(cross(searchJoox).then(()=>null));add(cross(searchQQ).then(()=>null));add(cross(searchLuoyue).then(()=>null));
   const orig=t.audioUrl;
   await Promise.race([firstP,new Promise(r=>setTimeout(r,5000))]);
   let pick=settled[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
