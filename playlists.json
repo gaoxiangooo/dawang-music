@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T16:35:25.240Z",
+  "savedAt": "2026-12-16T16:35:35.929Z",
   "favorites": [
     {
       "uid": "song-为爱痴狂|刘若英",
@@ -808,7 +808,13 @@
       "artist": "脏手（指尖乐动）"
     }
   ],
-  "playlists": [],
+  "playlists": [
+    {
+      "id": "pl-1797438932928",
+      "name": "1",
+      "tracks": []
+    }
+  ],
   "deletedPlaylists": [
     "pl-1797167431456",
     "pl-1797168058206",
