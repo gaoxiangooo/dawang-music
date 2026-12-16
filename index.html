@@ -853,7 +853,7 @@ async function loadLyrics(t){
   try{
   }catch(e){}
   lyricData=parseLrc(t.lyricLrc);
-  $('lyricmeta').innerHTML=(t.cover?'<img src="'+t.cover+'" onerror="this.remove()" style="width:210px;height:210px;object-fit:cover;display:block;margin:0 auto">':'')+'<div>歌曲名：'+esc(t.title)+'</div><div>歌手：'+esc(t.artist)+'</div><div>专辑：'+esc(t.album||'')+'</div>'
+  $('lyricmeta').innerHTML=(t.cover?'<img src="'+t.cover+'" onerror="this.remove()" style="width:210px;height:210px;object-fit:cover;display:block;margin:0 auto">':'')+'<div>歌曲名　'+esc(t.title)+'</div><div>歌手　'+esc(t.artist)+'</div><div>专辑　'+esc(t.album||'')+'</div>'
   $('lyriclines').innerHTML=lyricData.length?lyricData.map((l,i)=>'<div id="ly-'+i+'">'+esc(l.text||' ')+'</div>').join(''):'';
 }
 
