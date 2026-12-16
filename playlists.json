@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T11:17:13.179Z",
+  "savedAt": "2026-12-16T11:17:54.452Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -37,14 +37,14 @@
       "title": "大风在刮大雪在下 (合唱团版)",
       "artist": "六小乐",
       "album": "大风在刮大雪在下（别在这个冬把我丢下）",
-      "cover": "https://img3.kuwo.cn/star/albumcover/800/s4s21/63/1099497922.jpg",
+      "cover": null,
       "songid": "001l5K9i1sSZKW",
       "songMid": "001l5K9i1sSZKW",
       "keyword": "大风在刮大雪在下 - 合唱团版 六小乐",
       "displayIndex": 1,
       "prefSource": "kuwo",
-      "lastGood": "kuwo",
-      "goodSource": "kuwo"
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-002cBQzG0bBPqB",
