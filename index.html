@@ -441,7 +441,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
 const JOOX_TOKEN='f84ao9lMF_q7husBWRfgUw';
 const LIB_KEY='pikachu-music-library-v1';
 const audio=document.getElementById('audio');
-let results=[],favorites=[],playlists=[],deletedPlaylists=[],deletedFavorites=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
+let lastPlaySource='',results=[],favorites=[],playlists=[],deletedPlaylists=[],deletedFavorites=[],tab='results',current=null,queue=[],qIndex=-1,mode='none';
 const $=id=>document.getElementById(id);
 function toast(m,ms){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms||2600);}
 function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -796,7 +796,7 @@ async function ensureUrl(t){
   await Promise.race([firstP,new Promise(r=>setTimeout(r,5000))]);
   let pick=settled[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
   if(!pick&&orig)t.audioUrl=orig;
-  if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
+  if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;lastPlaySource=t.playSource;
     t.cover=(settled.find(x=>x.source==='kuwo'&&x.cover)||{}).cover||pick.cover||null;t.lyricLrc=pick.lyricLrc||'';}
   t.detailsLoaded=true;t._best=true;t._started=true;if(!t.playSource&&settled[0])t.playSource=settled[0].source;render();setTimeout(render,1000);setTimeout(render,3000);setTimeout(tryUpgrade,0);setTimeout(tryUpgrade,5100);startLosslessWatch(t);
 }
@@ -919,7 +919,7 @@ function render(){document.body.classList.toggle('nores',tab==='results'&&!resul
   tb.innerHTML=(paged?list.slice(start,start+PAGE_SIZE):list).map((t,ri)=>{const i=start+ri;
     if(!t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache-v2')||'{}');
       if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
-    const q=tab==='results'?'<span class="tag '+(t.quality?t.quality.cls:'k')+'">'+SRCNAME[t.source]+'</span>' :((t.playSource||(current&&current.title===t.title&&current.artist===t.artist&&current.playSource))?'<span class="tag '+(t.quality?t.quality.cls:'k')+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+(SRCNAME[t.playSource||current.playSource]||(t.playSource||current.playSource))+'</span>':'');
+    const q=tab==='results'?'<span class="tag '+(t.quality?t.quality.cls:'k')+'">'+SRCNAME[t.source]+'</span>' :((t.playSource||(current&&current.title===t.title&&current.artist===t.artist&&(current.playSource||lastPlaySource)))?'<span class="tag '+(t.quality?t.quality.cls:'k')+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+(SRCNAME[t.playSource||current.playSource||lastPlaySource]||(t.playSource||current.playSource||lastPlaySource))+'</span>':'');
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title"><div class="tcell"><span class="twrap"><span class="tname">'+esc(t.title)+'</span></span></div></td>'
