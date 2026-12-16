@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T01:05:54.468Z",
+  "savedAt": "2026-12-16T01:06:12.411Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -40,7 +40,9 @@
       "songid": "001l5K9i1sSZKW",
       "songMid": "001l5K9i1sSZKW",
       "keyword": "大风在刮大雪在下 - 合唱团版 六小乐",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "joox",
+      "goodSource": "joox"
     },
     {
       "uid": "qq-002cBQzG0bBPqB",
