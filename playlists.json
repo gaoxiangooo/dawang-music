@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T01:21:10.989Z",
+  "savedAt": "2026-12-16T01:22:13.305Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -964,11 +964,12 @@
       "title": "出山",
       "artist": "章智捷",
       "album": "",
-      "cover": null,
       "songid": "0009OjOC1MxcI3",
       "songMid": "0009OjOC1MxcI3",
       "keyword": "出山",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "joox",
+      "goodSource": "joox"
     },
     {
       "uid": "qq-002POsyB2A6kJ8",
