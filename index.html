@@ -713,7 +713,7 @@ async function ensureUrlNative(t){
       const pick=got.find(x=>x&&x.quality&&x.quality.cls==='lossless')||got.find(Boolean);
       if(pick){t.audioUrl=pick.audioUrl;t.quality=pick.quality;t.cover=pick.cover||null;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}}
   }else if(t.source==='kuwo'){
-    const rs=await Promise.all([1,5].map(async br=>{try{const r=await fetchT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br='+br);const j=await r.json();return j.data&&j.data.url?j.data:null;}catch(e){return null;}}));
+    const rs=await Promise.all((t._br?[t._br]:[1,5]).map(async br=>{try{const r=await fetchT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br='+br);const j=await r.json();return j.data&&j.data.url?j.data:null;}catch(e){return null;}}));
     const d=rs.find(x=>x&&['flac','wav','ape','alac','aiff'].includes(String(x.format||'').toLowerCase()))||rs.find(Boolean)||{};
     t.audioUrl=d.url||t.audioUrl;t.cover=d.picture||t.cover;t.album=d.album||t.album;
     if(d.format){const f=String(d.format).toLowerCase();
@@ -722,7 +722,7 @@ async function ensureUrlNative(t){
     const r=await fetchT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(t.keyword)+'&n='+(t.jooxIndex||t.displayIndex||1)+'&token='+JOOX_TOKEN+'&br=4');
     const j=await r.json();const links=(j.data&&j.data['播放链接'])||{};
     const order=['Atmos全景声','无损FLAC','Hi-Res无损','母带无损','OGG 320','MP3 320','AAC 192','OGG 192','MP3 128'];
-    for(const name of order){if(links[name]){t.audioUrl=links[name];
+    for(const name of order){if(t._lossyOnly&&/无损|母带|hi-res|atmos/i.test(name))continue;if(links[name]){t.audioUrl=links[name];
       if(/无损|母带|hi-res|atmos/i.test(name))t.quality={label:((links[name].split('?')[0].match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
       else t.quality={label:((name.match(/(\d+)$/)||[])[1]||'320')+'K',cls:'k'};break;}}
   }else if(t.source==='netease'){
@@ -743,32 +743,9 @@ function qRank(q,src){if(src==="netease")return Math.min(parseInt(q&&q.label)||0
 function applyCoverBg(t){if(t&&t.cover)document.body.style.setProperty('--bgimg','url("'+String(t.cover).replace(/^http:/,'https:')+'")');else document.body.style.removeProperty('--bgimg');}
 function applyCandMeta(t,c){t.cover=((t._all||[]).find(x=>x.source==='kuwo'&&x.cover)||{}).cover||(c&&c.cover)||t.cover||null;t.lyricLrc=(c&&c.lyricLrc)||'';applyCoverBg(t);loadLyrics(t);}
 async function ensureUrl(t){
-  
   const kw=t.title+' '+t.artist;
-  const cand=[];
-  const nativeP=(async()=>{const tmp={...t,audioUrl:null,detailsLoaded:false};try{await ensureUrlNative(tmp);}catch(e){}
-    return tmp.audioUrl?tmp:null;})();
-  cand.push(nativeP);
-  const cross=async(searchFn,src)=>{try{let list=await searchFn(kw);
-    if(!list.length)list=await searchFn(t.title);
-    const norm=x=>String(x||'').toLowerCase().replace(/[\s\(\)（）\[\]【】]/g,'').replace(/風/g,'风').replace(/愛/g,'爱').replace(/夢/g,'梦').replace(/樂/g,'乐').replace(/國/g,'国').replace(/這/g,'这').replace(/裡/g,'里').replace(/們/g,'们').replace(/為/g,'为').replace(/與/g,'与').replace(/時/g,'时').replace(/間/g,'间').replace(/後/g,'后').replace(/來/g,'来').replace(/過/g,'过').replace(/還/g,'还').replace(/進/g,'进').replace(/遠/g,'远').replace(/邊/g,'边').replace(/聽/g,'听').replace(/說/g,'说').replace(/話/g,'话').replace(/語/g,'语').replace(/誰/g,'谁').replace(/麼/g,'么').replace(/麼/g,'么');
-    let ms=list.filter(x=>(norm(x.title)===norm(t.title)||norm(x.title).startsWith(norm(t.title)))).slice(0,5);
-    if(!ms.length){const l2=await searchFn(t.title);ms=l2.filter(x=>(norm(x.title)===norm(t.title)||norm(x.title).startsWith(norm(t.title)))).slice(0,5);}
-    ms=ms.filter(x=>/live/i.test(t.title)||!/live/i.test(x.title)).slice(0,5);
-    if(!ms.length)ms.push(list[0]);
-    const got=await Promise.all(ms.filter(Boolean).map(async m=>{const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false,_exact:norm(m.title)===norm(t.title),_artistOk:norm(m.artist)===norm(t.artist)||norm(m.artist).includes(norm(t.artist))||norm(t.artist).includes(norm(m.artist))};
-      if(m.source==='qq'&&m.songMid){const rs=await Promise.all([4,1].map(async q=>{try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(m.songMid)+'&quality='+q,4000);const jv=await rv.json();return jv.code===0&&jv.data&&jv.data.url?jv.data:null;}catch(e){return null;}}));const d=rs.find(x=>x&&/flac/i.test(x.url))||rs.find(Boolean);if(d){tmp.source='落月';tmp.audioUrl=d.url;tmp.quality=/flac/i.test(d.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(d.kbps)||192)+'K',cls:'k'};}return tmp.audioUrl?tmp:null;}
-      try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;}));
-    return got.filter(Boolean).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source));}catch(e){return null;}};
-  if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));if(t.source!=='joox')cand.push(cross(searchJoox,'joox'));if(t.source!=='qq')cand.push(cross(searchQQ,'qq'));
-  
-  
-  if(t.source==='qq'&&t.songMid){ /* QQ备用接口 */
-    cand.push((async()=>{const rs=await Promise.all([4,1].map(async q=>{try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(t.songMid)+'&quality='+q,4000);const jv=await rv.json();return jv.code===0&&jv.data&&jv.data.url?jv.data:null;}catch(e){return null;}}));const d=rs.find(x=>x&&/flac/i.test(x.url))||rs.find(Boolean);return d?{source:'落月',audioUrl:d.url,quality:/flac/i.test(d.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(d.kbps)||192)+'K',cls:'k'}}:null;})());
-  }
-  const orig=t.audioUrl;
-  const settled=[];const triedLossless=new Set();let candDone=0;const candStart=Date.now();
-  const tryUpgrade=()=>{if((candDone<cand.length&&Date.now()-candStart<5000)||!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
+  const settled=[];const triedLossless=new Set();let pending=0;const candStart=Date.now();let firstResolve;const firstP=new Promise(r=>firstResolve=r);
+  const tryUpgrade=()=>{if((pending>0&&Date.now()-candStart<5000)||!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
     const best=settled.find(x=>x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&!triedLossless.has(x.audioUrl)&&qRank(x.quality,x.source)>qRank(t.quality,t.playSource));
     if(!best)return;triedLossless.add(best.audioUrl);
     const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource,cover:t.cover,lyricLrc:t.lyricLrc};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
@@ -776,9 +753,31 @@ async function ensureUrl(t){
     applyCandMeta(t,best);
     $('cover').src=t.cover||'';$('ptitle').textContent=t.title;$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();};
   t._upgrade=tryUpgrade;
-  cand.forEach(c=>c.then(x=>{(Array.isArray(x)?x:[x]).filter(Boolean).forEach(y=>{settled.push(y);if(t._cands&&y!==settled[0])t._cands.push(y);});const kc=settled.find(y=>y.source==='kuwo'&&y.cover);if(kc&&t.cover!==kc.cover){t.cover=kc.cover;applyCoverBg(t);if(t._started&&current===t)loadLyrics(t);}candDone++;tryUpgrade();}));
-  await Promise.race([Promise.all(cand),new Promise(r=>{const iv=setInterval(()=>{if(settled.length){clearInterval(iv);r();}},50);setTimeout(()=>{clearInterval(iv);r();},5000);})]);
-  try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');if(m[t.uid])t.prefSource=m[t.uid];try{const g=JSON.parse(localStorage.getItem('music-last-good')||'{}');if(g[t.uid])t.lastGood=g[t.uid];}catch(e){}}catch(e){}let pick=settled[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
+  const emit=y=>{if(!y||!y.audioUrl)return;settled.push(y);if(t._cands&&y!==settled[0])t._cands.push(y);
+    const kc=settled.find(z=>z.source==='kuwo'&&z.cover);if(kc&&t.cover!==kc.cover){t.cover=kc.cover;applyCoverBg(t);if(t._started&&current===t)loadLyrics(t);}
+    firstResolve();tryUpgrade();};
+  const add=pr=>{pending++;pr.then(emit).catch(()=>{}).finally(()=>{pending--;if(!pending)firstResolve();tryUpgrade();});};
+  const luoyue=(mid,meta)=>{[4,1].forEach(q=>add((async()=>{try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(mid)+'&quality='+q,4000);const jv=await rv.json();
+    if(jv.code===0&&jv.data&&jv.data.url)return{...meta,source:'落月',audioUrl:jv.data.url,quality:/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'}};}catch(e){}return null;})()));};
+  const variants=(base,meta)=>{if(base.source==='qq'&&base.songMid){luoyue(base.songMid,meta);return;}
+    if(base.source==='kuwo'){[1,5].forEach(br=>add((async()=>{const tmp={...base,...meta,keyword:kw,audioUrl:null,detailsLoaded:false,_br:br};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})()));return;}
+    if(base.source==='joox'){[false,true].forEach(lo=>add((async()=>{const tmp={...base,...meta,keyword:kw,audioUrl:null,detailsLoaded:false,_lossyOnly:lo};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})()));return;}
+    add((async()=>{const tmp={...base,...meta,keyword:kw,audioUrl:base.audioUrl||null,detailsLoaded:false};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})());};
+  variants(t,{});
+  if(t.source==='qq'&&t.songMid)luoyue(t.songMid,{});
+  const norm=x=>String(x||'').toLowerCase().replace(/[\s\(\)（）\[\]【】]/g,'').replace(/風/g,'风').replace(/愛/g,'爱').replace(/夢/g,'梦').replace(/樂/g,'乐').replace(/國/g,'国').replace(/這/g,'这').replace(/裡/g,'里').replace(/們/g,'们').replace(/為/g,'为').replace(/與/g,'与').replace(/時/g,'时').replace(/間/g,'间').replace(/後/g,'后').replace(/來/g,'来').replace(/過/g,'过').replace(/還/g,'还').replace(/進/g,'进').replace(/遠/g,'远').replace(/邊/g,'边').replace(/聽/g,'听').replace(/說/g,'说').replace(/話/g,'话').replace(/語/g,'语').replace(/誰/g,'谁').replace(/麼/g,'么');
+  const cross=async searchFn=>{try{let list=await searchFn(kw);if(!list.length)list=await searchFn(t.title);
+    let ms=list.filter(x=>norm(x.title)===norm(t.title)||norm(x.title).startsWith(norm(t.title))).slice(0,5);
+    if(!ms.length){const l2=await searchFn(t.title);ms=l2.filter(x=>norm(x.title)===norm(t.title)||norm(x.title).startsWith(norm(t.title))).slice(0,5);}
+    ms=ms.filter(x=>/live/i.test(t.title)||!/live/i.test(x.title)).slice(0,5);
+    if(!ms.length&&list[0])ms=[list[0]];
+    ms.filter(Boolean).forEach(m=>variants(m,{_exact:norm(m.title)===norm(t.title),_artistOk:norm(m.artist)===norm(t.artist)||norm(m.artist).includes(norm(t.artist))||norm(t.artist).includes(norm(m.artist))}));}catch(e){}};
+  if(t.source!=='kuwo')add(cross(searchKuwo).then(()=>null));
+  if(t.source!=='joox')add(cross(searchJoox).then(()=>null));
+  if(t.source!=='qq')add(cross(searchQQ).then(()=>null));
+  const orig=t.audioUrl;
+  await Promise.race([firstP,new Promise(r=>setTimeout(r,5000))]);
+  let pick=settled[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
   if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
     t.cover=(settled.find(x=>x.source==='kuwo'&&x.cover)||{}).cover||pick.cover||null;t.lyricLrc=pick.lyricLrc||'';}
