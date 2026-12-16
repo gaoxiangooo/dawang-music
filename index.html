@@ -851,7 +851,7 @@ function parseLrc(txt){const out=[];(txt||'').split(/\n/).forEach(line=>{
 async function loadLyrics(t){
   lyricData=[];lyricIdx=-1;$('lyriclines').innerHTML='<div>歌词加载中…</div>';
   try{
-    if(!t.lyricLrc){const sr=await fetchT('https://api.qijieya.cn/meting/?type=search&id='+encodeURIComponent(t.title)+'&limit=20&server=netease);const sj=await sr.json();const hit=(sj||[])[0];let id='';try{id=new URL(hit.url).searchParams.get('id')||''}catch(e){};if(id){const r=await fetchT('https://api.qijieya.cn/meting/?server=netease&type=lrc&id='+encodeURIComponent(id));t.lyricLrc=await r.text();}}
+    if(!t.lyricLrc){const sr=await fetchT('https://api.qijieya.cn/meting/?type=search&id='+encodeURIComponent(t.title)+'&limit=20&server=netease');const sj=await sr.json();const hit=(sj||[])[0];let id='';try{id=new URL(hit.url).searchParams.get('id')||''}catch(e){};if(id){const r=await fetchT('https://api.qijieya.cn/meting/?server=netease&type=lrc&id='+encodeURIComponent(id));t.lyricLrc=await r.text();}}
   }catch(e){}
   lyricData=parseLrc(t.lyricLrc);
   $('lyricmeta').innerHTML=(t.cover?'<img src="'+t.cover+'" onerror="this.remove()" style="width:210px;height:210px;object-fit:cover;display:block;margin:0 auto">':'')+'<div>歌曲名：'+esc(t.title)+'</div><div>歌手：'+esc(t.artist)+'</div><div>专辑：'+esc(t.album||'')+'</div>'
