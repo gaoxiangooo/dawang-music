@@ -345,7 +345,7 @@ document.querySelectorAll('input[id^=src-]').forEach(x=>x.addEventListener('chan
 document.getElementById('vol').addEventListener('input',savePrefs);
 const mb=document.getElementById('modebtn');if(mb)mb.addEventListener('click',()=>setTimeout(savePrefs,50));})();
 function startLosslessWatch(t,manual){if(t._watchLossless)clearInterval(t._watchLossless);t._watchStart=Date.now();t._watchLossless=setInterval(()=>{if(current!==t||audio.ended){clearInterval(t._watchLossless);t._watchLossless=0;return;}if(t.quality&&t.quality.cls==='lossless'&&!audio.paused&&audio.readyState>=3){clearInterval(t._watchLossless);t._watchLossless=0;return;}if(t._upgrade)t._upgrade();},1000);}
-function switchSource(t){if(!t||!t._all||!t._all.length){toast('先播放一次再切换音源');return;}
+function switchSource(t){if(!t)return;if(!t._all||!t._all.length){const list=currentList();playTrack(t,list,list.indexOf(t));return;}
  const srcs=[...new Set(t._all.map(c=>c.source).filter(Boolean))];
  const cur=t.playSource;const nxt=srcs[(srcs.indexOf(cur)+1)%srcs.length];
  const cands=t._all.filter(c=>c.source===nxt).sort((a,b)=>((a.quality&&a.quality.cls==='lossless')-(b.quality&&b.quality.cls==='lossless'))||qRank(b.quality,b.source)-qRank(a.quality,a.source));
