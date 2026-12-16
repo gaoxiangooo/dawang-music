@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T03:23:13.718Z",
+  "savedAt": "2026-12-16T03:23:19.645Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -735,7 +735,9 @@
       "songid": "0036Yriw3hzpxh",
       "songMid": "0036Yriw3hzpxh",
       "keyword": "大雨还在下 (烟嗓版)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-002YooxS0YcCwd",
