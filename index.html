@@ -775,11 +775,7 @@ async function ensureUrl(t){
   Promise.all(cand).then(async()=>{t._all=settled.slice();const seen=new Set();const bests=settled.filter(x=>x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&!seen.has(x.audioUrl)&&seen.add(x.audioUrl)).sort((a,b)=>((b.source===t.lastGood)-(a.source===t.lastGood))+(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)));
     for(const best of bests){
       if(!(qRank(best.quality,best.source)>qRank(t.quality,t.playSource))||typeof current==='undefined'||current!==t)break;
-      const probe=new Audio();probe.preload='auto';probe.src=best.audioUrl.replace(/^http:/,'https:');
-      const ok=await new Promise(r=>{const to=setTimeout(()=>r(true),4000);
-        probe.addEventListener('canplay',()=>{clearTimeout(to);r(true);},{once:true});
-        probe.addEventListener('error',()=>{clearTimeout(to);r(false);},{once:true});});
-      if(!ok||current!==t)continue;
+      if(current!==t)break;
       const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource,cover:t.cover,lyricLrc:t.lyricLrc};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
       audio.src=t.audioUrl;audio.currentTime=ct;audio.play().catch(()=>{});
       applyCandMeta(t,best);
