@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T01:41:06.428Z",
+  "savedAt": "2026-12-16T02:23:11.841Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -14,7 +14,8 @@
       "keyword": "为爱痴狂",
       "displayIndex": 1,
       "prefSource": "kuwo",
-      "lastGood": "joox"
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "qq-003IjyNn4ZQf7E",
