@@ -388,6 +388,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
     <label><input type="checkbox" id="src-kuwo" checked> 酷我音乐</label>
     <label><input type="checkbox" id="src-netease" checked> 网易云音乐</label>
     <label><input type="checkbox" id="src-joox" checked> JOOX</label>
+    <label><input type="checkbox" id="src-luoyue" checked> 落月</label>
   </div>
 </header>
 <main>
@@ -642,13 +643,18 @@ async function searchJoox(kw){
   const j=await r.json();const songs=(j&&j.code===200&&j.data&&j.data.songs)||[];
   return songs.map((it,i)=>({uid:'joox-'+(it.songmid||i),source:'joox',title:it['歌曲名称'],artist:it['歌手'],album:it['专辑'],cover:null,songid:it['歌曲ID'],songMid:it.songmid,keyword:kw,displayIndex:i+1,jooxIndex:i+1}));
 }
+async function searchLuoyue(kw){
+  const r=await fetchT('https://api.vkeys.cn/music/tencent/search/song?keyword='+encodeURIComponent(kw)+'&page='+curPage+'&limit=60');
+  const j=await r.json();const list=(j&&j.code===0&&j.data&&j.data.list)||[];
+  return list.map((it,i)=>({uid:'luoyue-'+(it.songMID||i),source:'落月',title:it.title,artist:it.singer,album:it.album||'',cover:it.albumImage||null,songid:it.songMID,songMid:it.songMID,keyword:kw,displayIndex:i+1}));
+}
 let lastKw='',curLimit=500,curPage=1,loadingMore=false,noMore=false,pageNum=1;const PAGE_SIZE=10;
 async function fetchSources(kw,limit,onEach){
   const retry=async fn=>{for(let a=0;a<2;a++){try{return await fn(kw,limit);}catch(e){}
     await new Promise(r=>setTimeout(r,1200*(a+1)));}return [];};
   const jobs=[];if($('src-qq').checked)jobs.push(retry(searchQQ));if($('src-joox').checked)jobs.push(retry(searchJoox));
   
-  if($('src-kuwo').checked)jobs.push(retry(searchKuwo));
+  if($('src-kuwo').checked)jobs.push(retry(searchKuwo));if($('src-luoyue')&&$('src-luoyue').checked)jobs.push(retry(searchLuoyue));
   
   
   return Promise.all(jobs.map(j=>j.then(a=>{if(onEach)onEach(a);return a;})));
@@ -658,10 +664,12 @@ async function doSearch(){
   lastKw=kw;curLimit=500;curPage=1;noMore=false;pageNum=1;
   $('status').textContent='搜索中…';results=[];
   tab='results';document.body.classList.add('restab');document.body.classList.remove('pltab');pageNum=1;syncTabs();{const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='hidden';}
-  const seen=new Set();
+  const seen=new Set();const buckets={};
   const all=await fetchSources(kw,curLimit,a=>{a.forEach(t=>{const k=t.source+'|'+t.title+'|'+t.artist;
-    if(!seen.has(k)){seen.add(k);results.push(t);}});render();
-    $('status').textContent='共 '+results.length+' 首…';});
+    if(!seen.has(k)){seen.add(k);(buckets[t.source]=buckets[t.source]||[]).push(t);}});
+    results=[];const srcs=Object.keys(buckets);const max=Math.max(0,...srcs.map(x=>buckets[x].length));
+    for(let i=0;i<max;i++)srcs.forEach(x=>{if(buckets[x][i])results.push(buckets[x][i]);});
+    render();$('status').textContent='共 '+results.length+' 首…';});
   render();
   $('status').textContent='共 '+results.length+' 首';
 }
@@ -728,6 +736,9 @@ async function ensureUrlNative(t){
     for(const name of order){if(t._lossyOnly&&/无损|母带|hi-res|atmos/i.test(name))continue;if(links[name]){t.audioUrl=links[name];
       if(/无损|母带|hi-res|atmos/i.test(name))t.quality={label:((links[name].split('?')[0].match(/\.(\w+)$/)||[])[1]||'FLAC').toUpperCase(),cls:'lossless'};
       else t.quality={label:((name.match(/(\d+)$/)||[])[1]||'320')+'K',cls:'k'};break;}}
+  }else if(t.source==='落月'){
+    for(const q of [4,1]){try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(t.songMid||t.songid)+'&quality='+q,4000);const jv=await rv.json();
+      if(jv.code===0&&jv.data&&jv.data.url){t.audioUrl=jv.data.url;t.quality=/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'};break;}}catch(e){}}
   }else if(t.source==='netease'){
     if(!t.audioUrl){try{const list=await searchNetease(t.title+' '+t.artist);
       const m=list.find(x=>x.title===t.title)||list[0];if(m)t.audioUrl=m.audioUrl;}catch(e){}}
