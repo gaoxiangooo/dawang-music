@@ -359,7 +359,7 @@ function tryNextCand(){const t=current;if(!t)return false;
  const c=t._cands.shift();if(!c||!c.audioUrl)return tryNextCand();
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source||t.source;applyCandMeta(t,c);
  audio.src=t.audioUrl;audio.play().catch(()=>tryNextCand());render();return true;}
-audio.addEventListener('waiting',()=>{setTimeout(()=>{if(audio.readyState<3)tryNextCand();},3000)});
+audio.addEventListener('waiting',()=>{setTimeout(()=>{if(audio.readyState<3)tryNextCand();},1500)});
 audio.addEventListener('error',()=>{if(!tryNextCand()&&current&&typeof next==='function')setTimeout(()=>next(true),600)});
 setInterval(()=>{if(current&&audio.src&&!audio.ended){
   if(current._lt===audio.currentTime){
