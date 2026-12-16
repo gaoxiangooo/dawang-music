@@ -746,6 +746,7 @@ function qRank(q,src){if(src==="netease")return Math.min(parseInt(q&&q.label)||0
 function applyCoverBg(t){if(t&&t.cover)document.body.style.setProperty('--bgimg','url("'+String(t.cover).replace(/^http:/,'https:')+'")');else document.body.style.removeProperty('--bgimg');}
 function applyCandMeta(t,c){t.cover=((t._all||[]).find(x=>x.source==='kuwo'&&x.cover)||{}).cover||(c&&c.cover)||t.cover||null;t.lyricLrc=(c&&c.lyricLrc)||'';applyCoverBg(t);loadLyrics(t);}
 async function ensureUrl(t){
+  if(t._fromSearch){try{await ensureUrlNative(t);}catch(e){}t.playSource=t.source;t.detailsLoaded=true;t._started=true;render();return;}
   const kw=t.title+' '+t.artist;
   const settled=[];const triedLossless=new Set();let pending=0;const candStart=Date.now();let firstResolve;const firstP=new Promise(r=>firstResolve=r);
   const tryUpgrade=()=>{if((pending>0&&Date.now()-candStart<5000)||!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
@@ -788,7 +789,7 @@ async function ensureUrl(t){
 }
 
 async function playTrack(t,list,idx){
-  queue=list;qIndex=idx;current=t;$('cur').textContent='00:00';$('dur').textContent='00:00';$('seek').value=0;applyCoverBg(t);
+  queue=list;qIndex=idx;current=t;t._fromSearch=(list===results);$('cur').textContent='00:00';$('dur').textContent='00:00';$('seek').value=0;applyCoverBg(t);
   $('ptitle').textContent=t.title;$('partist').textContent=t.artist;
   $('cover').src=t.cover||'';$('playicon').className='qqicon qi-play';render();updateFavBtn();
   try{audio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const up=audio.play();if(up)up.catch(()=>{});}catch(e){}
