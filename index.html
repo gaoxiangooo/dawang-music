@@ -773,7 +773,7 @@ async function ensureUrl(t){
     applyCandMeta(t,best);
     $('cover').src=t.cover||'';$('ptitle').textContent=t.title;$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();};
   t._upgrade=tryUpgrade;
-  const emit=y=>{if(!y||!y.audioUrl)return;settled.push(y);if(t._cands&&y!==settled[0])t._cands.push(y);
+  const emit=y=>{if(!y||!y.audioUrl)return;settled.push(y);t._all=settled.slice();if(t._cands&&y!==settled[0])t._cands.push(y);
     const kc=settled.find(z=>z.source==='kuwo'&&z.cover);if(kc&&t.cover!==kc.cover){t.cover=kc.cover;applyCoverBg(t);if(t._started&&current===t)loadLyrics(t);}
     firstResolve();tryUpgrade();};
   const add=pr=>{pending++;pr.then(emit).catch(()=>{}).finally(()=>{pending--;if(!pending)firstResolve();tryUpgrade();});};
