@@ -68,7 +68,7 @@ input[type=range]{accent-color:#31c27c}
 #seek::-moz-range-thumb,#vol::-moz-range-thumb{width:12px;height:12px;border:none;border-radius:50%;background:#31c27c}
 .modebtn{font-size:13px;border:1px solid #ddd;border-radius:14px;padding:4px 12px;background:#fff;color:#555;cursor:pointer}
 .modebtn.on{background:#31c27c;border-color:#31c27c;color:#fff}
-#toast{pointer-events:none;position:fixed;left:50%;top:80px;bottom:auto;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:9px 20px;border-radius:20px;font-size:13px;display:none;z-index:999}
+#toast{pointer-events:none;position:fixed;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);color:#fff;padding:9px 20px;border-radius:20px;font-size:13px;display:none;z-index:999}
 @media(max-width:760px){
 header{flex-wrap:wrap;gap:10px;padding:12px 14px}
 .logo{font-size:20px}
@@ -349,7 +349,7 @@ function startLosslessWatch(t,manual){if(t._watchLossless)clearInterval(t._watch
 function switchSource(t){if(!t||!t._all||!t._all.length){toast('先播放一次再切换音源');return;}
  const srcs=[...new Set(t._all.map(c=>c.source).filter(Boolean))];
  const cur=t.playSource;const nxt=srcs[(srcs.indexOf(cur)+1)%srcs.length];
- const cands=t._all.filter(c=>c.source===nxt).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source));
+ const cands=t._all.filter(c=>c.source===nxt).sort((a,b)=>((a.quality&&a.quality.cls==='lossless')-(b.quality&&b.quality.cls==='lossless'))||qRank(b.quality,b.source)-qRank(a.quality,a.source));
  if(!cands.length)return;const c=cands[0];
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;t.prefSource=c.source;applyCandMeta(t,c);try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');m[t.uid]=c.source;localStorage.setItem('music-pref-source',JSON.stringify(m));}catch(e){}saveLib();
  current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();startLosslessWatch(t,true);}
