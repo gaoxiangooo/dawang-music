@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T10:25:06.304Z",
+  "savedAt": "2026-12-16T10:40:40.136Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1924,7 +1924,9 @@
       "songid": "MUSIC_47445760",
       "keyword": "The Golden Triangle",
       "displayIndex": 1,
-      "kuwoPage": 1
+      "kuwoPage": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "kuwo-MUSIC_623761785",
