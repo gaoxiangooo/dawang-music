@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T11:52:23.448Z",
+  "savedAt": "2026-12-16T11:55:43.498Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -8,12 +8,12 @@
       "title": "为爱痴狂",
       "artist": "刘若英",
       "album": "滚石香港黄金十年 刘若英精选",
-      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s69/74/2439999821.jpg",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R300x300M000001AH1ci1Ch0xc.jpg",
       "songid": "001t89MJ0O0KH7",
       "songMid": "001t89MJ0O0KH7",
       "keyword": "为爱痴狂",
       "displayIndex": 1,
-      "prefSource": "qq",
+      "prefSource": "kuwo",
       "lastGood": "qq",
       "goodSource": "qq"
     },
@@ -23,13 +23,14 @@
       "title": "POLSKA JUMPSTYLE",
       "artist": "YLLL",
       "album": "POLSKA JUMPSTYLE",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s20/77/2984082765.jpg",
       "songid": "003IjyNn4ZQf7E",
       "songMid": "003IjyNn4ZQf7E",
       "keyword": "POLSKA JUMPSTYLE Mr. Polska",
       "displayIndex": 1,
       "prefSource": "kuwo",
-      "lastGood": "qq"
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-001l5K9i1sSZKW",
@@ -37,14 +38,13 @@
       "title": "大风在刮大雪在下 (合唱团版)",
       "artist": "六小乐",
       "album": "大风在刮大雪在下（别在这个冬把我丢下）",
-      "cover": "https://img3.kuwo.cn/star/albumcover/800/s4s21/63/1099497922.jpg",
+      "cover": "https://api.qijieya.cn/meting/?server=netease&type=pic&id=109951172445882513",
       "songid": "001l5K9i1sSZKW",
       "songMid": "001l5K9i1sSZKW",
       "keyword": "大风在刮大雪在下 - 合唱团版 六小乐",
       "displayIndex": 1,
-      "prefSource": "qq",
-      "lastGood": "qq",
-      "goodSource": "qq"
+      "lastGood": "netease",
+      "goodSource": "netease"
     },
     {
       "uid": "qq-002cBQzG0bBPqB",
@@ -52,7 +52,7 @@
       "title": "壁上观",
       "artist": "邓寓君(等什么君)",
       "album": "壁上观",
-      "cover": null,
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000001kz8VG3oqWya_2.jpg",
       "songid": "002cBQzG0bBPqB",
       "songMid": "002cBQzG0bBPqB",
       "keyword": "壁上观 邓寓君(等什么君)",
@@ -66,7 +66,7 @@
       "title": "Witch Parade Assassin",
       "artist": "Ugress",
       "album": "The Lost Ruins",
-      "cover": null,
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000001cONxO1GqdxZ_2.jpg",
       "songid": "0028xm3V10ogwY",
       "songMid": "0028xm3V10ogwY",
       "keyword": "Witch Parade Assassin Ugress",
@@ -80,12 +80,11 @@
       "title": "Children Of The Dark",
       "artist": "Mono Inc.",
       "album": "Together Till the End",
-      "cover": "https://img4.kuwo.cn/star/albumcover/800/36/97/3428049820.jpg",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M0000004N2oC1jyvrr_2.jpg",
       "songid": "0033MFNn2V05n2",
       "songMid": "0033MFNn2V05n2",
       "keyword": "Children of the Dark Mono Inc.",
-      "displayIndex": 1,
-      "prefSource": "kuwo"
+      "displayIndex": 1
     },
     {
       "uid": "qq-003n7rSV0G3pG5",
@@ -93,11 +92,13 @@
       "title": "末班车 (DJ Du remix)",
       "artist": "DJ Du",
       "album": "车载音乐 DJ 专属对白 6",
-      "cover": null,
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002VkPez2bGiVU_8.jpg",
       "songid": "003n7rSV0G3pG5",
       "songMid": "003n7rSV0G3pG5",
       "keyword": "末班车 - DJ Du remix DJ Du",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "joox",
+      "goodSource": "joox"
     },
     {
       "uid": "qq-003BIyA14TxbEW",
@@ -105,13 +106,11 @@
       "title": "Star Sky",
       "artist": "Two Steps From Hell",
       "album": "Battlecry",
-      "cover": "https://img2.kuwo.cn/star/albumcover/800/s4s57/83/4245021973.jpg",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002hKKCC1LSc8y_5.jpg",
       "songid": "003BIyA14TxbEW",
       "songMid": "003BIyA14TxbEW",
       "keyword": "Star Sky Two Steps from Hell",
-      "displayIndex": 1,
-      "lastGood": "kuwo",
-      "goodSource": "kuwo"
+      "displayIndex": 1
     },
     {
       "uid": "qq-001WUxdz3xfIXP",
@@ -119,13 +118,11 @@
       "title": "The Mass",
       "artist": "Era",
       "album": "最HIGH的发烧低音测试碟",
-      "cover": "https://img3.kuwo.cn/star/albumcover/800/s4s20/82/3192153315.png",
+      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000PRQWG2A8Tsv_16.jpg",
       "songid": "001WUxdz3xfIXP",
       "songMid": "001WUxdz3xfIXP",
       "keyword": "The Mass ERA",
-      "displayIndex": 1,
-      "lastGood": "kuwo",
-      "goodSource": "kuwo"
+      "displayIndex": 1
     },
     {
       "uid": "qq-003qBqiK1DVpGl",
@@ -209,8 +206,7 @@
       "songid": "00057jkW1DsOrQ",
       "songMid": "00057jkW1DsOrQ",
       "keyword": "凄美地 郭顶",
-      "displayIndex": 1,
-      "lastGood": "kuwo"
+      "displayIndex": 1
     },
     {
       "uid": "qq-001Ts3jJ0bykXN",
@@ -306,7 +302,9 @@
       "songid": "0009BoCc0C2KFN",
       "songMid": "0009BoCc0C2KFN",
       "keyword": "盛夏的果实",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-0028QB2G0OPEPT",
@@ -342,8 +340,7 @@
       "songid": "004dFFPd4JNv8q",
       "songMid": "004dFFPd4JNv8q",
       "keyword": "来自天堂的魔鬼",
-      "displayIndex": 1,
-      "lastGood": "joox"
+      "displayIndex": 1
     },
     {
       "uid": "qq-003bVCqX2SRdEW",
@@ -355,8 +352,7 @@
       "songid": "003bVCqX2SRdEW",
       "songMid": "003bVCqX2SRdEW",
       "keyword": "痴心绝对",
-      "displayIndex": 1,
-      "lastGood": "qq"
+      "displayIndex": 1
     },
     {
       "uid": "qq-0002b0CB4C7fTI",
@@ -368,8 +364,7 @@
       "songid": "0002b0CB4C7fTI",
       "songMid": "0002b0CB4C7fTI",
       "keyword": "手放开",
-      "displayIndex": 1,
-      "lastGood": "qq"
+      "displayIndex": 1
     },
     {
       "uid": "qq-003lGbzY3YXO3o",
@@ -381,8 +376,7 @@
       "songid": "003lGbzY3YXO3o",
       "songMid": "003lGbzY3YXO3o",
       "keyword": "无赖",
-      "displayIndex": 1,
-      "lastGood": "joox"
+      "displayIndex": 1
     },
     {
       "uid": "qq-000Sw6cm1GHNRw",
@@ -394,8 +388,7 @@
       "songid": "000Sw6cm1GHNRw",
       "songMid": "000Sw6cm1GHNRw",
       "keyword": "黄昏",
-      "displayIndex": 1,
-      "lastGood": "qq"
+      "displayIndex": 1
     },
     {
       "uid": "qq-000a1NuW1x8LMD",
@@ -443,7 +436,9 @@
       "songid": "002AMtaK2U8iWk",
       "songMid": "002AMtaK2U8iWk",
       "keyword": "活着Viva",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "qq-002WXLnt0DjF1t",
@@ -491,7 +486,9 @@
       "songid": "001FLQDc12iJCz",
       "songMid": "001FLQDc12iJCz",
       "keyword": "BITE ME (Explicit)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-004R7U6X1uk3EO",
@@ -715,11 +712,13 @@
       "title": "あなただけ見つめてる (只凝视着你)",
       "artist": "大黒摩季",
       "album": "",
-      "cover": null,
+      "cover": "https://kwimg3.kuwo.cn/star/albumcover/800/40/32/1061155934.jpg",
       "songid": "002oqItn30aorZ",
       "songMid": "002oqItn30aorZ",
       "keyword": "あなただけ見つめてる (只凝视着你)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-002cUQem0CG1JV",
@@ -727,11 +726,13 @@
       "title": "儀礼 (义礼)",
       "artist": "高梨康治/刃-yaiba-",
       "album": "",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s80/95/1877614643.jpg",
       "songid": "002cUQem0CG1JV",
       "songMid": "002cUQem0CG1JV",
       "keyword": "儀礼 (义礼)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-0036Yriw3hzpxh",
@@ -739,11 +740,13 @@
       "title": "大雨还在下 (烟嗓版)",
       "artist": "刘容顺",
       "album": "",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s42/72/1762201017.jpg",
       "songid": "0036Yriw3hzpxh",
       "songMid": "0036Yriw3hzpxh",
       "keyword": "大雨还在下 (烟嗓版)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-002YooxS0YcCwd",
@@ -1907,9 +1910,7 @@
       "songid": "MUSIC_222602047",
       "keyword": "此去半生",
       "displayIndex": 2,
-      "kuwoPage": 1,
-      "lastGood": "kuwo",
-      "goodSource": "kuwo"
+      "kuwoPage": 1
     },
     {
       "uid": "kuwo-MUSIC_204292717",
@@ -1933,9 +1934,7 @@
       "songid": "MUSIC_47445760",
       "keyword": "The Golden Triangle",
       "displayIndex": 1,
-      "kuwoPage": 1,
-      "lastGood": "kuwo",
-      "goodSource": "kuwo"
+      "kuwoPage": 1
     },
     {
       "uid": "kuwo-MUSIC_623761785",
