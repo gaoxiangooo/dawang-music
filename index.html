@@ -741,7 +741,7 @@ async function ensureUrlNative(t){
 /* ---------- 播放 ---------- */
 function qRank(q,src){if(src==="netease")return Math.min(parseInt(q&&q.label)||0,150);if(!q)return 0;if(q.cls==='lossless')return 1000;return parseInt(q.label)||0;}
 function applyCoverBg(t){if(t&&t.cover)document.body.style.setProperty('--bgimg','url("'+String(t.cover).replace(/^http:/,'https:')+'")');else document.body.style.removeProperty('--bgimg');}
-function applyCandMeta(t,c){t.cover=(c&&c.cover)||t.cover||((t._all||[]).find(x=>x.source==='kuwo'&&x.cover)||{}).cover||null;t.lyricLrc=(c&&c.lyricLrc)||'';applyCoverBg(t);loadLyrics(t);}
+function applyCandMeta(t,c){t.cover=((t._all||[]).find(x=>x.source==='kuwo'&&x.cover)||{}).cover||(c&&c.cover)||t.cover||null;t.lyricLrc=(c&&c.lyricLrc)||'';applyCoverBg(t);loadLyrics(t);}
 async function ensureUrl(t){
   
   const kw=t.title+' '+t.artist;
