@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T01:23:04.476Z",
+  "savedAt": "2026-12-16T01:24:00.831Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -966,6 +966,7 @@
       "title": "出山",
       "artist": "章智捷",
       "album": "",
+      "cover": "https://img4.kuwo.cn/star/albumcover/800/s4s87/82/3884132645.jpg",
       "songid": "0009OjOC1MxcI3",
       "songMid": "0009OjOC1MxcI3",
       "keyword": "出山",
@@ -1919,7 +1920,9 @@
       "songid": "MUSIC_47445760",
       "keyword": "The Golden Triangle",
       "displayIndex": 1,
-      "kuwoPage": 1
+      "kuwoPage": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "kuwo-MUSIC_623761785",
