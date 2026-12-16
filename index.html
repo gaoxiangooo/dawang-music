@@ -757,15 +757,14 @@ async function ensureUrl(t){
     ms=ms.filter(x=>/live/i.test(t.title)||!/live/i.test(x.title)).slice(0,5);
     if(!ms.length)ms.push(list[0]);
     const got=await Promise.all(ms.filter(Boolean).map(async m=>{const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false,_exact:norm(m.title)===norm(t.title),_artistOk:norm(m.artist)===norm(t.artist)||norm(m.artist).includes(norm(t.artist))||norm(t.artist).includes(norm(m.artist))};
-      if(m.source==='qq'&&m.songMid){for(const q of [4,1]){try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(m.songMid)+'&quality='+q,4000);const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url){tmp.source='落月';tmp.audioUrl=jv.data.url;tmp.quality=/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'};break;}}catch(e){}}return tmp.audioUrl?tmp:null;}
+      if(m.source==='qq'&&m.songMid){const rs=await Promise.all([4,1].map(async q=>{try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(m.songMid)+'&quality='+q,4000);const jv=await rv.json();return jv.code===0&&jv.data&&jv.data.url?jv.data:null;}catch(e){return null;}}));const d=rs.find(x=>x&&/flac/i.test(x.url))||rs.find(Boolean);if(d){tmp.source='落月';tmp.audioUrl=d.url;tmp.quality=/flac/i.test(d.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(d.kbps)||192)+'K',cls:'k'};}return tmp.audioUrl?tmp:null;}
       try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;}));
     return got.filter(Boolean).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source));}catch(e){return null;}};
   if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));if(t.source!=='joox')cand.push(cross(searchJoox,'joox'));if(t.source!=='qq')cand.push(cross(searchQQ,'qq'));
   
   
   if(t.source==='qq'&&t.songMid){ /* QQ备用接口 */
-    cand.push((async()=>{for(const q of [4,1]){try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(t.songMid)+'&quality='+q,4000);
-      const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url)return{source:'落月',audioUrl:jv.data.url,quality:/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'}};}catch(e){}}return null;})());
+    cand.push((async()=>{const rs=await Promise.all([4,1].map(async q=>{try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(t.songMid)+'&quality='+q,4000);const jv=await rv.json();return jv.code===0&&jv.data&&jv.data.url?jv.data:null;}catch(e){return null;}}));const d=rs.find(x=>x&&/flac/i.test(x.url))||rs.find(Boolean);return d?{source:'落月',audioUrl:d.url,quality:/flac/i.test(d.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(d.kbps)||192)+'K',cls:'k'}}:null;})());
   }
   const orig=t.audioUrl;
   const settled=[];const triedLossless=new Set();let candDone=0;const candStart=Date.now();
