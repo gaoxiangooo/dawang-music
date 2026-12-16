@@ -667,10 +667,12 @@ async function doSearch(){
   const seen=new Set();const buckets={};
   const all=await fetchSources(kw,curLimit,a=>{a.forEach(t=>{const k=t.source+'|'+t.title+'|'+t.artist;
     if(!seen.has(k)){seen.add(k);(buckets[t.source]=buckets[t.source]||[]).push(t);}});
-    const parts=kw.split(/\s+/).filter(Boolean);const score=t=>{let sc=0;const ti=t.title||'',ar=t.artist||'';
-      if(parts.length>=2&&ti===parts[0]&&ar.includes(parts[1]))sc+=100;else if(ti===kw)sc+=80;
-      else if(parts.length>=2&&ti.includes(parts[0])&&ar.includes(parts[1]))sc+=60;
-      else if(ti.includes(kw)||ar.includes(kw))sc+=40;else if(parts.some(x=>ti.includes(x)))sc+=20;return sc;};
+    const parts=kw.split(/\s+/).filter(Boolean);
+    const tc=x=>String(x||'').replace(/風/g,'风').replace(/愛/g,'爱').replace(/夢/g,'梦').replace(/樂/g,'乐').replace(/國/g,'国').replace(/這/g,'这').replace(/裡/g,'里').replace(/們/g,'们').replace(/為/g,'为').replace(/與/g,'与').replace(/時/g,'时').replace(/間/g,'间').replace(/後/g,'后').replace(/來/g,'来').replace(/過/g,'过').replace(/還/g,'还').replace(/進/g,'进').replace(/遠/g,'远').replace(/邊/g,'边').replace(/聽/g,'听').replace(/說/g,'说').replace(/話/g,'话').replace(/語/g,'语').replace(/誰/g,'谁').replace(/麼/g,'么').replace(/癡/g,'痴').replace(/劉/g,'刘').replace(/華/g,'华').replace(/榮/g,'荣').replace(/傑/g,'杰').replace(/倫/g,'伦').replace(/學/g,'学').replace(/張/g,'张').replace(/陳/g,'陈').replace(/楊/g,'杨').replace(/黃/g,'黄').replace(/趙/g,'赵').replace(/吳/g,'吴').replace(/鄭/g,'郑').replace(/孫/g,'孙').replace(/馬/g,'马').replace(/羅/g,'罗').replace(/梁/g,'梁').replace(/謝/g,'谢').replace(/韓/g,'韩').replace(/馮/g,'冯').replace(/於/g,'于').replace(/蕭/g,'萧').replace(/鄧/g,'邓').replace(/許/g,'许').replace(/傅/g,'傅').replace(/沈/g,'沈').replace(/曾/g,'曾').replace(/彭/g,'彭').replace(/呂/g,'吕').replace(/蘇/g,'苏').replace(/盧/g,'卢').replace(/蔣/g,'蒋').replace(/蔡/g,'蔡').replace(/賈/g,'贾').replace(/丁/g,'丁').replace(/魏/g,'魏').replace(/薛/g,'薛').replace(/葉/g,'叶').replace(/閻/g,'阎').replace(/餘/g,'余').replace(/潘/g,'潘').replace(/杜/g,'杜').replace(/戴/g,'戴').replace(/夏/g,'夏').replace(/鍾/g,'钟').replace(/汪/g,'汪').replace(/田/g,'田').replace(/任/g,'任').replace(/姜/g,'姜').replace(/範/g,'范').replace(/方/g,'方').replace(/石/g,'石').replace(/姚/g,'姚').replace(/譚/g,'谭').replace(/廖/g,'廖').replace(/鄒/g,'邹').replace(/熊/g,'熊').replace(/金/g,'金').replace(/陸/g,'陆').replace(/郝/g,'郝').replace(/孔/g,'孔').replace(/白/g,'白').replace(/崔/g,'崔').replace(/康/g,'康').replace(/毛/g,'毛').replace(/邱/g,'邱').replace(/秦/g,'秦').replace(/江/g,'江').replace(/史/g,'史').replace(/顧/g,'顾').replace(/侯/g,'侯').replace(/邵/g,'邵').replace(/孟/g,'孟').replace(/龍/g,'龙').replace(/萬/g,'万').replace(/段/g,'段').replace(/雷/g,'雷').replace(/錢/g,'钱').replace(/湯/g,'汤').replace(/尹/g,'尹').replace(/黎/g,'黎').replace(/易/g,'易').replace(/常/g,'常').replace(/武/g,'武').replace(/莫/g,'莫').replace(/賀/g,'贺').replace(/賴/g,'赖').replace(/龔/g,'龚').replace(/文/g,'文');
+    const score=t=>{let sc=0;const ti=tc(t.title),ar=tc(t.artist);const p0=tc(parts[0]),p1=tc(parts[1]),kwn=tc(kw);
+      if(parts.length>=2&&ti===p0&&ar.includes(p1))sc+=100;else if(ti===kwn)sc+=80;
+      else if(parts.length>=2&&ti.includes(p0)&&ar.includes(p1))sc+=60;
+      else if(ti.includes(kwn)||ar.includes(kwn))sc+=40;else if(parts.some(x=>ti.includes(tc(x))))sc+=20;return sc;};
     results=Object.values(buckets).flat().sort((a,b2)=>score(b2)-score(a));
     render();$('status').textContent='共 '+results.length+' 首…';});
   render();
