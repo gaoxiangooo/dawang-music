@@ -415,7 +415,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
   <div id="lyricmeta" style="text-align:center;color:rgba(255,255,255,.8);font-size:15px;line-height:2"></div><div id="lyriclines" style="color:rgba(255,255,255,.85);font-size:15px;line-height:2.2"></div>
 </div>
 <div id="player">
-  <img id="cover" alt="" style="display:none">
+  <img id="cover" alt="" style="display:none" onerror="this.style.display='none'" onload="if(this.src)this.style.display=''">
   <div class="controls">
     <button onclick="prev()" title="上一首"><span class="qqicon qi-prev"></span></button>
     <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><span class="qqicon qi-play" id="playicon"></span></button>
