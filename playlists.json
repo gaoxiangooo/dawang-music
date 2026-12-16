@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T01:28:11.663Z",
+  "savedAt": "2026-12-16T01:28:23.055Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1884,7 +1884,9 @@
       "songid": "001JPWWk4BC1p4",
       "songMid": "001JPWWk4BC1p4",
       "keyword": "囚笼",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "kuwo-MUSIC_222602047",
