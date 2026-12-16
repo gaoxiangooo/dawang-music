@@ -764,8 +764,6 @@ async function ensureUrl(t){
   if(t.source==='qq'&&t.songMid){ /* QQ备用接口 */
     cand.push((async()=>{for(const q of [1,4]){try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(t.songMid)+'&quality='+q,5000);
       const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url)return{source:'落月',audioUrl:jv.data.url,quality:/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'}};}catch(e){}}return null;})());
-    cand.push((async()=>{try{const rx=await fetchT('https://api.xunhuisi.store/API/QQMusic/Song.php?mid='+encodeURIComponent(t.songMid)+'&type=json',8000);
-      const jx=await rx.json();return jx.music_url?{source:'qq',audioUrl:jx.music_url,cover:jx.cover,quality:{label:'192K',cls:'k'}}:null;}catch(e){return null;}})());
   }
   const orig=t.audioUrl;
   const settled=[];
