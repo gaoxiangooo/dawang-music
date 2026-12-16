@@ -614,7 +614,7 @@ function ghAutoPush(){if(!ghCfg)return;clearTimeout(ghTimer);ghTimer=setTimeout(
 const QQ_VARIANTS=['',' 经典',' 热门',' 新歌',' 专辑',' 现场',' 合集',' 精选'];
 const fetchT=(u,ms=6000)=>Promise.race([fetch(u),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 async function searchQQ(kw,limit){
-  const page=curPage;const q=kw+(QQ_VARIANTS[page-1]||'');
+    const q=tab==='results'?'<span class="tag '+(t.quality?t.quality.cls:'k')+'">'+SRCNAME[t.source]+'</span>':(t.playSource?'<span class="tag '+(t.quality?t.quality.cls:'k')+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+SRCNAME[t.playSource]+'</span>':'');
   const r=await fetchT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(q)+'&type=json');
   const j=await r.json();const data=Array.isArray(j)?j:(j.data||[]);
   return data.map((it,i)=>({uid:'qq-'+it.song_mid,source:'qq',title:it.song_title,artist:it.singer_name,album:'',cover:null,songid:it.song_mid,songMid:it.song_mid,keyword:kw,displayIndex:(curPage-1)*200+i+1}));
