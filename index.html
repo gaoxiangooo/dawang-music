@@ -926,5 +926,5 @@ try{
 }catch(e){}
 updateFavBtn();
 </script>
-</body>
+<script>(function(){let ctx,gain,src;function init(){if(ctx)return;try{ctx=new(window.AudioContext||window.webkitAudioContext)();src=ctx.createMediaElementSource(audio);gain=ctx.createGain();src.connect(gain);gain.connect(ctx.destination);gain.gain.value=document.getElementById('vol').value/100;}catch(e){}}document.addEventListener('pointerdown',function(){init();if(ctx&&ctx.state==='suspended')ctx.resume();},{once:false});document.getElementById('vol').addEventListener('input',function(){init();if(gain)gain.gain.value=this.value/100;});const om=window.toggleMute;window.toggleMute=function(btn){init();om(btn);if(gain)gain.gain.value=document.getElementById('vol').value/100;};})();</script></body>
 </html>
