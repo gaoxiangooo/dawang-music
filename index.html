@@ -777,12 +777,12 @@ async function ensureUrl(t){
     applyCandMeta(t,best);
     $('cover').src=t.cover||'';$('ptitle').textContent=t.title;$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();};
   t._upgrade=tryUpgrade;
-  cand.forEach(c=>c.then(x=>{(Array.isArray(x)?x:[x]).filter(Boolean).forEach(y=>{settled.push(y);if(t._cands&&y!==settled[0])t._cands.push(y);});candDone++;tryUpgrade();}));
+  cand.forEach(c=>c.then(x=>{(Array.isArray(x)?x:[x]).filter(Boolean).forEach(y=>{settled.push(y);if(t._cands&&y!==settled[0])t._cands.push(y);});const kc=settled.find(y=>y.source==='kuwo'&&y.cover);if(kc&&t.cover!==kc.cover){t.cover=kc.cover;applyCoverBg(t);if(t._started&&current===t)loadLyrics(t);}candDone++;tryUpgrade();}));
   await Promise.race([Promise.all(cand),new Promise(r=>{const iv=setInterval(()=>{if(settled.length){clearInterval(iv);r();}},50);setTimeout(()=>{clearInterval(iv);r();},8000);})]);
   try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');if(m[t.uid])t.prefSource=m[t.uid];try{const g=JSON.parse(localStorage.getItem('music-last-good')||'{}');if(g[t.uid])t.lastGood=g[t.uid];}catch(e){}}catch(e){}let pick=settled[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
   if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
-    t.cover=pick.cover||(settled.find(x=>x.source==='kuwo'&&x.cover)||{}).cover||null;t.lyricLrc=pick.lyricLrc||'';}
+    t.cover=(settled.find(x=>x.source==='kuwo'&&x.cover)||{}).cover||pick.cover||null;t.lyricLrc=pick.lyricLrc||'';}
   t.detailsLoaded=true;t._best=true;t._started=true;render();setTimeout(tryUpgrade,0);
 }
 
