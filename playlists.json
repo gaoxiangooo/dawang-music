@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T03:22:44.355Z",
+  "savedAt": "2026-12-16T03:23:13.718Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -717,11 +717,13 @@
       "title": "儀礼 (义礼)",
       "artist": "高梨康治/刃-yaiba-",
       "album": "",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s80/95/1877614643.jpg",
       "songid": "002cUQem0CG1JV",
       "songMid": "002cUQem0CG1JV",
       "keyword": "儀礼 (义礼)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-0036Yriw3hzpxh",
@@ -729,7 +731,7 @@
       "title": "大雨还在下 (烟嗓版)",
       "artist": "刘容顺",
       "album": "",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s42/72/1762201017.jpg",
       "songid": "0036Yriw3hzpxh",
       "songMid": "0036Yriw3hzpxh",
       "keyword": "大雨还在下 (烟嗓版)",
