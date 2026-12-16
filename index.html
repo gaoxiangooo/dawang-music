@@ -644,10 +644,10 @@ async function fetchSources(kw,limit,onEach){
   const retry=async fn=>{for(let a=0;a<2;a++){try{return await fn(kw,limit);}catch(e){}
     await new Promise(r=>setTimeout(r,1200*(a+1)));}return [];};
   const jobs=[];
-  if($('src-qq').checked)jobs.push(retry(searchQQ));
+  
   if($('src-kuwo').checked)jobs.push(retry(searchKuwo));
   if($('src-netease').checked)jobs.push(retry(searchNetease));
-  if($('src-joox').checked)jobs.push(retry(searchJoox));
+  
   return Promise.all(jobs.map(j=>j.then(a=>{if(onEach)onEach(a);return a;})));
 }
 async function doSearch(){
@@ -757,7 +757,7 @@ async function ensureUrl(t){
     const got=await Promise.all(ms.filter(Boolean).map(async m=>{const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;}));
     return got.filter(Boolean).sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0]||null;}catch(e){return null;}};
   if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));
-  if(t.source!=='joox')cand.push(cross(searchJoox,'joox'));
+  if(t.source!=='netease')cand.push(cross(searchNetease,'netease'));
   
   if(t.source==='qq'&&t.songMid){ /* QQ备用接口 */
     cand.push((async()=>{for(const q of [1,4]){try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(t.songMid)+'&quality='+q,5000);
@@ -773,7 +773,7 @@ async function ensureUrl(t){
   Promise.all(cand).then(async()=>{t._all=settled.slice();const best=settled.filter(x=>x.quality&&x.quality.cls==='lossless').sort((a,b)=>((b.source===t.lastGood)-(a.source===t.lastGood))+(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0];
     if(best&&qRank(best.quality,best.source)>qRank(t.quality,t.playSource)&&typeof current!=='undefined'&&current===t){
       const probe=new Audio();probe.preload='auto';probe.src=best.audioUrl.replace(/^http:/,'https:');
-      const ok=await new Promise(r=>{const to=setTimeout(()=>r(true),4000);
+      const ok=await new Promise(r=>{const to=;
         probe.addEventListener('canplay',()=>{clearTimeout(to);r(true);},{once:true});
         probe.addEventListener('error',()=>{clearTimeout(to);r(false);},{once:true});});
       if(!ok||current!==t)return;
