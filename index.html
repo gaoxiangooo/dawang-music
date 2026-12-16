@@ -901,7 +901,7 @@ function currentList(){
   const sel=$('plselect');const p=playlists.find(x=>x.id===sel.value)||playlists[0];
   return p?p.tracks:[];
 }
-let plOpen=false;function switchTab(t){if((t==='favorites'||t==='playlists')&&!localStorage.getItem('music-manual-tip2')){localStorage.setItem('music-manual-tip2','1');setTimeout(()=>toast('手动更换音源可试听无损',3000),300);}tab=t;plOpen=false;document.body.classList.toggle('pltab',t==='playlists');document.body.classList.toggle('restab',t==='results');pageNum=1;syncTabs();render();const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='hidden';}
+let plOpen=false;function switchTab(t){if((t==='favorites'||t==='playlists')&&!localStorage.getItem('music-manual-tip3')){localStorage.setItem('music-manual-tip3','1');setTimeout(()=>toast('手动更换音源可试听无损',3000),300);}tab=t;plOpen=false;document.body.classList.toggle('pltab',t==='playlists');document.body.classList.toggle('restab',t==='results');pageNum=1;syncTabs();render();const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='hidden';}
 function playAllFav(){if(favorites.length)playTrack(favorites[0],favorites,0)}
 function syncTabs(){document.body.dataset.tab=tab;['results','favorites','playlists'].forEach(x=>$('tab-'+x).className=tab===x?'active':'');
   $('plselect').style.display='none';$('pllist').style.display=tab==='playlists'?'flex':'none';
