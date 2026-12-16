@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T11:23:25.870Z",
+  "savedAt": "2026-12-16T11:36:13.431Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -8,14 +8,14 @@
       "title": "为爱痴狂",
       "artist": "刘若英",
       "album": "滚石香港黄金十年 刘若英精选",
-      "cover": null,
+      "cover": "https://api.qijieya.cn/meting/?server=netease&type=pic&id=18511377767232313",
       "songid": "001t89MJ0O0KH7",
       "songMid": "001t89MJ0O0KH7",
       "keyword": "为爱痴狂",
       "displayIndex": 1,
       "prefSource": "kuwo",
-      "lastGood": "joox",
-      "goodSource": "joox"
+      "lastGood": "netease",
+      "goodSource": "netease"
     },
     {
       "uid": "qq-003IjyNn4ZQf7E",
