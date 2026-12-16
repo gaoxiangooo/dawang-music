@@ -768,8 +768,8 @@ async function ensureUrl(t){
       const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url)return{source:'落月',audioUrl:jv.data.url,quality:/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'}};}catch(e){}}return null;})());
   }
   const orig=t.audioUrl;
-  const settled=[];const triedLossless=new Set();let candDone=0;
-  const tryUpgrade=()=>{if(candDone<cand.length||!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
+  const settled=[];const triedLossless=new Set();
+  const tryUpgrade=()=>{if(!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
     const best=settled.find(x=>x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&!triedLossless.has(x.audioUrl)&&qRank(x.quality,x.source)>qRank(t.quality,t.playSource));
     if(!best)return;triedLossless.add(best.audioUrl);
     const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource,cover:t.cover,lyricLrc:t.lyricLrc};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
@@ -777,7 +777,7 @@ async function ensureUrl(t){
     applyCandMeta(t,best);
     $('cover').src=t.cover||'';$('ptitle').textContent=t.title;$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();};
   t._upgrade=tryUpgrade;
-  cand.forEach(c=>c.then(x=>{(Array.isArray(x)?x:[x]).filter(Boolean).forEach(y=>{settled.push(y);if(t._cands&&y!==settled[0])t._cands.push(y);});candDone++;tryUpgrade();}));
+  cand.forEach(c=>c.then(x=>{(Array.isArray(x)?x:[x]).filter(Boolean).forEach(y=>{settled.push(y);if(t._cands&&y!==settled[0])t._cands.push(y);});tryUpgrade();}));
   await Promise.race([Promise.all(cand),new Promise(r=>{const iv=setInterval(()=>{if(settled.length){clearInterval(iv);r();}},50);setTimeout(()=>{clearInterval(iv);r();},8000);})]);
   try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');if(m[t.uid])t.prefSource=m[t.uid];try{const g=JSON.parse(localStorage.getItem('music-last-good')||'{}');if(g[t.uid])t.lastGood=g[t.uid];}catch(e){}}catch(e){}let pick=settled[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
   if(!pick&&orig)t.audioUrl=orig;
