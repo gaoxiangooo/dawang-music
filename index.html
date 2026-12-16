@@ -667,6 +667,11 @@ async function doSearch(){
   const seen=new Set();const buckets={};
   const all=await fetchSources(kw,curLimit,a=>{a.forEach(t=>{const k=t.source+'|'+t.title+'|'+t.artist;
     if(!seen.has(k)){seen.add(k);(buckets[t.source]=buckets[t.source]||[]).push(t);}});
+    const parts=kw.split(/\s+/).filter(Boolean);const score=t=>{let sc=0;const ti=t.title||'',ar=t.artist||'';
+      if(parts.length>=2&&ti===parts[0]&&ar.includes(parts[1]))sc+=100;else if(ti===kw)sc+=80;
+      else if(parts.length>=2&&ti.includes(parts[0])&&ar.includes(parts[1]))sc+=60;
+      else if(ti.includes(kw)||ar.includes(kw))sc+=40;else if(parts.some(x=>ti.includes(x)))sc+=20;return sc;};
+    Object.values(buckets).forEach(b=>b.sort((a,b2)=>score(b2)-score(a)));
     results=[];const srcs=Object.keys(buckets);const max=Math.max(0,...srcs.map(x=>buckets[x].length));
     for(let i=0;i<max;i++)srcs.forEach(x=>{if(buckets[x][i])results.push(buckets[x][i]);});
     render();$('status').textContent='共 '+results.length+' 首…';});
