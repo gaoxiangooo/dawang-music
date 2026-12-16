@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T10:13:38.845Z",
+  "savedAt": "2026-12-16T10:17:16.139Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -14,8 +14,8 @@
       "keyword": "为爱痴狂",
       "displayIndex": 1,
       "prefSource": "kuwo",
-      "lastGood": "joox",
-      "goodSource": "joox"
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-003IjyNn4ZQf7E",
@@ -29,7 +29,8 @@
       "keyword": "POLSKA JUMPSTYLE Mr. Polska",
       "displayIndex": 1,
       "prefSource": "kuwo",
-      "lastGood": "qq"
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "qq-001l5K9i1sSZKW",
@@ -42,8 +43,7 @@
       "songMid": "001l5K9i1sSZKW",
       "keyword": "大风在刮大雪在下 - 合唱团版 六小乐",
       "displayIndex": 1,
-      "lastGood": "qq",
-      "goodSource": "qq"
+      "lastGood": "joox"
     },
     {
       "uid": "qq-002cBQzG0bBPqB",
@@ -56,8 +56,8 @@
       "songMid": "002cBQzG0bBPqB",
       "keyword": "壁上观 邓寓君(等什么君)",
       "displayIndex": 1,
-      "lastGood": "joox",
-      "goodSource": "joox"
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "qq-0028xm3V10ogwY",
@@ -69,7 +69,9 @@
       "songid": "0028xm3V10ogwY",
       "songMid": "0028xm3V10ogwY",
       "keyword": "Witch Parade Assassin Ugress",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "joox",
+      "goodSource": "joox"
     },
     {
       "uid": "qq-0033MFNn2V05n2",
@@ -81,8 +83,7 @@
       "songid": "0033MFNn2V05n2",
       "songMid": "0033MFNn2V05n2",
       "keyword": "Children of the Dark Mono Inc.",
-      "displayIndex": 1,
-      "prefSource": "kuwo"
+      "displayIndex": 1
     },
     {
       "uid": "qq-003n7rSV0G3pG5",
@@ -94,7 +95,9 @@
       "songid": "003n7rSV0G3pG5",
       "songMid": "003n7rSV0G3pG5",
       "keyword": "末班车 - DJ Du remix DJ Du",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "joox",
+      "goodSource": "joox"
     },
     {
       "uid": "qq-003BIyA14TxbEW",
@@ -202,8 +205,7 @@
       "songid": "00057jkW1DsOrQ",
       "songMid": "00057jkW1DsOrQ",
       "keyword": "凄美地 郭顶",
-      "displayIndex": 1,
-      "lastGood": "kuwo"
+      "displayIndex": 1
     },
     {
       "uid": "qq-001Ts3jJ0bykXN",
@@ -335,8 +337,7 @@
       "songid": "004dFFPd4JNv8q",
       "songMid": "004dFFPd4JNv8q",
       "keyword": "来自天堂的魔鬼",
-      "displayIndex": 1,
-      "lastGood": "joox"
+      "displayIndex": 1
     },
     {
       "uid": "qq-003bVCqX2SRdEW",
@@ -348,8 +349,7 @@
       "songid": "003bVCqX2SRdEW",
       "songMid": "003bVCqX2SRdEW",
       "keyword": "痴心绝对",
-      "displayIndex": 1,
-      "lastGood": "qq"
+      "displayIndex": 1
     },
     {
       "uid": "qq-0002b0CB4C7fTI",
@@ -361,8 +361,7 @@
       "songid": "0002b0CB4C7fTI",
       "songMid": "0002b0CB4C7fTI",
       "keyword": "手放开",
-      "displayIndex": 1,
-      "lastGood": "qq"
+      "displayIndex": 1
     },
     {
       "uid": "qq-003lGbzY3YXO3o",
@@ -374,8 +373,7 @@
       "songid": "003lGbzY3YXO3o",
       "songMid": "003lGbzY3YXO3o",
       "keyword": "无赖",
-      "displayIndex": 1,
-      "lastGood": "joox"
+      "displayIndex": 1
     },
     {
       "uid": "qq-000Sw6cm1GHNRw",
@@ -387,8 +385,7 @@
       "songid": "000Sw6cm1GHNRw",
       "songMid": "000Sw6cm1GHNRw",
       "keyword": "黄昏",
-      "displayIndex": 1,
-      "lastGood": "qq"
+      "displayIndex": 1
     },
     {
       "uid": "qq-000a1NuW1x8LMD",
@@ -436,7 +433,9 @@
       "songid": "002AMtaK2U8iWk",
       "songMid": "002AMtaK2U8iWk",
       "keyword": "活着Viva",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "qq-002WXLnt0DjF1t",
@@ -708,11 +707,13 @@
       "title": "あなただけ見つめてる (只凝视着你)",
       "artist": "大黒摩季",
       "album": "",
-      "cover": null,
+      "cover": "https://kwimg3.kuwo.cn/star/albumcover/800/40/32/1061155934.jpg",
       "songid": "002oqItn30aorZ",
       "songMid": "002oqItn30aorZ",
       "keyword": "あなただけ見つめてる (只凝视着你)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-002cUQem0CG1JV",
@@ -720,11 +721,13 @@
       "title": "儀礼 (义礼)",
       "artist": "高梨康治/刃-yaiba-",
       "album": "",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s80/95/1877614643.jpg",
       "songid": "002cUQem0CG1JV",
       "songMid": "002cUQem0CG1JV",
       "keyword": "儀礼 (义礼)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-0036Yriw3hzpxh",
@@ -732,11 +735,13 @@
       "title": "大雨还在下 (烟嗓版)",
       "artist": "刘容顺",
       "album": "",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s42/72/1762201017.jpg",
       "songid": "0036Yriw3hzpxh",
       "songMid": "0036Yriw3hzpxh",
       "keyword": "大雨还在下 (烟嗓版)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-002YooxS0YcCwd",
