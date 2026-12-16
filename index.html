@@ -864,7 +864,7 @@ function syncLyrics(){if(!lyricOn||!lyricData.length)return;
   if(i===lyricIdx)return;
   lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(e){e.style.color='';e.style.opacity='';}});
   lyricIdx=i;
-  lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(!e)return;const d=k-i;e.style.opacity=d<0?Math.max(.25,1+d*.22):Math.max(.45,1-d*.1);if(d===-1)e.style.color='rgba(49,194,124,.55)';if(d===-2)e.style.color='rgba(49,194,124,.3)';});if(i>=0&&$('ly-'+i)){$('ly-'+i).style.color='#fff';$('ly-'+i).style.opacity='1';$('ly-'+i).style.textShadow='0 0 8px rgba(255,255,255,.8)';
+  lyricData.forEach((l,k)=>{const e=$('ly-'+k);if(!e)return;const d=k-i;e.style.opacity=d<0?Math.max(.25,1+d*.22):Math.max(.45,1-d*.1);});if(i>=0&&$('ly-'+i)){$('ly-'+i).style.color='#fff';$('ly-'+i).style.opacity='1';$('ly-'+i).style.textShadow='0 0 8px rgba(255,255,255,.8)';
     const box=$('lyriclines'),el=$('ly-'+i);smoothScroll(box,el.offsetTop-66);}}
 
 /* ---------- 收藏与歌单 ---------- */
