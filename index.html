@@ -785,7 +785,7 @@ async function ensureUrl(t){
   if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
     t.cover=(settled.find(x=>x.source==='kuwo'&&x.cover)||{}).cover||pick.cover||null;t.lyricLrc=pick.lyricLrc||'';}
-  t.detailsLoaded=true;t._best=true;t._started=true;render();setTimeout(tryUpgrade,0);setTimeout(tryUpgrade,5100);if(!t._watchLossless){t._watchLossless=setInterval(()=>{if(current!==t||audio.ended||(t.quality&&t.quality.cls==='lossless')){clearInterval(t._watchLossless);t._watchLossless=0;return;}tryUpgrade();},5000);}
+  t.detailsLoaded=true;t._best=true;t._started=true;render();setTimeout(tryUpgrade,0);setTimeout(tryUpgrade,5100);t._watchStart=Date.now();t._losslessToasted=false;if(!t._watchLossless){t._watchLossless=setInterval(()=>{if(current!==t||audio.ended||(t.quality&&t.quality.cls==='lossless')){clearInterval(t._watchLossless);t._watchLossless=0;return;}tryUpgrade();if(!t._losslessToasted&&Date.now()-t._watchStart>15000){t._losslessToasted=true;toast('该音源无无损或无损链接失效，已用同源最高音质播放',4000);}},5000);}
 }
 
 async function playTrack(t,list,idx){
