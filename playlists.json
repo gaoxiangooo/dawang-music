@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T02:26:26.690Z",
+  "savedAt": "2026-12-16T03:22:44.355Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -703,11 +703,13 @@
       "title": "あなただけ見つめてる (只凝视着你)",
       "artist": "大黒摩季",
       "album": "",
-      "cover": null,
+      "cover": "https://kwimg3.kuwo.cn/star/albumcover/800/40/32/1061155934.jpg",
       "songid": "002oqItn30aorZ",
       "songMid": "002oqItn30aorZ",
       "keyword": "あなただけ見つめてる (只凝视着你)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-002cUQem0CG1JV",
