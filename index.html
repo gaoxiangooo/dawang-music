@@ -713,8 +713,8 @@ async function ensureUrlNative(t){
       const pick=got.find(x=>x&&x.quality&&x.quality.cls==='lossless')||got.find(Boolean);
       if(pick){t.audioUrl=pick.audioUrl;t.quality=pick.quality;t.cover=pick.cover||null;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}}
   }else if(t.source==='kuwo'){
-    const r=await fetchT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br=1');
-    const j=await r.json();const d=j.data||{};
+    const rs=await Promise.all([1,5].map(async br=>{try{const r=await fetchT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br='+br);const j=await r.json();return j.data&&j.data.url?j.data:null;}catch(e){return null;}}));
+    const d=rs.find(x=>x&&['flac','wav','ape','alac','aiff'].includes(String(x.format||'').toLowerCase()))||rs.find(Boolean)||{};
     t.audioUrl=d.url||t.audioUrl;t.cover=d.picture||t.cover;t.album=d.album||t.album;
     if(d.format){const f=String(d.format).toLowerCase();
       t.quality=['flac','wav','ape','alac','aiff'].includes(f)?{label:f.toUpperCase(),cls:'lossless'}:{label:(d.bitrate?(d.bitrate>1000?Math.round(d.bitrate/1000):d.bitrate)+'K':'320K'),cls:'k'};}
