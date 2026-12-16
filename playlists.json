@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T10:45:25.048Z",
+  "savedAt": "2026-12-16T10:46:05.929Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -485,7 +485,9 @@
       "songid": "001FLQDc12iJCz",
       "songMid": "001FLQDc12iJCz",
       "keyword": "BITE ME (Explicit)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-004R7U6X1uk3EO",
