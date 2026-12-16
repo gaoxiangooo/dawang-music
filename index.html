@@ -614,7 +614,7 @@ function ghAutoPush(){if(!ghCfg)return;clearTimeout(ghTimer);ghTimer=setTimeout(
 const QQ_VARIANTS=['',' 经典',' 热门',' 新歌',' 专辑',' 现场',' 合集',' 精选'];
 const fetchT=(u,ms=6000)=>Promise.race([fetch(u),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 async function searchQQ(kw,limit){
-    const q=tab==='results'?'<span class="tag '+(t.quality?t.quality.cls:'k')+'">'+SRCNAME[t.source]+'</span>':(t.playSource?'<span class="tag '+(t.quality?t.quality.cls:'k')+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+SRCNAME[t.playSource]+'</span>':'');
+  const q=kw;
   const r=await fetchT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(q)+'&type=json');
   const j=await r.json();const data=Array.isArray(j)?j:(j.data||[]);
   return data.map((it,i)=>({uid:'qq-'+it.song_mid,source:'qq',title:it.song_title,artist:it.singer_name,album:'',cover:null,songid:it.song_mid,songMid:it.song_mid,keyword:kw,displayIndex:(curPage-1)*200+i+1}));
@@ -756,9 +756,11 @@ async function ensureUrl(t){
     if(!ms.length){const l2=await searchFn(t.title);ms=l2.filter(x=>(norm(x.title)===norm(t.title)||norm(x.title).startsWith(norm(t.title)))).slice(0,5);}
     ms=ms.filter(x=>/live/i.test(t.title)||!/live/i.test(x.title)).slice(0,5);
     if(!ms.length)ms.push(list[0]);
-    const got=await Promise.all(ms.filter(Boolean).map(async m=>{const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false,_exact:norm(m.title)===norm(t.title),_artistOk:norm(m.artist)===norm(t.artist)||norm(m.artist).includes(norm(t.artist))||norm(t.artist).includes(norm(m.artist))};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;}));
+    const got=await Promise.all(ms.filter(Boolean).map(async m=>{const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false,_exact:norm(m.title)===norm(t.title),_artistOk:norm(m.artist)===norm(t.artist)||norm(m.artist).includes(norm(t.artist))||norm(t.artist).includes(norm(m.artist))};
+      if(m.source==='qq'&&m.songMid){for(const q of [1,4]){try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(m.songMid)+'&quality='+q,5000);const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url){tmp.source='落月';tmp.audioUrl=jv.data.url;tmp.quality=/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'};break;}}catch(e){}}return tmp.audioUrl?tmp:null;}
+      try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;}));
     return got.filter(Boolean).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source));}catch(e){return null;}};
-  if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));if(t.source!=='joox')cand.push(cross(searchJoox,'joox'));
+  if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));if(t.source!=='joox')cand.push(cross(searchJoox,'joox'));if(t.source!=='qq')cand.push(cross(searchQQ,'qq'));
   
   
   if(t.source==='qq'&&t.songMid){ /* QQ备用接口 */
@@ -766,8 +768,8 @@ async function ensureUrl(t){
       const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url)return{source:'落月',audioUrl:jv.data.url,quality:/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'}};}catch(e){}}return null;})());
   }
   const orig=t.audioUrl;
-  const settled=[];const triedLossless=new Set();
-  const tryUpgrade=()=>{if(!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
+  const settled=[];const triedLossless=new Set();let candDone=0;
+  const tryUpgrade=()=>{if(candDone<cand.length||!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
     const best=settled.find(x=>x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&!triedLossless.has(x.audioUrl)&&qRank(x.quality,x.source)>qRank(t.quality,t.playSource));
     if(!best)return;triedLossless.add(best.audioUrl);
     const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource,cover:t.cover,lyricLrc:t.lyricLrc};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
@@ -775,7 +777,7 @@ async function ensureUrl(t){
     applyCandMeta(t,best);
     $('cover').src=t.cover||'';$('ptitle').textContent=t.title;$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();};
   t._upgrade=tryUpgrade;
-  cand.forEach(c=>c.then(x=>{(Array.isArray(x)?x:[x]).filter(Boolean).forEach(y=>{settled.push(y);if(t._cands&&y!==settled[0])t._cands.push(y);});tryUpgrade();}));
+  cand.forEach(c=>c.then(x=>{(Array.isArray(x)?x:[x]).filter(Boolean).forEach(y=>{settled.push(y);if(t._cands&&y!==settled[0])t._cands.push(y);});candDone++;tryUpgrade();}));
   await Promise.race([Promise.all(cand),new Promise(r=>{const iv=setInterval(()=>{if(settled.length){clearInterval(iv);r();}},50);setTimeout(()=>{clearInterval(iv);r();},8000);})]);
   try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');if(m[t.uid])t.prefSource=m[t.uid];try{const g=JSON.parse(localStorage.getItem('music-last-good')||'{}');if(g[t.uid])t.lastGood=g[t.uid];}catch(e){}}catch(e){}let pick=settled[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
   if(!pick&&orig)t.audioUrl=orig;
