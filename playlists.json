@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T01:24:00.831Z",
+  "savedAt": "2026-12-16T01:28:11.663Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1908,7 +1908,9 @@
       "songid": "MUSIC_204292717",
       "keyword": "Hero's Come Back!! (英雄归来！！)",
       "displayIndex": 1,
-      "kuwoPage": 1
+      "kuwoPage": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "kuwo-MUSIC_47445760",
