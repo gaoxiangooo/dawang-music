@@ -736,7 +736,7 @@ async function ensureUrlNative(t){
     if(d.format){const f=String(d.format).toLowerCase();
       t.quality=['flac','wav','ape','alac','aiff'].includes(f)?{label:f.toUpperCase(),cls:'lossless'}:{label:(d.bitrate?(d.bitrate>1000?Math.round(d.bitrate/1000):d.bitrate)+'K':'320K'),cls:'k'};}
   }else if(t.source==='joox'){
-    const r=await fetchT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(t.keyword)+'&n='+(t.jooxIndex||t.displayIndex||1)+'&token='+JOOX_TOKEN+'&br=4');
+    let r;try{r=await fetchT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(t.keyword)+'&n='+(t.jooxIndex||t.displayIndex||1)+'&token='+JOOX_TOKEN+'&br=4',8000);}catch(e){r=await fetchT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(t.keyword)+'&n='+(t.jooxIndex||t.displayIndex||1)+'&token='+JOOX_TOKEN+'&br=4',8000);}
     const j=await r.json();const links=(j.data&&j.data['播放链接'])||{};
     const order=['Atmos全景声','无损FLAC','Hi-Res无损','母带无损','OGG 320','MP3 320','AAC 192','OGG 192','MP3 128'];
     for(const name of order){if(t._lossyOnly&&/无损|母带|hi-res|atmos/i.test(name))continue;if(links[name]){t.audioUrl=links[name];
