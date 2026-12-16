@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T01:05:40.112Z",
+  "savedAt": "2026-12-16T01:05:54.468Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -26,7 +26,9 @@
       "songid": "003IjyNn4ZQf7E",
       "songMid": "003IjyNn4ZQf7E",
       "keyword": "POLSKA JUMPSTYLE Mr. Polska",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "qq-001l5K9i1sSZKW",
