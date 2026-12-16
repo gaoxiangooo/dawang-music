@@ -350,14 +350,14 @@ function switchSource(t){if(!t||!t._all||!t._all.length){toast('先播放一次�
  const cur=t.playSource;const nxt=srcs[(srcs.indexOf(cur)+1)%srcs.length];
  const cands=t._all.filter(c=>c.source===nxt).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source));
  if(!cands.length)return;const c=cands[0];
- t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;t.prefSource=c.source;try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');m[t.uid]=c.source;localStorage.setItem('music-pref-source',JSON.stringify(m));}catch(e){}saveLib();
+ t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;t.prefSource=c.source;applyCandMeta(t,c);try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');m[t.uid]=c.source;localStorage.setItem('music-pref-source',JSON.stringify(m));}catch(e){}saveLib();
  current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});render();}
 function tryNextCand(){const t=current;if(!t)return false;
- if(t._prev){const pv=t._prev;t._prev=null;t.audioUrl=pv.audioUrl;t.quality=pv.quality;t.playSource=pv.playSource;
+ if(t._prev){const pv=t._prev;t._prev=null;t.audioUrl=pv.audioUrl;t.quality=pv.quality;t.playSource=pv.playSource;t.cover=pv.cover||null;t.lyricLrc=pv.lyricLrc||'';applyCoverBg(t);loadLyrics(t);
   audio.src=t.audioUrl;audio.play().catch(()=>tryNextCand());render();return true;}
  if(!t._cands||!t._cands.length){if(!t._waitCand){t._waitCand=Date.now();const iv=setInterval(()=>{if(current!==t||Date.now()-t._waitCand>25000){clearInterval(iv);t._waitCand=0;return;}if(t._cands&&t._cands.length){clearInterval(iv);t._waitCand=0;tryNextCand();}},300);}return true;}
  const c=t._cands.shift();if(!c||!c.audioUrl)return tryNextCand();
- t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source||t.source;
+ t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source||t.source;applyCandMeta(t,c);
  audio.src=t.audioUrl;audio.play().catch(()=>tryNextCand());render();return true;}
 audio.addEventListener('waiting',()=>{setTimeout(()=>{if(audio.readyState<3)tryNextCand();},3000)});
 audio.addEventListener('error',()=>{if(!tryNextCand()&&current&&typeof next==='function')setTimeout(()=>next(true),600)});
@@ -711,7 +711,7 @@ async function ensureUrlNative(t){
         const tmp={...m,keyword:kw};await ensureUrlNative(tmp);return tmp.audioUrl?tmp:null;}catch(e){return null;}})();
       const got=await Promise.all([tryKuwo,tryJoox]);
       const pick=got.find(x=>x&&x.quality&&x.quality.cls==='lossless')||got.find(Boolean);
-      if(pick){t.audioUrl=pick.audioUrl;t.quality=pick.quality;t.cover=pick.cover||(settled.find(x=>x.source==='kuwo'&&x.cover)||{}).cover||null;}}
+      if(pick){t.audioUrl=pick.audioUrl;t.quality=pick.quality;t.cover=pick.cover||null;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}}
   }else if(t.source==='kuwo'){
     const r=await fetchT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(t.keyword)+'&page='+(t.kuwoPage||1)+'&n='+(t.displayIndex||1)+'&br=1');
     const j=await r.json();const d=j.data||{};
@@ -740,6 +740,8 @@ async function ensureUrlNative(t){
 
 /* ---------- 播放 ---------- */
 function qRank(q,src){if(src==="netease")return Math.min(parseInt(q&&q.label)||0,150);if(!q)return 0;if(q.cls==='lossless')return 1000;return parseInt(q.label)||0;}
+function applyCoverBg(t){if(t&&t.cover)document.body.style.setProperty('--bgimg','url("'+String(t.cover).replace(/^http:/,'https:')+'")');else document.body.style.removeProperty('--bgimg');}
+function applyCandMeta(t,c){t.cover=(c&&c.cover)||((t._all||[]).find(x=>x.source==='kuwo'&&x.cover)||{}).cover||null;t.lyricLrc=(c&&c.lyricLrc)||'';applyCoverBg(t);loadLyrics(t);}
 async function ensureUrl(t){
   
   const kw=t.title+' '+t.artist;
@@ -754,8 +756,8 @@ async function ensureUrl(t){
     if(!ms.length){const l2=await searchFn(t.title);ms=l2.filter(x=>(norm(x.title)===norm(t.title)||norm(x.title).startsWith(norm(t.title)))).slice(0,5);}
     ms=ms.filter(x=>/live/i.test(t.title)||!/live/i.test(x.title)).slice(0,5);
     if(!ms.length)ms.push(list[0]);
-    const got=await Promise.all(ms.filter(Boolean).map(async m=>{const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;}));
-    return got.filter(Boolean).sort((a,b)=>qRank(b.quality)-qRank(a.quality))[0]||null;}catch(e){return null;}};
+    const got=await Promise.all(ms.filter(Boolean).map(async m=>{const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false,_exact:norm(m.title)===norm(t.title),_artistOk:norm(m.artist)===norm(t.artist)||norm(m.artist).includes(norm(t.artist))||norm(t.artist).includes(norm(m.artist))};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;}));
+    return got.filter(Boolean).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source));}catch(e){return null;}};
   if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));
   if(t.source!=='netease')cand.push(cross(searchNetease,'netease'));
   
@@ -767,27 +769,29 @@ async function ensureUrl(t){
   }
   const orig=t.audioUrl;
   const settled=[];
-  cand.forEach(c=>c.then(x=>{if(x){settled.push(x);if(t._cands&&x!==settled[0])t._cands.push(x);}}));
+  cand.forEach(c=>c.then(x=>{(Array.isArray(x)?x:[x]).filter(Boolean).forEach(y=>{settled.push(y);if(t._cands&&y!==settled[0])t._cands.push(y);});}));
   await Promise.race([Promise.all(cand),new Promise(r=>{const iv=setInterval(()=>{if(settled.length){clearInterval(iv);r();}},50);setTimeout(()=>{clearInterval(iv);r();},8000);})]);
   try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');if(m[t.uid])t.prefSource=m[t.uid];try{const g=JSON.parse(localStorage.getItem('music-last-good')||'{}');if(g[t.uid])t.lastGood=g[t.uid];}catch(e){}}catch(e){}let pick=settled[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
-  Promise.all(cand).then(async()=>{t._all=settled.slice();const best=settled.filter(x=>x.quality&&x.quality.cls==='lossless').sort((a,b)=>((b.source===t.lastGood)-(a.source===t.lastGood))+(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)))[0];
-    if(best&&qRank(best.quality,best.source)>qRank(t.quality,t.playSource)&&typeof current!=='undefined'&&current===t){
+  Promise.all(cand).then(async()=>{t._all=settled.slice();const seen=new Set();const bests=settled.filter(x=>x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&!seen.has(x.audioUrl)&&seen.add(x.audioUrl)).sort((a,b)=>((b.source===t.lastGood)-(a.source===t.lastGood))+(qRank(b.quality,b.source)-qRank(a.quality,a.source))||((({qq:0,joox:1,kuwo:2,netease:3})[a.source]??4)-(({qq:0,joox:1,kuwo:2,netease:3})[b.source]??4)));
+    for(const best of bests){
+      if(!(qRank(best.quality,best.source)>qRank(t.quality,t.playSource))||typeof current==='undefined'||current!==t)break;
       const probe=new Audio();probe.preload='auto';probe.src=best.audioUrl.replace(/^http:/,'https:');
-      const ok=await new Promise(r=>{const to=;
+      const ok=await new Promise(r=>{const to=setTimeout(()=>r(true),4000);
         probe.addEventListener('canplay',()=>{clearTimeout(to);r(true);},{once:true});
         probe.addEventListener('error',()=>{clearTimeout(to);r(false);},{once:true});});
-      if(!ok||current!==t)return;
-      const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
-      t.cover=best.cover||t.cover;audio.src=t.audioUrl;audio.currentTime=ct;audio.play().catch(()=>{});
-      $('cover').src=t.cover||'';$('ptitle').textContent=t.title;$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();}});
+      if(!ok||current!==t)continue;
+      const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource,cover:t.cover,lyricLrc:t.lyricLrc};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
+      audio.src=t.audioUrl;audio.currentTime=ct;audio.play().catch(()=>{});
+      applyCandMeta(t,best);
+      $('cover').src=t.cover||'';$('ptitle').textContent=t.title;$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();break;}});
   if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
-    t.cover=pick.cover||(settled.find(x=>x.source==='kuwo'&&x.cover)||{}).cover||null;if(pick.lyricLrc)t.lyricLrc=pick.lyricLrc;}
+    t.cover=pick.cover||(settled.find(x=>x.source==='kuwo'&&x.cover)||{}).cover||null;t.lyricLrc=pick.lyricLrc||'';}
   t.detailsLoaded=true;t._best=true;
 }
 
 async function playTrack(t,list,idx){
-  queue=list;qIndex=idx;current=t;$('cur').textContent='00:00';$('dur').textContent='00:00';$('seek').value=0;if(t.cover)document.body.style.setProperty('--bgimg','url("'+t.cover.replace(/^http:/,'https:')+'")');
+  queue=list;qIndex=idx;current=t;$('cur').textContent='00:00';$('dur').textContent='00:00';$('seek').value=0;applyCoverBg(t);
   $('ptitle').textContent=t.title;$('partist').textContent=t.artist;
   $('cover').src=t.cover||'';$('playicon').className='qqicon qi-play';render();updateFavBtn();
   try{audio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const up=audio.play();if(up)up.catch(()=>{});}catch(e){}
@@ -852,7 +856,7 @@ async function loadLyrics(t){
   lyricData=[];lyricIdx=-1;$('lyriclines').innerHTML='<div>歌词加载中…</div>';
   try{
   }catch(e){}
-  lyricData=parseLrc(t.lyricLrc);
+  applyCoverBg(t);lyricData=parseLrc(t.lyricLrc);
   $('lyricmeta').style.paddingTop=(!t.cover&&!lyricData.length?'210px':'0');$('lyricmeta').innerHTML=(t.cover?'<img src="'+t.cover+'" onerror="this.remove()" style="width:210px;height:210px;object-fit:cover;display:block;margin:0 auto">':'')+'<div>歌曲名　'+esc(t.title)+'</div><div>歌手　'+esc(t.artist)+'</div><div>专辑　'+esc(t.album||'')+'</div>'
   $('lyriclines').innerHTML=lyricData.length?lyricData.map((l,i)=>'<div id="ly-'+i+'">'+esc(l.text||' ')+'</div>').join(''):'';
 }
