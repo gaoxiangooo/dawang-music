@@ -364,7 +364,7 @@ function tryNextCand(){const t=current;if(!t)return false;
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source||t.source;applyCandMeta(t,c);
  audio.src=t.audioUrl;audio.play().catch(()=>tryNextCand());render();return true;}
 audio.addEventListener('waiting',()=>{const w=current&&current.quality&&current.quality.cls==='lossless'?12000:1500;setTimeout(()=>{if(!audio.paused&&audio.readyState<3)tryNextCand();},w)});
-audio.addEventListener('error',()=>{if(!tryNextCand()&&current&&typeof next==='function')setTimeout(()=>next(true),600)});
+audio.addEventListener('error',()=>{if(current&&current._fromSearch){toast('这首拿不到播放链接，换一首或换个源');$('playicon').className='qqicon qi-play';return;}if(!tryNextCand()&&current&&typeof next==='function')setTimeout(()=>next(true),600)});
 setInterval(()=>{if(current&&audio.src&&!audio.ended&&!audio.paused){
   if(current._lt===audio.currentTime){
     if(!current._stall)current._stall=Date.now();
@@ -810,7 +810,7 @@ async function playTrack(t,list,idx){
   try{await ensureUrl(t);}catch(e){}
   if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playicon').className='qqicon qi-play';return;}
   $('cover').src=t.cover||'';$('ptitle').textContent=t.title;$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();
-  loadLyrics(t);audio.src=t.audioUrl;audio.play().catch(()=>{if(!tryNextCand())toast('播放失败，可能是链接过期')});
+  loadLyrics(t);audio.src=t.audioUrl;if(t._fromSearch)setTimeout(()=>{if(current===t&&audio.paused&&audio.currentTime===0){toast('这首拿不到播放链接，换一首或换个源');$('playicon').className='qqicon qi-play';}},5000);audio.play().catch(()=>{if(t._fromSearch){toast('这首拿不到播放链接，换一首或换个源');}else if(!tryNextCand())toast('播放失败，可能是链接过期')});
 }
 function togglePlay(){if(!current){if(results.length)playTrack(results[0],results,0);return;}
   if(audio.paused)audio.play();else audio.pause();}
