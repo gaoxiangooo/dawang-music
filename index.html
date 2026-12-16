@@ -780,12 +780,11 @@ async function ensureUrl(t){
   const add=pr=>{pending++;pr.then(emit).catch(()=>{}).finally(()=>{pending--;if(!pending)firstResolve();tryUpgrade();});};
   const luoyue=(mid,meta)=>{[4,1].forEach(q=>add((async()=>{try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(mid)+'&quality='+q,4000);const jv=await rv.json();
     if(jv.code===0&&jv.data&&jv.data.url)return{...meta,source:'落月',audioUrl:jv.data.url,quality:/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'}};}catch(e){}return null;})()));};
-  const variants=(base,meta)=>{if(base.source==='qq'&&base.songMid){luoyue(base.songMid,meta);return;}
+  const variants=(base,meta)=>{if(base.source==='落月')return;
     if(base.source==='kuwo'){[1,5].forEach(br=>add((async()=>{const tmp={...base,...meta,keyword:base.keyword||kw,audioUrl:null,detailsLoaded:false,_br:br};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})()));return;}
     if(base.source==='joox'){[false,true].forEach(lo=>add((async()=>{const tmp={...base,...meta,keyword:base.keyword||kw,audioUrl:null,detailsLoaded:false,_lossyOnly:lo};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})()));return;}
     add((async()=>{const tmp={...base,...meta,keyword:kw,audioUrl:base.audioUrl||null,detailsLoaded:false};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})());};
   variants(t,{});
-  if(t.source==='qq'&&t.songMid)luoyue(t.songMid,{});
   const norm=x=>String(x||'').toLowerCase().replace(/[\s\(\)（）\[\]【】]/g,'').replace(/風/g,'风').replace(/愛/g,'爱').replace(/夢/g,'梦').replace(/樂/g,'乐').replace(/國/g,'国').replace(/這/g,'这').replace(/裡/g,'里').replace(/們/g,'们').replace(/為/g,'为').replace(/與/g,'与').replace(/時/g,'时').replace(/間/g,'间').replace(/後/g,'后').replace(/來/g,'来').replace(/過/g,'过').replace(/還/g,'还').replace(/進/g,'进').replace(/遠/g,'远').replace(/邊/g,'边').replace(/聽/g,'听').replace(/說/g,'说').replace(/話/g,'话').replace(/語/g,'语').replace(/誰/g,'谁').replace(/麼/g,'么').replace(/劉/g,'刘').replace(/陳/g,'陈').replace(/張/g,'张').replace(/楊/g,'杨').replace(/黃/g,'黄').replace(/吳/g,'吴').replace(/鄭/g,'郑').replace(/謝/g,'谢').replace(/韓/g,'韩').replace(/馮/g,'冯').replace(/鄧/g,'邓').replace(/蕭/g,'萧').replace(/葉/g,'叶').replace(/蘇/g,'苏').replace(/蔣/g,'蒋').replace(/蔡/g,'蔡').replace(/許/g,'许').replace(/盧/g,'卢').replace(/羅/g,'罗').replace(/梁/g,'梁').replace(/宋/g,'宋').replace(/鍾/g,'钟').replace(/譚/g,'谭').replace(/廖/g,'廖').replace(/範/g,'范').replace(/汪/g,'汪').replace(/陸/g,'陆').replace(/金/g,'金').replace(/石/g,'石').replace(/戴/g,'戴').replace(/賈/g,'贾').replace(/韋/g,'韦').replace(/夏/g,'夏').replace(/邱/g,'邱').replace(/方/g,'方').replace(/侯/g,'侯').replace(/鄒/g,'邹').replace(/熊/g,'熊').replace(/孟/g,'孟').replace(/秦/g,'秦').replace(/白/g,'白').replace(/江/g,'江').replace(/閻/g,'阎').replace(/薛/g,'薛').replace(/尹/g,'尹').replace(/段/g,'段').replace(/雷/g,'雷').replace(/黎/g,'黎').replace(/史/g,'史').replace(/龍/g,'龙').replace(/陶/g,'陶').replace(/賀/g,'贺').replace(/顧/g,'顾').replace(/毛/g,'毛').replace(/郝/g,'郝').replace(/龔/g,'龚').replace(/邵/g,'邵').replace(/萬/g,'万').replace(/錢/g,'钱').replace(/嚴/g,'严').replace(/覃/g,'覃').replace(/武/g,'武').replace(/莫/g,'莫').replace(/孔/g,'孔').replace(/向/g,'向').replace(/湯/g,'汤');
   const cross=async searchFn=>{try{let list=await searchFn(kw);if(!list.length)list=await searchFn(t.title);
     let ms=list.filter(x=>norm(x.title)===norm(t.title)||norm(x.title).startsWith(norm(t.title))).slice(0,5);
@@ -793,7 +792,7 @@ async function ensureUrl(t){
     ms=ms.filter(x=>/live/i.test(t.title)||!/live/i.test(x.title)).sort((a,b)=>(norm(b.artist)===norm(t.artist))-(norm(a.artist)===norm(t.artist) )).slice(0,5);
     if(!ms.length&&list[0])ms=[list[0]];
     ms.filter(Boolean).forEach(m=>variants(m,{_exact:norm(m.title)===norm(t.title),_artistOk:norm(m.artist)===norm(t.artist)||norm(m.artist).includes(norm(t.artist))||norm(t.artist).includes(norm(m.artist))}));}catch(e){}};
-  add(cross(searchKuwo).then(()=>null));add(cross(searchJoox).then(()=>null));add(cross(searchQQ).then(()=>null));add(cross(searchLuoyue).then(()=>null));
+  add(cross(searchKuwo).then(()=>null));add(cross(searchJoox).then(()=>null));add(cross(searchQQ).then(()=>null));
   const orig=t.audioUrl;
   await Promise.race([firstP,new Promise(r=>setTimeout(r,5000))]);
   let pick=settled[0]||null;t._cands=settled.slice(1);t._all=settled.slice();
