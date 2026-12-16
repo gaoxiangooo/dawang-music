@@ -807,7 +807,7 @@ async function playTrack(t,list,idx){
   $('cover').src=t.cover||'';$('playicon').className='qqicon qi-play';render();updateFavBtn();
   try{audio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const up=audio.play();if(up)up.catch(()=>{});}catch(e){}
   try{await ensureUrl(t);}catch(e){}
-  if(!t.audioUrl){toast('这首拿不到播放链接，换一首或换个源');$('playicon').className='qqicon qi-play';return;}
+  if(!t.audioUrl){if(t._fromSearch)toast('这首拿不到播放链接，换一首或换个源');else toast('这首暂时播不了，点音源标识换源');$('playicon').className='qqicon qi-play';render();return;}
   $('cover').src=t.cover||'';$('ptitle').textContent=t.title;$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();
   loadLyrics(t);audio.src=t.audioUrl;if(t._fromSearch)setTimeout(()=>{if(current===t&&audio.paused&&audio.currentTime===0){toast('这首拿不到播放链接，换一首或换个源');$('playicon').className='qqicon qi-play';}},5000);audio.play().catch(()=>{if(!tryNextCand()){toast('播放失败，可能是链接过期');$('playicon').className='qqicon qi-play';}});
 }
