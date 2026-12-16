@@ -325,7 +325,6 @@ table,td,th{-webkit-user-select:none;user-select:none;text-decoration:none!impor
 @media(max-width:760px){#player{gap:11px!important}.progwrap{width:100%!important}.progress{width:100%!important}#seek{width:100%!important;flex:1!important}}
 @media(min-width:761px){th:nth-child(5),td:nth-child(5){white-space:nowrap!important}}
 .sources{display:none!important}
-body[data-tab=favorites] td .tag[class*=src-],body[data-tab=playlists] td .tag[class*=src-]{display:none!important}
 @media(min-width:1025px){header{padding-left:10vw!important}.logo{position:absolute;left:24px}.searchbox{flex:none!important;width:50.8vw!important;max-width:none!important}}
 @media(orientation:landscape) and (max-height:500px){header{padding-left:15.5vw!important}.logo{position:absolute;left:12px}.searchbox{flex:none!important;width:44.5vw!important;max-width:none!important}}
 @media(orientation:landscape) and (max-height:500px){.searchbox{margin-left:0!important}.logo{left:2vw!important;font-size:18px!important}td .iconbtn{display:inline-flex!important;vertical-align:middle}}
@@ -920,7 +919,7 @@ function render(){document.body.classList.toggle('nores',tab==='results'&&!resul
   tb.innerHTML=(paged?list.slice(start,start+PAGE_SIZE):list).map((t,ri)=>{const i=start+ri;
     if(!t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache-v2')||'{}');
       if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
-    const q=tab==='results'?'<span class="tag '+(t.quality?t.quality.cls:'k')+'">'+SRCNAME[t.source]+'</span>':(t.playSource?'<span class="tag '+(t.quality?t.quality.cls:'k')+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+SRCNAME[t.playSource]+'</span>':'');
+    const q=tab==='results'?'<span class="tag '+(t.quality?t.quality.cls:'k')+'">'+SRCNAME[t.source]+'</span>':(t.playSource?'<span class="tag '+(t.quality?t.quality.cls:'k')+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+(SRCNAME[t.playSource]||t.playSource)+'</span>':'');
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title"><div class="tcell"><span class="twrap"><span class="tname">'+esc(t.title)+'</span></span></div></td>'
