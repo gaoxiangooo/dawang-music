@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T01:22:13.305Z",
+  "savedAt": "2026-12-16T01:23:04.476Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -916,11 +916,13 @@
       "title": "少年",
       "artist": "梦然",
       "album": "",
-      "cover": null,
+      "cover": "https://kwimg3.kuwo.cn/star/albumcover/800/56/21/2954495527.jpg",
       "songid": "000S7TGL43hhBO",
       "songMid": "000S7TGL43hhBO",
       "keyword": "少年",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-0002HlqJ09yjuo",
@@ -928,7 +930,7 @@
       "title": "都是你的错",
       "artist": "陈慧琳/郑中基",
       "album": "",
-      "cover": null,
+      "cover": "https://img2.kuwo.cn/star/albumcover/800/s4s20/36/2025968892.jpg",
       "songid": "0002HlqJ09yjuo",
       "songMid": "0002HlqJ09yjuo",
       "keyword": "都是你的错",
@@ -940,7 +942,7 @@
       "title": "朋友的酒",
       "artist": "任贤齐",
       "album": "",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s54/64/2346644066.jpg",
       "songid": "004KCDIb16IsnZ",
       "songMid": "004KCDIb16IsnZ",
       "keyword": "朋友的酒",
@@ -952,7 +954,7 @@
       "title": "雅俗共赏",
       "artist": "许嵩",
       "album": "",
-      "cover": null,
+      "cover": "https://kwimg1.kuwo.cn/star/albumcover/800/s4s66/94/4239886243.jpg",
       "songid": "001FGQba3i10mw",
       "songMid": "001FGQba3i10mw",
       "keyword": "雅俗共赏",
