@@ -345,6 +345,7 @@ document.querySelectorAll('input[id^=src-]').forEach(x=>x.addEventListener('chan
 document.getElementById('vol').addEventListener('input',savePrefs);
 const mb=document.getElementById('modebtn');if(mb)mb.addEventListener('click',()=>setTimeout(savePrefs,50));})();
 function startLosslessWatch(t,manual){if(t._watchLossless)clearInterval(t._watchLossless);t._watchStart=Date.now();t._watchLossless=setInterval(()=>{if(current!==t||audio.ended){clearInterval(t._watchLossless);t._watchLossless=0;return;}if(t.quality&&t.quality.cls==='lossless'&&!audio.paused&&audio.readyState>=3){clearInterval(t._watchLossless);t._watchLossless=0;return;}if(t._upgrade)t._upgrade();},1000);}
+async function switchSearchSource(t){const srcs=['QQ','酷我','JOOX'];const nxt=srcs[(srcs.indexOf(t.source)+1)%3];const list=currentList();const same=list.find(x=>x!==t&&x.source===nxt&&norm(x.title)===norm(t.title));if(same){playTrack(same,list,list.indexOf(same));return;}t._all=null;await ensureUrl(t);if(t._all&&t._all.length){t.playSource=t.source;switchSource(t);}else toast('这首拿不到播放链接，换一首或换个源');}
 function switchSource(t){if(!t)return;if(!t._all||!t._all.length){const list=currentList();playTrack(t,list,list.indexOf(t));return;}
  const srcs=[...new Set(t._all.map(c=>c.source).filter(Boolean))];
  const cur=t.playSource;const nxt=srcs[(srcs.indexOf(cur)+1)%srcs.length];
@@ -919,7 +920,7 @@ function render(){document.body.classList.toggle('nores',tab==='results'&&!resul
   tb.innerHTML=(paged?list.slice(start,start+PAGE_SIZE):list).map((t,ri)=>{const i=start+ri;
     if(!t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache-v2')||'{}');
       if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
-    const q=tab==='results'?'<span class="tag '+(t.quality?t.quality.cls:'k')+'">'+SRCNAME[t.source]+'</span>' :((t.playSource||(current&&current.title===t.title&&current.artist===t.artist&&(current.playSource||lastPlaySource)))?'<span class="tag '+(t.quality?t.quality.cls:'k')+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+(SRCNAME[t.playSource||current.playSource||lastPlaySource]||(t.playSource||current.playSource||lastPlaySource))+'</span>':'');
+    const q=tab==='results'?'<span class="tag '+(t.quality?t.quality.cls:'k')+'" style="cursor:pointer" onclick="event.stopPropagation();switchSearchSource(currentList()['+i+'])">'+SRCNAME[t.source]+'</span>' :((t.playSource||(current&&current.title===t.title&&current.artist===t.artist&&(current.playSource||lastPlaySource)))?'<span class="tag '+(t.quality?t.quality.cls:'k')+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+(SRCNAME[t.playSource||current.playSource||lastPlaySource]||(t.playSource||current.playSource||lastPlaySource))+'</span>':'');
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title"><div class="tcell"><span class="twrap"><span class="tname">'+esc(t.title)+'</span></span></div></td>'
