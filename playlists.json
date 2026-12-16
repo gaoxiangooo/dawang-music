@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T10:40:40.136Z",
+  "savedAt": "2026-12-16T10:40:44.969Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -1900,7 +1900,9 @@
       "songid": "MUSIC_222602047",
       "keyword": "此去半生",
       "displayIndex": 2,
-      "kuwoPage": 1
+      "kuwoPage": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "kuwo-MUSIC_204292717",
