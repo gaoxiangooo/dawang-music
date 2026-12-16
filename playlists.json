@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T01:06:31.847Z",
+  "savedAt": "2026-12-16T01:21:10.989Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -722,11 +722,13 @@
       "title": "大雨还在下 (烟嗓版)",
       "artist": "刘容顺",
       "album": "",
-      "cover": null,
+      "cover": "https://img1.kuwo.cn/star/albumcover/800/s4s42/72/1762201017.jpg",
       "songid": "0036Yriw3hzpxh",
       "songMid": "0036Yriw3hzpxh",
       "keyword": "大雨还在下 (烟嗓版)",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "qq-002YooxS0YcCwd",
