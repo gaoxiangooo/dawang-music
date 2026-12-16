@@ -780,8 +780,8 @@ async function ensureUrl(t){
   const luoyue=(mid,meta)=>{[4,1].forEach(q=>add((async()=>{try{const rv=await fetchT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(mid)+'&quality='+q,4000);const jv=await rv.json();
     if(jv.code===0&&jv.data&&jv.data.url)return{...meta,source:'落月',audioUrl:jv.data.url,quality:/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'}};}catch(e){}return null;})()));};
   const variants=(base,meta)=>{if(base.source==='qq'&&base.songMid){luoyue(base.songMid,meta);return;}
-    if(base.source==='kuwo'){[1,5].forEach(br=>add((async()=>{const tmp={...base,...meta,keyword:kw,audioUrl:null,detailsLoaded:false,_br:br};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})()));return;}
-    if(base.source==='joox'){[false,true].forEach(lo=>add((async()=>{const tmp={...base,...meta,keyword:kw,audioUrl:null,detailsLoaded:false,_lossyOnly:lo};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})()));return;}
+    if(base.source==='kuwo'){[1,5].forEach(br=>add((async()=>{const tmp={...base,...meta,keyword:base.keyword||kw,audioUrl:null,detailsLoaded:false,_br:br};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})()));return;}
+    if(base.source==='joox'){[false,true].forEach(lo=>add((async()=>{const tmp={...base,...meta,keyword:base.keyword||kw,audioUrl:null,detailsLoaded:false,_lossyOnly:lo};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})()));return;}
     add((async()=>{const tmp={...base,...meta,keyword:kw,audioUrl:base.audioUrl||null,detailsLoaded:false};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;})());};
   variants(t,{});
   if(t.source==='qq'&&t.songMid)luoyue(t.songMid,{});
