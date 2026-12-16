@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T10:44:35.275Z",
+  "savedAt": "2026-12-16T10:45:25.048Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -301,7 +301,9 @@
       "songid": "0009BoCc0C2KFN",
       "songMid": "0009BoCc0C2KFN",
       "keyword": "盛夏的果实",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "qq",
+      "goodSource": "qq"
     },
     {
       "uid": "qq-0028QB2G0OPEPT",
