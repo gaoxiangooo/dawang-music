@@ -96,7 +96,7 @@ body{padding-bottom:172px}
 #player .modebtn{flex:1;text-align:center;padding:7px 0;font-size:12px;white-space:nowrap}
 #vol{display:none}
 #lyricbox{right:8px;left:8px;width:auto;bottom:172px}
-#toast{bottom:182px;max-width:90vw;text-align:center}
+#toast{top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;max-width:90vw;text-align:center}
 }
 .toolbar{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.trow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
@@ -246,7 +246,7 @@ tr.song{height:49px!important}tr.song td{height:49px!important;padding:0 6px!imp
 @media(max-width:760px){.toolbar .btn{width:auto!important;flex:1 1 42%!important}}
 @media(max-width:760px){.toolbar .btn{flex:0 0 auto!important;width:auto!important}}
 @media(max-width:760px){#player{display:block!important}.controls{justify-content:center!important}#seek{width:100%!important}}
-@media(max-width:760px){#toast{bottom:auto!important;top:70px!important}}
+@media(max-width:760px){#toast{bottom:auto!important;top:50%!important;transform:translate(-50%,-50%)!important}}
 @media(max-width:760px){#player{padding:12px!important}.modes{justify-content:center!important;gap:24px!important}}
 @media(max-width:760px){#player{position:fixed!important;left:0;right:0;bottom:0;background:rgba(20,20,20,.92);z-index:50}main{padding-bottom:190px!important}}
 @media(max-width:760px){.toolbar{flex-wrap:wrap}.toolbar .btn{flex:1 1 30%!important}}
@@ -352,7 +352,7 @@ function switchSource(t){if(!t||!t._all||!t._all.length){toast('先播放一次�
  const cands=t._all.filter(c=>c.source===nxt).sort((a,b)=>((a.quality&&a.quality.cls==='lossless')-(b.quality&&b.quality.cls==='lossless'))||qRank(b.quality,b.source)-qRank(a.quality,a.source));
  if(!cands.length)return;const c=cands[0];
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;t.prefSource=c.source;applyCandMeta(t,c);try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');m[t.uid]=c.source;localStorage.setItem('music-pref-source',JSON.stringify(m));}catch(e){}saveLib();
- current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();startLosslessWatch(t,true);}
+ current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();startLosslessWatch(t,true);toast('手动更换音源可试听无损',3000);}
 function tryNextCand(){const t=current;if(!t)return false;
  if(t.quality&&t.quality.cls==='lossless'&&t._retried!==t.audioUrl){t._retried=t.audioUrl;const ct=audio.currentTime;audio.src=t.audioUrl;try{audio.currentTime=ct;}catch(e){}audio.play().catch(()=>tryNextCand());return true;}
  if(t._prev){const alt=(t._cands||[]).filter(x=>x.source===t.playSource&&x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&x.audioUrl!==t.audioUrl).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source))[0];
