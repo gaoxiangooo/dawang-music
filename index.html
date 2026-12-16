@@ -646,7 +646,7 @@ async function fetchSources(kw,limit,onEach){
   const jobs=[];if($('src-qq').checked)jobs.push(retry(searchQQ));
   
   if($('src-kuwo').checked)jobs.push(retry(searchKuwo));
-  if($('src-netease').checked)jobs.push(retry(searchNetease));
+  
   
   return Promise.all(jobs.map(j=>j.then(a=>{if(onEach)onEach(a);return a;})));
 }
