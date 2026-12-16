@@ -353,6 +353,7 @@ function switchSource(t){if(!t||!t._all||!t._all.length){toast('先播放一次�
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;t.prefSource=c.source;applyCandMeta(t,c);try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');m[t.uid]=c.source;localStorage.setItem('music-pref-source',JSON.stringify(m));}catch(e){}saveLib();
  current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});render();}
 function tryNextCand(){const t=current;if(!t)return false;
+ if(t.quality&&t.quality.cls==='lossless'&&t._retried!==t.audioUrl){t._retried=t.audioUrl;const ct=audio.currentTime;audio.src=t.audioUrl;try{audio.currentTime=ct;}catch(e){}audio.play().catch(()=>tryNextCand());return true;}
  if(t._prev){const alt=(t._cands||[]).filter(x=>x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&x.audioUrl!==t.audioUrl).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source))[0];
   if(alt){t._cands.splice(t._cands.indexOf(alt),1);const ct=audio.currentTime;t.audioUrl=alt.audioUrl.replace(/^http:/,'https:');t.quality=alt.quality;t.playSource=alt.source||t.source;applyCandMeta(t,alt);audio.src=t.audioUrl;try{audio.currentTime=ct;}catch(e){}audio.play().catch(()=>tryNextCand());render();return true;}
   const pv=t._prev;t._prev=null;t.audioUrl=pv.audioUrl;t.quality=pv.quality;t.playSource=pv.playSource;t.cover=pv.cover||null;t.lyricLrc=pv.lyricLrc||'';applyCoverBg(t);loadLyrics(t);
