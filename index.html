@@ -787,7 +787,7 @@ async function ensureUrl(t){
   if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
     t.cover=pick.cover||(settled.find(x=>x.source==='kuwo'&&x.cover)||{}).cover||null;t.lyricLrc=pick.lyricLrc||'';}
-  t.detailsLoaded=true;t._best=true;
+  t.detailsLoaded=true;t._best=true;render();
 }
 
 async function playTrack(t,list,idx){
