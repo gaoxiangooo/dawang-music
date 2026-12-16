@@ -758,7 +758,7 @@ async function ensureUrl(t){
     if(!ms.length)ms.push(list[0]);
     const got=await Promise.all(ms.filter(Boolean).map(async m=>{const tmp={...m,keyword:kw,audioUrl:m.audioUrl||null,detailsLoaded:false,_exact:norm(m.title)===norm(t.title),_artistOk:norm(m.artist)===norm(t.artist)||norm(m.artist).includes(norm(t.artist))||norm(t.artist).includes(norm(m.artist))};try{await ensureUrlNative(tmp);}catch(e){}return tmp.audioUrl?tmp:null;}));
     return got.filter(Boolean).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source));}catch(e){return null;}};
-  if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));
+  if(t.source!=='kuwo')cand.push(cross(searchKuwo,'kuwo'));if(t.source!=='joox')cand.push(cross(searchJoox,'joox'));
   
   
   if(t.source==='qq'&&t.songMid){ /* QQ备用接口 */
