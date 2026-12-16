@@ -345,14 +345,14 @@ function savePrefs(){try{localStorage.setItem('music-prefs',JSON.stringify({src:
 document.querySelectorAll('input[id^=src-]').forEach(x=>x.addEventListener('change',savePrefs));
 document.getElementById('vol').addEventListener('input',savePrefs);
 const mb=document.getElementById('modebtn');if(mb)mb.addEventListener('click',()=>setTimeout(savePrefs,50));})();
-function startLosslessWatch(t){if(t._watchLossless)clearInterval(t._watchLossless);t._watchStart=Date.now();t._losslessToasted=false;const _ws=t._watchStart;setTimeout(()=>{if(current===t&&t._watchStart===_ws&&!t._losslessToasted&&!(t.quality&&t.quality.cls==='lossless'&&!audio.paused&&audio.readyState>=3)){t._losslessToasted=true;toast('该音源无无损或无损链接失效，已用同源最高音质播放',4000);}},5100);t._watchLossless=setInterval(()=>{if(current!==t||audio.ended){clearInterval(t._watchLossless);t._watchLossless=0;return;}if(t.quality&&t.quality.cls==='lossless'&&!audio.paused&&audio.readyState>=3){clearInterval(t._watchLossless);t._watchLossless=0;return;}if(t._upgrade)t._upgrade();if(!t._losslessToasted&&Date.now()-t._watchStart>5000){t._losslessToasted=true;toast('该音源无无损或无损链接失效，已用同源最高音质播放',4000);}},1000);}
+function startLosslessWatch(t,manual){if(t._watchLossless)clearInterval(t._watchLossless);t._watchStart=Date.now();t._losslessToasted=false;const _ws=t._watchStart;setTimeout(()=>{if(current===t&&t._watchStart===_ws&&!t._losslessToasted){const ok=t.quality&&t.quality.cls==='lossless'&&!audio.paused&&audio.readyState>=3;if(!ok||manual){t._losslessToasted=true;toast(ok?'已用该音源无损播放':'该音源无无损或无损链接失效，已用同源最高音质播放',4000);}}},5100);t._watchLossless=setInterval(()=>{if(current!==t||audio.ended){clearInterval(t._watchLossless);t._watchLossless=0;return;}if(t.quality&&t.quality.cls==='lossless'&&!audio.paused&&audio.readyState>=3){clearInterval(t._watchLossless);t._watchLossless=0;return;}if(t._upgrade)t._upgrade();if(!t._losslessToasted&&Date.now()-t._watchStart>5000){t._losslessToasted=true;toast('该音源无无损或无损链接失效，已用同源最高音质播放',4000);}},1000);}
 function switchSource(t){if(!t||!t._all||!t._all.length){toast('先播放一次再切换音源');return;}
  const srcs=[...new Set(t._all.map(c=>c.source).filter(Boolean))];
  const cur=t.playSource;const nxt=srcs[(srcs.indexOf(cur)+1)%srcs.length];
  const cands=t._all.filter(c=>c.source===nxt).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source));
  if(!cands.length)return;const c=cands[0];
  t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;t.prefSource=c.source;applyCandMeta(t,c);try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');m[t.uid]=c.source;localStorage.setItem('music-pref-source',JSON.stringify(m));}catch(e){}saveLib();
- current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});render();startLosslessWatch(t);}
+ current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});render();startLosslessWatch(t,true);}
 function tryNextCand(){const t=current;if(!t)return false;
  if(t.quality&&t.quality.cls==='lossless'&&t._retried!==t.audioUrl){t._retried=t.audioUrl;const ct=audio.currentTime;audio.src=t.audioUrl;try{audio.currentTime=ct;}catch(e){}audio.play().catch(()=>tryNextCand());return true;}
  if(t._prev){const alt=(t._cands||[]).filter(x=>x.source===t.playSource&&x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&x.audioUrl!==t.audioUrl).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source))[0];
@@ -766,7 +766,7 @@ async function ensureUrl(t){
   if(t._fromSearch){try{await ensureUrlNative(t);}catch(e){}t.playSource=t.source;t.detailsLoaded=true;t._started=true;render();return;}
   const kw=t.title+' '+t.artist;
   const settled=[];const triedLossless=new Set();let pending=0;const candStart=Date.now();let firstResolve;const firstP=new Promise(r=>firstResolve=r);
-  const tryUpgrade=()=>{if((pending>0&&Date.now()-candStart<5000)||!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
+  const tryUpgrade=()=>{if(!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
     const best=settled.filter(x=>x.source===t.playSource&&x.quality&&x._exact!==false&&x._artistOk!==false&&!triedLossless.has(x.audioUrl)&&qRank(x.quality,x.source)>qRank(t.quality,t.playSource)).sort((a,b)=>qRank(b.quality,b.source)-qRank(a.quality,a.source))[0];
     if(!best)return;triedLossless.add(best.audioUrl);
     const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource,cover:t.cover,lyricLrc:t.lyricLrc};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
