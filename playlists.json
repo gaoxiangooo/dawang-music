@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T11:14:52.311Z",
+  "savedAt": "2026-12-16T11:16:02.599Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -23,7 +23,7 @@
       "title": "POLSKA JUMPSTYLE",
       "artist": "YLLL",
       "album": "POLSKA JUMPSTYLE",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002gW7X214MXKV_1.jpg",
+      "cover": null,
       "songid": "003IjyNn4ZQf7E",
       "songMid": "003IjyNn4ZQf7E",
       "keyword": "POLSKA JUMPSTYLE Mr. Polska",
@@ -37,7 +37,7 @@
       "title": "大风在刮大雪在下 (合唱团版)",
       "artist": "六小乐",
       "album": "大风在刮大雪在下（别在这个冬把我丢下）",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002gA0q30cHMRB_3.jpg",
+      "cover": null,
       "songid": "001l5K9i1sSZKW",
       "songMid": "001l5K9i1sSZKW",
       "keyword": "大风在刮大雪在下 - 合唱团版 六小乐",
@@ -51,13 +51,13 @@
       "title": "壁上观",
       "artist": "邓寓君(等什么君)",
       "album": "壁上观",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000001kz8VG3oqWya_2.jpg",
+      "cover": null,
       "songid": "002cBQzG0bBPqB",
       "songMid": "002cBQzG0bBPqB",
       "keyword": "壁上观 邓寓君(等什么君)",
       "displayIndex": 1,
-      "lastGood": "joox",
-      "goodSource": "joox"
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "qq-0028xm3V10ogwY",
@@ -65,7 +65,7 @@
       "title": "Witch Parade Assassin",
       "artist": "Ugress",
       "album": "The Lost Ruins",
-      "cover": "https://y.gtimg.cn/music/photo_new/T002R500x500M000001cONxO1GqdxZ_2.jpg",
+      "cover": null,
       "songid": "0028xm3V10ogwY",
       "songMid": "0028xm3V10ogwY",
       "keyword": "Witch Parade Assassin Ugress",
