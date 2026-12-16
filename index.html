@@ -768,8 +768,8 @@ async function ensureUrl(t){
       const jv=await rv.json();if(jv.code===0&&jv.data&&jv.data.url)return{source:'落月',audioUrl:jv.data.url,quality:/flac/i.test(jv.data.url)?{label:'FLAC',cls:'lossless'}:{label:(parseInt(jv.data.kbps)||192)+'K',cls:'k'}};}catch(e){}}return null;})());
   }
   const orig=t.audioUrl;
-  const settled=[];const triedLossless=new Set();let candDone=0;
-  const tryUpgrade=()=>{if(candDone<cand.length||!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
+  const settled=[];const triedLossless=new Set();let candDone=0;const candStart=Date.now();
+  const tryUpgrade=()=>{if((candDone<cand.length&&Date.now()-candStart<8000)||!t._started||typeof current==='undefined'||current!==t)return;t._all=settled.slice();
     const best=settled.find(x=>x.quality&&x.quality.cls==='lossless'&&x._exact!==false&&x._artistOk!==false&&!triedLossless.has(x.audioUrl)&&qRank(x.quality,x.source)>qRank(t.quality,t.playSource));
     if(!best)return;triedLossless.add(best.audioUrl);
     const ct=audio.currentTime;t._prev={audioUrl:t.audioUrl,quality:t.quality,playSource:t.playSource,cover:t.cover,lyricLrc:t.lyricLrc};t.audioUrl=best.audioUrl.replace(/^http:/,'https:');t.quality=best.quality;t.playSource=best.source||t.source;
@@ -783,7 +783,7 @@ async function ensureUrl(t){
   if(!pick&&orig)t.audioUrl=orig;
   if(pick){t.audioUrl=pick.audioUrl.replace(/^http:/,'https:');t.quality=pick.quality||t.quality;t.playSource=pick.source||t.source;
     t.cover=(settled.find(x=>x.source==='kuwo'&&x.cover)||{}).cover||pick.cover||null;t.lyricLrc=pick.lyricLrc||'';}
-  t.detailsLoaded=true;t._best=true;t._started=true;render();setTimeout(tryUpgrade,0);
+  t.detailsLoaded=true;t._best=true;t._started=true;render();setTimeout(tryUpgrade,0);setTimeout(tryUpgrade,8100);
 }
 
 async function playTrack(t,list,idx){
