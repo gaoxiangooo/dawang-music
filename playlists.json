@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-16T03:44:44.852Z",
+  "savedAt": "2026-12-16T05:21:09.357Z",
   "favorites": [
     {
       "uid": "qq-001t89MJ0O0KH7",
@@ -433,7 +433,9 @@
       "songid": "002AMtaK2U8iWk",
       "songMid": "002AMtaK2U8iWk",
       "keyword": "活着Viva",
-      "displayIndex": 1
+      "displayIndex": 1,
+      "lastGood": "kuwo",
+      "goodSource": "kuwo"
     },
     {
       "uid": "qq-002WXLnt0DjF1t",
