@@ -359,7 +359,7 @@ function switchSource(t){if(!t)return;if(!t._all||!t._all.length){const list=cur
  const cur=t.playSource;const nxt=srcs[(srcs.indexOf(cur)+1)%srcs.length];
  const cands=t._all.filter(c=>c.source===nxt).sort((a,b)=>((a.quality&&a.quality.cls==='lossless')-(b.quality&&b.quality.cls==='lossless'))||qRank(b.quality,b.source)-qRank(a.quality,a.source));
  if(!cands.length)return;const c=cands[0];
- t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;t.prefSource=c.source;applyCandMeta(t,c);try{const m=JSON.parse(localStorage.getItem('music-pref-source')||'{}');m[t.uid]=c.source;localStorage.setItem('music-pref-source',JSON.stringify(m));}catch(e){}saveLib();
+ t.audioUrl=c.audioUrl.replace(/^http:/,'https:');t.quality=c.quality;t.playSource=c.source;applyCandMeta(t,c);saveLib();
  current=t;audio.src=t.audioUrl;audio.play().catch(()=>{});$('partist').innerHTML=esc(t.artist)+(t.quality?' <span class="tag '+t.quality.cls+'">'+t.quality.label+'</span>':'');render();startLosslessWatch(t,true);}
 function tryNextCand(){const t=current;if(!t)return false;
  if(t.quality&&t.quality.cls==='lossless'&&t._retried!==t.audioUrl){t._retried=t.audioUrl;const ct=audio.currentTime;audio.src=t.audioUrl;try{audio.currentTime=ct;}catch(e){}audio.play().catch(()=>tryNextCand());return true;}
