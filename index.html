@@ -387,7 +387,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
 
 </script>
 <header style="display:block!important">
-  <div class="logo" onclick="location.reload()"><span style="font-family:Verdana,Geneva,sans-serif;letter-spacing:-1px">高高</span><span>音乐</span></div>
+  <div class="logo" aria-hidden="true" style="visibility:hidden!important">&nbsp;</div>
   <div class="searchbox">
     <input id="kw" placeholder="搜索歌曲、歌手" onkeydown="if(event.key==='Enter')doSearch()">
     <button onclick="doSearch()">搜索</button>
@@ -668,7 +668,7 @@ async function doSearch(){try{$('kw').blur();}catch(e){}
   const kw=$('kw').value.trim();if(!document.querySelectorAll('input[id^=src-]:checked').length){toast('请至少选一个音源');return;}if(!kw){toast('先输入歌名或歌手');return;}
   lastKw=kw;curLimit=500;curPage=1;noMore=false;pageNum=1;
   $('status').textContent='搜索中…';results=[];
-  tab='results';document.body.classList.add('restab');document.body.classList.remove('pltab');pageNum=1;syncTabs();{const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='visible';}
+  tab='results';document.body.classList.add('restab');document.body.classList.remove('pltab');pageNum=1;syncTabs();
   const seen=new Set();const buckets={};
   const all=await fetchSources(kw,curLimit,a=>{a.forEach(t=>{const k=t.source+'|'+t.title+'|'+t.artist;
     if(!seen.has(k)){seen.add(k);(buckets[t.source]=buckets[t.source]||[]).push(t);}});
@@ -907,7 +907,7 @@ function currentList(){
   const sel=$('plselect');const p=playlists.find(x=>x.id===sel.value)||playlists[0];
   return p?p.tracks:[];
 }
-let plOpen=false;function switchTab(t){if((t==='favorites'||t==='playlists')&&!localStorage.getItem('music-manual-tip')){localStorage.setItem('music-manual-tip','1');setTimeout(()=>toast('手动更换音源可试听无损',3000),300);}tab=t;plOpen=false;document.body.classList.toggle('pltab',t==='playlists');document.body.classList.toggle('restab',t==='results');pageNum=1;syncTabs();render();const h=document.querySelector('.logo');if(h&&innerWidth<760)h.style.visibility='visible';}
+let plOpen=false;function switchTab(t){if((t==='favorites'||t==='playlists')&&!localStorage.getItem('music-manual-tip')){localStorage.setItem('music-manual-tip','1');setTimeout(()=>toast('手动更换音源可试听无损',3000),300);}tab=t;plOpen=false;document.body.classList.toggle('pltab',t==='playlists');document.body.classList.toggle('restab',t==='results');pageNum=1;syncTabs();render();}
 function playAllFav(){if(favorites.length)playTrack(favorites[0],favorites,0)}
 function syncTabs(){document.body.dataset.tab=tab;['results','favorites','playlists'].forEach(x=>$('tab-'+x).className=tab===x?'active':'');
   $('plselect').style.display='none';$('pllist').style.display=tab==='playlists'?'flex':'none';
