@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-17T23:32:05.415Z",
+  "savedAt": "2026-12-17T23:32:32.852Z",
   "favorites": [
     {
       "uid": "song-为爱痴狂|刘若英",
@@ -793,7 +793,13 @@
       "artist": "無名小卒"
     }
   ],
-  "playlists": [],
+  "playlists": [
+    {
+      "id": "pl-1797550349851",
+      "name": "喜爱",
+      "tracks": []
+    }
+  ],
   "deletedPlaylists": [
     "pl-1797167431456",
     "pl-1797168058206",
