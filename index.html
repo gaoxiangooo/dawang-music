@@ -386,7 +386,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
  document.body.appendChild(ov);ov.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===ov)ov.remove();return}const i=+b.dataset.i;ov.remove();if(i<0)return;const p=playlists[i];if(p.tracks.some(x=>x.uid===t.uid)){toast('歌单里已经有这首了');return}p.tracks.push(t);saveLib();toast('已加入「'+p.name+'」')}}
 
 </script>
-<header>
+<header style="flex-direction:column!important;align-items:flex-start!important">
   <div class="logo" onclick="location.reload()"><span style="font-family:Verdana,Geneva,sans-serif;letter-spacing:-1px">高高</span><span>音乐</span></div>
   <div class="searchbox">
     <input id="kw" placeholder="搜索歌曲、歌手" onkeydown="if(event.key==='Enter')doSearch()">
