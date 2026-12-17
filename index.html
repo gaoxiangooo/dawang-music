@@ -638,10 +638,6 @@ async function searchKuwo(kw,limit){
   return data.map((it,i)=>({uid:'kuwo-'+it.rid,source:'kuwo',title:it.song,artist:it.singer,album:it.album,cover:it.picture,songid:String(it.rid),keyword:kw,displayIndex:i+1,kuwoPage:curPage}));
 }
 async function searchNetease(kw,limit){
-  try{const r=await fetchT('https://api.qijieya.cn/meting/?type=search&id='+encodeURIComponent(kw)+'&limit='+(limit||20)+'&server=netease');
-  const j=await r.json();
-  if(Array.isArray(j)&&j.length)return j.map((it,i)=>{let id='';try{id=new URL(it.url).searchParams.get('id')||'';}catch(e){}
-    return {uid:'netease-'+(id||i),source:'netease',title:it.name,artist:it.artist,album:'',cover:it.pic,songid:id,audioUrl:it.url,keyword:kw,displayIndex:i+1};});}catch(e){}
   const r2=await fetchT('https://api.i-meto.com/meting/api?server=netease&type=search&id='+encodeURIComponent(kw));
   const j2=await r2.json();if(!Array.isArray(j2))return [];
   return j2.map((it,i)=>{let id='';try{id=new URL(it.url).searchParams.get('id')||'';}catch(e){}
