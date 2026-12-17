@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-17T13:48:54.634Z",
+  "savedAt": "2026-12-17T14:29:00.635Z",
   "favorites": [
     {
       "uid": "song-为爱痴狂|刘若英",
@@ -673,6 +673,11 @@
       "artist": "Hooverphonic"
     },
     {
+      "uid": "song-In The End|Linkin Park",
+      "title": "In The End",
+      "artist": "Linkin Park"
+    },
+    {
       "uid": "song-Day Of Your Beliefs|Amorphis",
       "title": "Day Of Your Beliefs",
       "artist": "Amorphis"
@@ -693,6 +698,11 @@
       "artist": "宇西"
     },
     {
+      "uid": "song-Let's Go (Explicit)|Full Trunk",
+      "title": "Let's Go (Explicit)",
+      "artist": "Full Trunk"
+    },
+    {
       "uid": "song-Dizzy|KiiiKiii",
       "title": "Dizzy",
       "artist": "KiiiKiii"
@@ -706,6 +716,16 @@
       "uid": "song-心如止水|Ice Paper",
       "title": "心如止水",
       "artist": "Ice Paper"
+    },
+    {
+      "uid": "song-被遗忘的时光|蔡琴",
+      "title": "被遗忘的时光",
+      "artist": "蔡琴"
+    },
+    {
+      "uid": "song-Aloha Heja He|Steven Heart",
+      "title": "Aloha Heja He",
+      "artist": "Steven Heart"
     },
     {
       "uid": "song-Intro AE 86|陈光荣",
@@ -771,16 +791,6 @@
       "uid": "song-Hero's Come Back!!|無名小卒",
       "title": "Hero's Come Back!!",
       "artist": "無名小卒"
-    },
-    {
-      "uid": "song-手放开|李圣杰",
-      "title": "手放开",
-      "artist": "李圣杰"
-    },
-    {
-      "uid": "song-痴心绝对|李圣杰",
-      "title": "痴心绝对",
-      "artist": "李圣杰"
     }
   ],
   "playlists": [],
