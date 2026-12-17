@@ -668,7 +668,7 @@ async function fetchSources(kw,limit,onEach){
   
   return Promise.all(jobs.map(j=>j.then(a=>{if(onEach)onEach(a);return a;})));
 }
-async function doSearch(){
+async function doSearch(){try{$('kw').blur();}catch(e){}
   const kw=$('kw').value.trim();if(!document.querySelectorAll('input[id^=src-]:checked').length){toast('请至少选一个音源');return;}if(!kw){toast('先输入歌名或歌手');return;}
   lastKw=kw;curLimit=500;curPage=1;noMore=false;pageNum=1;
   $('status').textContent='搜索中…';results=[];
