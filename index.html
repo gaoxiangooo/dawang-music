@@ -766,8 +766,9 @@ async function ensureUrlNative(t){
 function qRank(q,src){if(src==="netease")return Math.min(parseInt(q&&q.label)||0,150);if(!q)return 0;if(q.cls==='lossless')return 1000+(src==='qq'?40:src==='kuwo'?30:src==='joox'?20:src==='落月'?10:0);return parseInt(q.label)||0;}
 function applyCoverBg(t){if(t&&t.cover)document.body.style.setProperty('--bgimg','url("'+String(t.cover).replace(/^http:/,'https:')+'")');else document.body.style.removeProperty('--bgimg');}
 const T2S={'為':'为','愛':'爱','從':'从','來':'来','說':'说','開':'开','憂':'忧','傷':'伤','會':'会','無':'无','麼':'么','總':'总','這':'这','樣':'样','藏':'藏','著':'着','問':'问','們':'们','想':'想','陪':'陪','到':'到','老':'老','荒':'荒','讓':'让','分享':'分享','聽':'听','見':'见','時':'时','間':'间','還':'还','過':'过','裡':'里','麼':'么','麼':'么'};function t2s(x){return x.replace(/[\u4e00-\u9fff]/g,c=>T2S[c]||c);}
+async function fillLyricForce(t){const old=t.lyricLrc;t.lyricLrc='';await fillLyric(t);if(!t.lyricLrc){t.lyricLrc=old;loadLyrics(t);}}
 async function fillLyric(t){if(t.lyricLrc)return;try{const r=await fetch('https://lrclib.net/api/search?track_name='+encodeURIComponent(t.title)+'&artist_name='+encodeURIComponent(t.artist));const j=await r.json();const d=audio.duration||0;const m=j.filter(x=>x.syncedLyrics&&Math.abs(x.duration-d)<5);if(m.length){t.lyricLrc=t2s(m[0].syncedLyrics);loadLyrics(t);}}catch(e){}}
-function applyCandMeta(t,c){t.cover=((t._all||[]).find(x=>x.source==='kuwo'&&x.cover)||{}).cover||(c&&c.cover)||t.cover||null;t.lyricLrc=(c&&c.lyricLrc)||'';applyCoverBg(t);loadLyrics(t);fillLyric(t);}
+function applyCandMeta(t,c){t.cover=((t._all||[]).find(x=>x.source==='kuwo'&&x.cover)||{}).cover||(c&&c.cover)||t.cover||null;t.lyricLrc=(c&&c.lyricLrc)||'';applyCoverBg(t);loadLyrics(t);if(!t.lyricLrc)fillLyric(t);else fillLyricForce(t);}
 async function ensureUrl(t){
   if(t._fromSearch){try{await ensureUrlNative(t);}catch(e){}t.playSource=t.source;t.detailsLoaded=true;t._started=true;render();return;}
   const kw=t.title+' '+t.artist;
