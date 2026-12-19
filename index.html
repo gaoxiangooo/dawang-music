@@ -411,7 +411,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
     <select id="plselect" style="display:none"></select><div id="pllist" style="display:none;flex:1 1 100%;flex-wrap:wrap;gap:8px"></div>
     <button class="btn" id="newpl" style="display:none" onclick="newPlaylist()">新建歌单</button> <button class="btn" id="delpl" style="display:none" onclick="delPlaylist()">删除歌单</button>
     <button class="btn" id="playallbtn" onclick="playAllFav()">全部播放</button><button class="btn" id="nasbtn" onclick="setupNas()">同步NAS</button>
-    <button class="btn" id="ghbtn" onclick="setupGithub()">同步GitHub</button>
+    <button class="btn" id="ghbtn" onclick="setupGithub()">同步 GitHub</button>
     <button class="btn" onclick="exportData()">导出歌单</button>
     <button class="btn" onclick="document.getElementById('importfile').click()">导入歌单</button>
     </div>
@@ -569,7 +569,7 @@ async function setupGithub(){toast("GitHub同步…");
     const pw=prompt('输解锁密码恢复 GitHub 同步');if(!pw)return;
     try{ghCfg=await ghDecrypt(pw);
       localStorage.setItem('music-github-sync',JSON.stringify(ghCfg));
-      $('ghbtn').innerHTML='同步GitHub';
+      $('ghbtn').innerHTML='同步 GitHub';
       toast('同步已恢复');await ghPull(true);return;
     }catch(e){toast('密码不对');return;}
   }
@@ -584,7 +584,7 @@ async function setupGithub(){toast("GitHub同步…");
   const token=prompt('粘贴 GitHub 令牌（Fine-grained，只给这个仓库 Contents 读写权限）');if(!token)return;
   ghCfg={owner:owner.trim(),repo:repo.trim(),token:token.trim()};
   localStorage.setItem('music-github-sync',JSON.stringify(ghCfg));
-  $('ghbtn').innerHTML='同步GitHub';
+  $('ghbtn').innerHTML='同步 GitHub';
   await ghPull(true);await ghPush(true);
 }
 async function ghPull(manual){
@@ -940,7 +940,7 @@ function render(){document.body.classList.toggle('nores',tab==='results'&&!resul
   if(tab==='results')fillAlbums(list.slice(start,start+PAGE_SIZE));
 }
 $('plselect').addEventListener('change',()=>{pageNum=1;render();});
-document.querySelectorAll('input[id^=src-]').forEach(x=>x.checked=true);(function(){const v=document.getElementById('vol');const tip=document.createElement('div');tip.style.cssText='position:fixed;z-index:99;background:transparent;color:rgba(255,255,255,.85);padding:0;font-size:13px;font-family:inherit;transform:translateX(-50%);text-align:center;pointer-events:none;display:none';document.body.appendChild(tip);const show=e=>{const r=v.getBoundingClientRect();tip.textContent=v.value;tip.style.left=(r.left+r.width*v.value/100)+'px';tip.style.top=(r.top-28)+'px';tip.style.display='block'};v.addEventListener('input',show);v.addEventListener('pointermove',e=>{if(e.buttons)show(e)});v.addEventListener('pointerup',()=>tip.style.display='none');v.addEventListener('mouseenter',show);v.addEventListener('mouseleave',()=>tip.style.display='none');})();loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').innerHTML='同步GitHub';ghPull(false);}else{$('ghbtn').innerHTML='同步GitHub';}
+document.querySelectorAll('input[id^=src-]').forEach(x=>x.checked=true);(function(){const v=document.getElementById('vol');const tip=document.createElement('div');tip.style.cssText='position:fixed;z-index:99;background:transparent;color:rgba(255,255,255,.85);padding:0;font-size:13px;font-family:inherit;transform:translateX(-50%);text-align:center;pointer-events:none;display:none';document.body.appendChild(tip);const show=e=>{const r=v.getBoundingClientRect();tip.textContent=v.value;tip.style.left=(r.left+r.width*v.value/100)+'px';tip.style.top=(r.top-28)+'px';tip.style.display='block'};v.addEventListener('input',show);v.addEventListener('pointermove',e=>{if(e.buttons)show(e)});v.addEventListener('pointerup',()=>tip.style.display='none');v.addEventListener('mouseenter',show);v.addEventListener('mouseleave',()=>tip.style.display='none');})();loadLib();syncTabs();render();audio.volume=1;restoreNas();if(ghCfg){$('ghbtn').innerHTML='同步 GitHub';ghPull(false);}else{$('ghbtn').innerHTML='同步 GitHub';}
 try{
   const last=parseInt(localStorage.getItem('dawang-music-last-export')||'0',10);
   if((favorites.length||playlists.length)&&(!last||Date.now()-last>7*24*3600*1000))
