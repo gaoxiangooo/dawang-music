@@ -909,7 +909,7 @@ function render(){document.body.classList.toggle('nores',tab==='results'&&!resul
   tb.innerHTML=(paged?list.slice(start,start+PAGE_SIZE):list).map((t,ri)=>{const i=start+ri;
     if(!t.quality){try{const c=JSON.parse(localStorage.getItem('music-quality-cache-v2')||'{}');
       if(c[t.uid])t.quality=c[t.uid];}catch(e){}}
-    const q=tab==='results'?'<span class="tag src-'+t.source+'">'+SRCNAME[t.source]+'</span>' :((t.playSource||(current&&current.title===t.title&&current.artist===t.artist&&(current.playSource||lastPlaySource)))?'<span class="tag src-'+(t.playSource||current.playSource||lastPlaySource)+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+(SRCNAME[t.playSource||current.playSource||lastPlaySource]||(t.playSource||current.playSource||lastPlaySource))+'</span>':'');
+    const q=tab==='results'?'<span class="tag src-'+t.source+'">'+SRCNAME[t.source]+'</span>' :((t.playSource||(current&&current.title===t.title&&current.artist===t.artist&&(current.playSource||lastPlaySource)))?'<span style="transform:translateX(-14px)" class="tag src-'+(t.playSource||current.playSource||lastPlaySource)+'" style="cursor:pointer" onclick="event.stopPropagation();switchSource(currentList()['+i+'])">'+(SRCNAME[t.playSource||current.playSource||lastPlaySource]||(t.playSource||current.playSource||lastPlaySource))+'</span>':'');
     return '<tr class="song'+(current&&current.uid===t.uid?' playing':'')+'" onclick="playTrack(currentList()['+i+'],currentList(),'+i+')">'
       +'<td>'+(i+1)+'</td>'
       +'<td class="title"><div class="tcell"><span class="twrap"><span class="tname">'+esc(t.title)+'</span></span></div></td>'
