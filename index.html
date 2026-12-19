@@ -891,7 +891,7 @@ async function downloadCurrent(){
   }
 }
 audio.addEventListener('play',()=>$('playicon').className='qqicon qi-pause');
-audio.addEventListener('pause',()=>$('playicon').className='qqicon qi-play');
+
 audio.addEventListener('ended',()=>next(false));
 audio.addEventListener('timeupdate',()=>{if(current&&audio.currentTime>3&&current.lastGood!==current.playSource){current.lastGood=current.playSource;current.goodSource=current.playSource;try{const g=JSON.parse(localStorage.getItem('music-last-good')||'{}');g[current.uid]=current.playSource;localStorage.setItem('music-last-good',JSON.stringify(g));}catch(e){}saveLib();}$('cur').textContent=fmt(audio.currentTime);
   syncLyrics();if(audio.duration){const pc=audio.currentTime/audio.duration*100;$('seek').value=pc;$('seek').style.background='linear-gradient(to right,#fff '+pc+'%,rgba(255,255,255,.35) '+pc+'%) center/100% 4px no-repeat';}});
