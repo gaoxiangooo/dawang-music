@@ -983,5 +983,11 @@ html body.pltab main table{display:none!important}html body.pltab #pagerbar{disp
 html body.pltab #pllist{display:block!important;width:100%!important;min-height:calc(30px + clamp(340px,46vh,480px))!important;margin-top:8px!important}
 html body.pltab .plhead,html body.pltab .plchip{display:grid!important;grid-template-columns:44px 80px 1fr 120px!important;align-items:center!important;height:clamp(34px,4.6vh,48px)!important;padding:0 8px!important;box-sizing:border-box!important}
 html body.pltab .plcount{text-align:right!important}
-}</style><style>@media(min-width:1025px){html body:not(.restab) main th:nth-child(6),html body:not(.restab) main td:nth-child(6){display:none!important}html body main th:nth-child(5){text-align:right!important;padding-right:16px!important}}</style><script>setInterval(()=>{if(innerWidth>1025&&document.body.classList.contains('pltab')){let st=document.getElementById('status'),pi=document.getElementById('pageinfo');if(st&&typeof playlists!=='undefined')st.textContent='共 '+playlists.length+' 个歌单';if(pi)pi.textContent='第 1 / 1 页'}},600)</script></body>
+}</style><style>@media(min-width:1025px){html body:not(.restab) main th:nth-child(6),html body:not(.restab) main td:nth-child(6){display:none!important}html body main th:nth-child(5){text-align:right!important;padding-right:16px!important}}</style><script>setInterval(()=>{if(innerWidth>1025&&document.body.classList.contains('pltab')){let st=document.getElementById('status'),pi=document.getElementById('pageinfo');if(st&&typeof playlists!=='undefined')st.textContent='共 '+playlists.length+' 个歌单';if(pi)pi.textContent='第 1 / 1 页'}},600)</script><style>@media(min-width:1025px){
+html body #player{display:grid!important;grid-template-columns:auto minmax(0,1fr) 33.333%!important;align-items:center!important;gap:0!important;padding:0 24px!important;box-sizing:border-box!important}
+html body #player .controls{display:flex!important;flex-direction:row!important;align-items:center!important;gap:16px!important;width:auto!important}
+html body #player .progwrap{min-width:0!important;margin:0 24px!important}
+html body #player #modesrow{display:flex!important;align-items:center!important;gap:24px!important;min-width:0!important}
+html body #player #vol{flex:1!important;width:auto!important;min-width:60px!important}
+}</style></body>
 </html>
