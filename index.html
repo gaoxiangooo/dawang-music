@@ -367,7 +367,7 @@ html body #pagerbar{position:static;width:62%;margin:12px 0 0;padding:0;transfor
 html body #pagerbar .trow{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
 html body #status{position:static;margin-right:auto;transform:none}
 html body #pagerbar .btn{height:36px;padding:0 18px;text-align:center}
-html body #lyricbox{right:calc((100vw - 94vw)/2);width:min(430px,28vw);top:clamp(110px,17vh,190px);bottom:110px}
+html body #lyricbox{right:3vw;width:calc(94vw*0.38 - 24px);top:clamp(110px,17vh,190px);bottom:110px}
 }@media(min-width:1025px){html body main table{min-height:calc(30px + clamp(340px,46vh,480px))}html body main th:nth-child(4),html body main td:nth-child(4),html body main th:nth-child(5),html body main td:nth-child(5){text-align:center}}@media(min-width:1025px){
 
 html body main th:nth-child(5){text-align:right;padding-right:16px}}@media(min-width:1025px){
@@ -458,7 +458,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
   <div class="toolbar" id="pagerbar"><div class="trow"><span id="status">搜一首歌试试</span> <button class="btn" id="prevpage" onclick="prevPage();this.blur()">上一页</button> <span id="pageinfo"></span> <button class="btn" id="nextpage" onclick="nextPage();this.blur()">下一页</button></div></div>
   <div class="empty" id="empty" style="display:none"></div>
 </main>
-<div id="lyricbox" style="display:block;position:fixed;right:16px;width:min(430px,92vw);bottom:84px;max-height:58vh;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow-y:hidden;background:transparent;border:none;box-shadow:none;text-align:center;padding:18px 12px;z-index:5">
+<div id="lyricbox" style="display:block;position:fixed;bottom:84px;max-height:58vh;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow-y:hidden;background:transparent;border:none;box-shadow:none;text-align:center;padding:18px 12px;z-index:5">
   <div id="lyricmeta" style="text-align:center;color:rgba(255,255,255,.8);font-size:15px;line-height:2"></div><div id="lyriclines" style="color:rgba(255,255,255,.85);font-size:15px;line-height:2.2"></div>
 </div>
 <div id="player">
