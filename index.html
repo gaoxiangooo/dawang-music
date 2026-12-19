@@ -473,7 +473,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
   </div>
   <div class="progwrap"><div id="pinfo"><span id="ptitle"></span><span id="partist"></span><span id="ptags"><span id="psrc" class="tag" style="cursor:pointer;display:none" onclick="event.stopPropagation();if(current&&!current._fromSearch)switchSource(current)"></span><span id="pqual" class="tag" style="display:none"></span></span><span class="ptime"><span id="cur">00:00</span> / <span id="dur">00:00</span></span></div>
   <div class="progress"><input type="range" id="seek" value="0" min="0" max="100" step="0.1" oninput="seekTo(this.value)"></div></div>
-  <div id="modesrow" style="display:contents">
+  <div id="modesrow" style="display:flex;align-items:center;gap:8px;flex:none">
   <button class="modebtn" id="modebtn" onclick="cycleMode()" title="播放模式"><span class="qqicon qi-order" id="modeicon"></span></button>
   <button class="iconbtn" id="favbtn" data-x="1" onclick="toggleFavCurrent()" title="收藏"><span class="qqicon qi-like" id="favicon"></span></button>
   <button class="iconbtn" onclick="downloadCurrent()" title="下载"><span class="qqicon qi-down"></span></button>
