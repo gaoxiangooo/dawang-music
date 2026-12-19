@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-19T00:50:11.984Z",
+  "savedAt": "2026-12-19T00:52:16.146Z",
   "favorites": [
     {
       "uid": "song-为爱痴狂|刘若英",
@@ -31,11 +31,6 @@
       "uid": "song-Children Of The Dark|Mono Inc.",
       "title": "Children Of The Dark",
       "artist": "Mono Inc."
-    },
-    {
-      "uid": "song-末班车 (DJ Du remix)|DJ Du",
-      "title": "末班车 (DJ Du remix)",
-      "artist": "DJ Du"
     },
     {
       "uid": "song-Star Sky|Two Steps From Hell",
@@ -850,6 +845,7 @@
     "song-Hero’s Come Back!!-《火影忍者疾风传》TV动画第221-250集片头曲|nobodyknows+",
     "song-痴心绝对|李圣杰",
     "song-手放开|李圣杰",
-    "song-不甘|弦子"
+    "song-不甘|弦子",
+    "song-末班车 (DJ Du remix)|DJ Du"
   ]
 }
