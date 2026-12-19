@@ -1006,7 +1006,6 @@ setInterval(()=>{let t=document.getElementById('ptitle');if(!t)return;let over=t
 ;
 setInterval(()=>{if(innerWidth>1025&&document.body.classList.contains('pltab')){let st=document.getElementById('status'),pi=document.getElementById('pageinfo');if(st&&typeof playlists!=='undefined')st.textContent='共 '+playlists.length+' 个歌单';if(pi)pi.textContent='第 1 / 1 页'}},600)
 ;
-setInterval(()=>{let v=document.getElementById('vol'),b=document.querySelector('#volbtn .qqicon');if(v)v.style.filter='brightness('+(+v.value===0?0.45:0.55+0.45*v.value/100)+')';if(v&&b)b.style.opacity=(+v.value===0?0.35:0.45+0.55*v.value/100)},300)
 ;
 (()=>{const svg=(d)=>'<svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor"><path d="'+d+'"/></svg>';const map={prev:'M6 5h2v14H6zM20 5v14L9 12z',next:'M16 5h2v14h-2zM4 5v14l11-7z',play:'M8 5v14l11-7z'};document.querySelectorAll('.controls button').forEach((b,i)=>{b.style.color='#fff';b.innerHTML='<span '+(i===1?'id="playicon" ':'')+'>'+svg(i===0?map.prev:i===1?map.play:map.next)+'</span>'});const pi=document.getElementById('playicon');})()
 ;
