@@ -465,7 +465,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
   <img id="cover" alt="" style="display:none">
   <div class="controls">
     <button onclick="prev()" title="上一首"><span class="qqicon qi-prev"></span></button>
-    <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><span class="qqicon qi-play" id="playicon"></span></button>
+    <button id="playbtn" onclick="togglePlay()" title="播放/暂停"><span id="playicon"></span></button>
     <button onclick="next(true)" title="下一首"><span class="qqicon qi-next"></span></button>
   </div>
   <div class="progwrap"><div id="pinfo"><span id="ptitle"></span><span id="partist"></span><span id="ptags"><span id="psrc" class="tag" style="cursor:pointer;display:none" onclick="event.stopPropagation();if(current&&!current._fromSearch)switchSource(current)"></span><span id="pqual" class="tag" style="display:none"></span></span><span class="ptime"><span id="cur">00:00</span> / <span id="dur">00:00</span></span></div>
@@ -890,7 +890,7 @@ async function downloadCurrent(){
     toast('直下失败，已打开音频页，按 Ctrl+S 保存');
   }
 }
-audio.addEventListener('play',()=>$('playicon').className='qqicon qi-pause');
+
 
 audio.addEventListener('ended',()=>next(false));
 audio.addEventListener('timeupdate',()=>{if(current&&audio.currentTime>3&&current.lastGood!==current.playSource){current.lastGood=current.playSource;current.goodSource=current.playSource;try{const g=JSON.parse(localStorage.getItem('music-last-good')||'{}');g[current.uid]=current.playSource;localStorage.setItem('music-last-good',JSON.stringify(g));}catch(e){}saveLib();}$('cur').textContent=fmt(audio.currentTime);
