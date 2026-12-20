@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-20T07:23:51.743Z",
+  "savedAt": "2026-12-20T07:27:01.934Z",
   "favorites": [
     {
       "uid": "song-为爱痴狂|刘若英",
@@ -668,6 +668,11 @@
       "artist": "Hooverphonic"
     },
     {
+      "uid": "song-In The End|Linkin Park",
+      "title": "In The End",
+      "artist": "Linkin Park"
+    },
+    {
       "uid": "song-Day Of Your Beliefs|Amorphis",
       "title": "Day Of Your Beliefs",
       "artist": "Amorphis"
@@ -688,6 +693,11 @@
       "artist": "宇西"
     },
     {
+      "uid": "song-Let's Go (Explicit)|Full Trunk",
+      "title": "Let's Go (Explicit)",
+      "artist": "Full Trunk"
+    },
+    {
       "uid": "song-Dizzy|KiiiKiii",
       "title": "Dizzy",
       "artist": "KiiiKiii"
@@ -701,6 +711,16 @@
       "uid": "song-心如止水|Ice Paper",
       "title": "心如止水",
       "artist": "Ice Paper"
+    },
+    {
+      "uid": "song-被遗忘的时光|蔡琴",
+      "title": "被遗忘的时光",
+      "artist": "蔡琴"
+    },
+    {
+      "uid": "song-Aloha Heja He|Steven Heart",
+      "title": "Aloha Heja He",
+      "artist": "Steven Heart"
     },
     {
       "uid": "song-Intro AE 86|陈光荣",
