@@ -28,6 +28,6 @@ $('go').onclick=search;$('kw').onkeydown=e=>{if(e.key=='Enter')search()};
 $('prev').onclick=()=>{if(page>0)page--;render()};$('next').onclick=()=>{if((page+1)*10<rows.length)page++;render()};
 $('play').onclick=()=>{let a=$('audio');a.paused?a.play():a.pause()};
 $('prevSong').onclick=()=>play(Math.max(0,cur-1));$('nextSong').onclick=()=>play(Math.min(rows.length-1,cur+1));
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(b.dataset.t=='f'){rows=favs().map(x=>({name:x.name||x.title,artist:x.artist||x.singer,album:x.album||'',src:'',url:x.url||''}));page=0;render()}if(b.dataset.t=='p'){rows=[];page=0;render()}});
-render();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(b.dataset.t=='f'){rows=favs().map(x=>({name:x.name||x.title,artist:x.artist||x.singer,album:x.album||'',src:'',url:x.url||''}));page=0;render()}if(b.dataset.t=='p'){rows=[];page=0;render()}if(b.dataset.t=='s'){rows=[];page=0;render()}});
+$('mute').onclick=()=>{let a=$('audio');a.muted=!a.muted;$('mute').textContent=a.muted?'取消静音':'静音'};let modes=['顺序','循环','随机'],mi=0;$('mode').onclick=()=>{mi=(mi+1)%3;$('mode').textContent=modes[mi]};render();
 </script></body></html>
