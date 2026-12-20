@@ -368,28 +368,24 @@ html body #playbtn{width:48px;height:48px;min-width:48px}
 html body.pltab main th:nth-child(5),html body.pltab main td:nth-child(5){width:80px;white-space:nowrap;overflow:visible;text-overflow:clip}
 html body #tools .trow>*:first-child{border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:0 10px;height:36px;display:inline-flex;align-items:center;justify-content:center}
 html body #modesrow{justify-content:space-between;width:100%}
+html body #playerhidebtn{bottom:calc(var(--playerh,210px) + 44px)}
 html body main{display:flex;flex-direction:column}html body main table{order:2}html body #empty{order:3}html body #pagerbar{order:4}
 html body #pagerbar{order:4;position:static;left:auto;right:auto;bottom:auto}
 html body .plhead .plname{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid rgba(255,255,255,.35);border-radius:10px;margin:6px 0}
+html body #playerhidebtn{bottom:calc(var(--playerh,210px) + 8px)}
 html body #empty{position:fixed;top:42%;left:0;width:100%;text-align:center;padding:0}html body #modesrow{justify-content:center;gap:14px}html body #vol{flex:1;max-width:220px}
-html body #playerhidebtn,html body #playershow{width:84px;height:40px}
+html body main{min-height:66vh}html body #pagerbar{margin-top:auto}html body #playerhidebtn,html body #playershow{width:84px;height:40px}
 html body main th:nth-child(5),html body main td:nth-child(5),html body main th:nth-child(6),html body main td:nth-child(6){text-align:center;vertical-align:middle}
-html body main tbody tr{height:clamp(34px,4.4svh,64px)}
-html body main td{padding-top:4px;padding-bottom:4px}
+html body main tbody tr{height:6.2vh}html body main{min-height:0;padding-bottom:16px}html body #pagerbar{margin-top:14px}
+html body main{min-height:58vh;padding-bottom:230px}html body main td{padding-top:4px;padding-bottom:4px}
+html body #playerhidebtn{bottom:calc(var(--playerh,210px) + 2px)}
+html body main{min-height:62vh}html body #pagerbar{margin-top:auto;padding-top:18px}
 html body:not(.restab) main th:nth-child(6),html body:not(.restab) main td:nth-child(6){display:none}
 html body #modesrow>*{margin-left:0;margin-right:0}html body #modebtn{margin-left:0}
 html body #modesrow{justify-content:center;gap:10px}html body #volbtn{margin-left:0}html body #vol{flex:1;max-width:300px;margin:0;transform:none}
 html body{transform:none}html body main{transform:none}
 html body main #empty{position:fixed;top:42vh;left:0;right:0;width:100%;text-align:center;padding:0;margin:0;transform:none}
 html body #modesrow{justify-content:center;gap:12px}html body #vol{flex:1;max-width:260px;margin:0}html body .plhead .plname{flex:1 1 30%;justify-content:center}html body main th:nth-child(4),html body main td:nth-child(4){text-align:left}
-html body{height:100svh;display:flex;flex-direction:column;overflow:hidden}
-html body header{flex:none}
-html body main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-bottom:calc(var(--playerh,180px) + 54px)}
-html body.playerhide main{padding-bottom:56px}
-html body main table{flex:1 1 auto;min-height:0;max-height:calc(10*64px + 40px)}
-html body #pagerbar{margin-top:auto;flex:none;padding-top:8px}
-html body #playerhidebtn{bottom:calc(var(--playerh,180px) + 6px)}
-html body:not(.restab) main th:nth-child(4),html body:not(.restab) main td:nth-child(4){display:none}
 }</style></head>
 <body spellcheck="false">
 
@@ -1019,5 +1015,5 @@ if(innerWidth>1025){let m=document.querySelector('main'),b=document.querySelecto
 (()=>{const svg=(d)=>'<svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor"><path d="'+d+'"/></svg>';const map={prev:'M6 5h2v14H6zM20 5v14L9 12z',next:'M16 5h2v14h-2zM4 5v14l11-7z',play:'M8 5v14l11-7z'};document.querySelectorAll('.controls button').forEach((b,i)=>{b.style.color='#fff';b.innerHTML='<span '+(i===1?'id="playicon" ':'')+'>'+svg(i===0?map.prev:i===1?map.play:map.next)+'</span>'});const pi=document.getElementById('playicon');const upd=()=>{pi.innerHTML=svg(document.querySelector('audio')&&!document.querySelector('audio').paused?'M6 5h4v14H6zM14 5h4v14h-4z':map.play)};document.querySelector('audio').addEventListener('play',upd);document.querySelector('audio').addEventListener('pause',upd);})()
 ;
 ;
-setInterval(()=>{document.querySelectorAll('td,div,p').forEach(e=>{if(e.children.length===0&&e.textContent.includes('还没有搜索结果')){e.style.setProperty('position','absolute');e.style.setProperty('left','31%');e.style.setProperty('top','55%');e.style.setProperty('transform','translate(-50%,-50%)');e.style.setProperty('opacity','1')}})},30)</script><script>function syncPTags(){try{const q=document.getElementById("pqual"),src=document.getElementById("psrc");src.style.display=current&&current.playSource?"inline-block":"none";if(current){src.textContent=({kuwo:"酷我",qq:"QQ",joox:"JOOX"}[current.playSource]||current.playSource||"");src.style.display=src.textContent?"inline-block":"none";q.textContent=(current.quality&&current.quality.label)||current.bitrate||"";q.style.display=q.textContent?"inline-block":"none"}}catch(e){}}document.querySelector("audio").addEventListener("timeupdate",syncPTags);document.querySelector("audio").addEventListener("play",syncPTags);document.addEventListener("click",()=>setTimeout(syncPTags,300));syncPTags()</script><script>(function(){var pl=document.getElementById('player');if(!pl)return;function setH(){document.documentElement.style.setProperty('--playerh',pl.offsetHeight+'px')}setH();window.addEventListener('resize',setH);if(window.ResizeObserver)new ResizeObserver(setH).observe(pl)})();</script></body>
+setInterval(()=>{document.querySelectorAll('td,div,p').forEach(e=>{if(e.children.length===0&&e.textContent.includes('还没有搜索结果')){e.style.setProperty('position','absolute');e.style.setProperty('left','31%');e.style.setProperty('top','55%');e.style.setProperty('transform','translate(-50%,-50%)');e.style.setProperty('opacity','1')}})},30)</script><script>function syncPTags(){try{const q=document.getElementById("pqual"),src=document.getElementById("psrc");src.style.display=current&&current.playSource?"inline-block":"none";if(current){src.textContent=({kuwo:"酷我",qq:"QQ",joox:"JOOX"}[current.playSource]||current.playSource||"");src.style.display=src.textContent?"inline-block":"none";q.textContent=(current.quality&&current.quality.label)||current.bitrate||"";q.style.display=q.textContent?"inline-block":"none"}}catch(e){}}document.querySelector("audio").addEventListener("timeupdate",syncPTags);document.querySelector("audio").addEventListener("play",syncPTags);document.addEventListener("click",()=>setTimeout(syncPTags,300));syncPTags()</script><script>(function(){var pl=document.getElementById('player');if(!pl)return;function setH(){document.documentElement.style.setProperty('--playerh',pl.offsetHeight+'px')}setH();addEventListener('resize',setH);if(window.ResizeObserver)new ResizeObserver(setH).observe(pl)})();</script></body>
 </html>
