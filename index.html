@@ -15,15 +15,15 @@ th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){text-align:cente
 tbody tr{height:5vh;cursor:pointer}tbody tr:hover{background:#181818}tbody tr.cur{color:#31c27c}td.heart{cursor:pointer;font-size:1.2em}td.heart.on{color:#31c27c}
 .tag{display:inline-block;border:1px solid #31c27c;color:#31c27c;border-radius:1vh;padding:0 1vw}
 .empty{text-align:center!important;color:#888;padding:8vh 0!important}
-#player{flex:0 0 13%;width:100%;background:#181818;border-top:1px solid #2a2a2a;border-radius:2vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1vh 2vw;padding:1vh 3vw;overflow:hidden}
+#player{flex:0 0 auto;width:100%;background:#181818;border-top:1px solid #2a2a2a;border-radius:2vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1vh 2vw;padding:1vh 3vw;overflow:hidden}
 #seek{order:-1;flex:1 1 100%;width:100%;margin:0;accent-color:#31c27c}
-#cover{width:7vh;height:7vh;flex:0 0 auto;object-fit:cover;border-radius:1vh;background:#222}
+#cover{width:6vh;height:6vh;flex:0 0 auto;object-fit:cover;border-radius:1vh;background:#222}
 #lyric{flex:1 1 100%;order:5;text-align:center;color:#31c27c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1em}#now{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #prevSong,#nextSong,#mode,#mute{flex:0 0 auto;padding:1vh 2vw}
-#play{width:7vh;height:7vh;flex:0 0 auto;border-radius:50%;background:#31c27c;color:#000}
+#play{width:6vh;height:6vh;flex:0 0 auto;border-radius:50%;background:#31c27c;color:#000}
 #vol{flex:0 1 12vw;min-width:0;accent-color:#31c27c}
 #fold{display:none;background:transparent;color:#31c27c}#toast{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);background:#222;padding:1vh 3vw;border-radius:2vh;display:none;z-index:99;white-space:nowrap}
-@media(min-aspect-ratio:1001/1000){main{width:min(96vw,160vh);padding:2vh 2vw}tbody tr{height:5.5vh}#player{flex-basis:12%}}
+@media(min-aspect-ratio:1001/1000){main{width:min(96vw,160vh);padding:2vh 2vw}tbody tr{height:5.5vh}}
 @media(max-aspect-ratio:1/1){#fold{display:block;width:100%;flex:0 0 4%}#player{display:none}#player.show{display:flex}main{width:100vw}body{font-size:3.6vw}#tools button{font-size:3vw}#vol{display:none}#now{flex-basis:30%}}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
