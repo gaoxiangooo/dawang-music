@@ -6,16 +6,16 @@ main{position:fixed;inset:0;display:flex;flex-direction:column;margin:0 auto}
 header{display:flex;gap:2vw;padding:2vh 4vw}header input{flex:1;text-align:left}
 nav,#tools{display:flex;gap:1vw;padding:1vh 4vw}nav button,#tools button{flex:1;padding:1vh 0;background:#181818;color:#fff;border:0;white-space:nowrap;overflow:hidden}
 nav button.on{color:#31c27c}
-table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;padding:.5vh 1vw;text-align:center}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;padding:.5vh 1vw;text-align:center}
 tbody tr{height:5vh}.tag{border:1px solid #31c27c;color:#31c27c;border-radius:1vh;padding:0 1vw}
 #pager{position:fixed;left:0;right:0;bottom:14vh;display:flex;justify-content:center;gap:2vw}
 #player{position:fixed;left:0;right:0;bottom:0;height:12vh;background:#181818;border-top:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;gap:2vw;padding:1vh 4vw;overflow:hidden}
 #cover{width:8vh;height:8vh;object-fit:cover;border-radius:1vh;background:#222}
 #play{width:7vh;height:7vh;border-radius:50%;background:#31c27c;border:0;flex:0 0 auto}
-#seek{flex:1}#now{max-width:25vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#seek{flex:1 1 100%;order:9}#now{max-width:25vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #toast{position:fixed;left:50%;top:8vh;transform:translateX(-50%);background:#222;padding:1vh 3vw;border-radius:2vh;display:none;z-index:99}
 @media(min-aspect-ratio:1001/1000){main{width:92vw}th,td{text-align:left}}
-@media(max-aspect-ratio:1/1){main{width:100vw}#player{flex-wrap:nowrap;height:14vh}#seek{flex:1}#pager{bottom:16vh}}
+@media(max-aspect-ratio:1/1){main{width:100vw}#player{flex-wrap:wrap;height:14vh}#seek{flex:1 1 100%;order:9}#pager{bottom:16vh}}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
