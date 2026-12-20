@@ -31,7 +31,6 @@ function render(){let a=rows;$('list').innerHTML=a.map((r,i)=>`<tr data-i="${i}"
 async function search(){let q=$('kw').value.trim();if(!q){toast('请输入搜索词');return}toast('搜索中');try{let r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(q));let j=await r.json();let lines=(j.message||'').split('\n').filter(x=>/^\d+\./.test(x));rows=lines.map(x=>{let m=x.replace(/^\d+\.\s*/,'').split('——');return{name:(m[0]||'').trim(),artist:(m[1]||'').trim(),album:''}});if(!rows.length&&j.data)rows=[{name:j.data.song,artist:j.data.singer,album:j.data.album}];page=0;render();toast(rows.length?'搜索完成':'没有搜到，换个词试试')}catch(e){toast('搜索失败，换个词试试')}}
 async function play(i){cur=i;let r=rows[i];if(!r)return;$('now').textContent=r.name+' '+r.artist;try{let res=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(r.name+' '+r.artist)+'&n=1');let j=await res.json();let url=j.data&&j.data.url;if(j.data&&j.data.picture)$('cover').src=j.data.picture;if(url){$('audio').src=url.replace('http://','https://');$('audio').play();$('play').textContent='⏸'}else toast('这首拿不到播放链接，换一首或换个源')}catch(e){toast('这首拿不到播放链接，换一首或换个源')}}
 $('go').onclick=search;$('kw').onkeydown=e=>{if(e.key=='Enter')search()};
-render()};render()};
 $('play').onclick=()=>{let a=$('audio');if(a.paused){a.play();$('play').textContent='⏸'}else{a.pause();$('play').textContent='▶'}};
 $('prevSong').onclick=()=>play(Math.max(0,cur-1));$('nextSong').onclick=()=>play(Math.min(rows.length-1,cur+1));
 $('all').onclick=()=>rows.length?play(0):toast('没有可播放的歌曲');
