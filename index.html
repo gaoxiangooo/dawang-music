@@ -1,33 +1,42 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;color:#fff;font-family:"Microsoft YaHei","PingFang SC",sans-serif;overflow:hidden}
-button,input{font-family:inherit;cursor:pointer;text-align:center}
-main{position:fixed;inset:0;display:flex;flex-direction:column;margin:0 auto}
-header{display:flex;gap:2vw;padding:2vh 4vw}header input{flex:1;text-align:left}
-nav,#tools{display:flex;gap:1vw;padding:1vh 4vw}nav button,#tools button{flex:1;padding:1vh 0;background:#181818;color:#fff;border:0;white-space:nowrap;overflow:hidden}
+<style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;color:#fff;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;overflow:hidden}
+button,input{font:inherit;color:#fff}button{cursor:pointer;text-align:center;background:#181818;border:0;border-radius:1vh}
+main{position:fixed;inset:0;display:flex;flex-direction:column;margin:0 auto;padding:2vh 4vw;gap:1vh}
+header,nav,#tools{display:flex;gap:1vw;width:100%}header{height:6%}nav,#tools{height:5%}
+header input{flex:1;min-width:0;background:#181818;border:0;border-radius:2vh;padding:0 3vw;text-align:left;outline:none}
+header button{flex:0 0 18%;background:#31c27c;color:#000}
+nav button,#tools button{flex:1;min-width:0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav button.on{color:#31c27c}
-table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;padding:.5vh 1vw;text-align:left}
-tbody tr{height:4vh}.tag{border:1px solid #31c27c;color:#31c27c;border-radius:1vh;padding:0 1vw}
-#pager{position:fixed;left:0;right:0;bottom:14vh;display:flex;justify-content:center;gap:2vw}
-#player{position:fixed;left:0;right:0;bottom:0;height:12vh;background:#181818;border-top:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;gap:2vw;padding:1vh 4vw;overflow:hidden}
-#cover{width:8vh;height:8vh;object-fit:cover;border-radius:1vh;background:#222}
-#play{width:7vh;height:7vh;border-radius:50%;background:#31c27c;border:0;flex:0 0 auto}
-#seek{flex:1 1 100%;order:9}#now{max-width:25vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#toast{position:fixed;left:50%;top:8vh;transform:translateX(-50%);background:#222;padding:1vh 3vw;border-radius:2vh;display:none;z-index:99}
-@media(min-aspect-ratio:1001/1000){main{width:92vw}th,td{text-align:left}}
-@media(max-aspect-ratio:1/1){main{width:100vw}#player{flex-wrap:wrap;height:14vh}#seek{flex:1 1 100%;order:9}#pager{bottom:16vh}}
+#wrap{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;width:100%}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1vh 1vw;text-align:left;vertical-align:middle}
+th{position:sticky;top:0;background:#000;color:#999;z-index:2}
+th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){text-align:center}
+tbody tr{height:5vh;cursor:pointer}tbody tr:hover{background:#181818}
+.tag{display:inline-block;border:1px solid #31c27c;color:#31c27c;border-radius:1vh;padding:0 1vw}
+.empty{text-align:center!important;color:#888;padding:8vh 0!important}
+#player{flex:0 0 13%;width:100%;background:#181818;border-top:1px solid #2a2a2a;border-radius:2vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1vh 2vw;padding:1vh 3vw;overflow:hidden}
+#seek{order:-1;flex:1 1 100%;width:100%;margin:0;accent-color:#31c27c}
+#cover{width:7vh;height:7vh;flex:0 0 auto;object-fit:cover;border-radius:1vh;background:#222}
+#now{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#prevSong,#nextSong,#mode,#mute{flex:0 0 auto;padding:1vh 2vw}
+#play{width:7vh;height:7vh;flex:0 0 auto;border-radius:50%;background:#31c27c;color:#000}
+#vol{flex:0 1 12vw;min-width:0;accent-color:#31c27c}
+#toast{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);background:#222;padding:1vh 3vw;border-radius:2vh;display:none;z-index:99;white-space:nowrap}
+@media(min-aspect-ratio:1001/1000){main{width:min(96vw,160vh);padding:2vh 2vw}tbody tr{height:5.5vh}#player{flex-basis:12%}}
+@media(max-aspect-ratio:1/1){main{width:100vw}body{font-size:3.6vw}#tools button{font-size:3vw}#vol{display:none}#now{flex-basis:30%}}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
 <div id="tools"><button id="all">全部播放</button><button>同步NAS</button><button>同步GitHub</button><button>导出歌单</button><button>导入歌单</button><button>新建歌单</button><button>删除歌单</button></div>
-<table><thead><tr><th>歌曲</th><th>歌手</th><th>专辑</th><th>音源</th><th></th></tr></thead><tbody id="list"></tbody></table>
+<div id="wrap"><table><colgroup><col style="width:36%"><col style="width:24%"><col style="width:20%"><col style="width:13%"><col style="width:7%"></colgroup><thead><tr><th>歌曲</th><th>歌手</th><th>专辑</th><th>音源</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
 
 <div id="player"><img id="cover" alt=""><span id="now">未播放</span><button id="prevSong">⏮</button><button id="play">▶</button><button id="nextSong">⏭</button><input id="seek" type="range" value="0"><button id="mode">顺序</button><button id="mute">静音</button><input id="vol" type="range" min="0" max="100" value="100"><audio id="audio"></audio></div>
 <div id="toast"></div></main><script>
 let rows=[],page=0,cur=-1;const $=id=>document.getElementById(id);
 function toast(t){let e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3000)}
 function favs(){try{let d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}');return d.favorites||[]}catch(e){return[]}}
-function render(){let a=rows;$('list').innerHTML=a.map((r,i)=>`<tr data-i="${i}"><td title="${r.name||''}">${r.name||''}</td><td>${r.artist||''}</td><td>${r.album||''}</td><td><span class="tag">酷我</span></td><td>♡</td></tr>`).join('');document.querySelectorAll('#list tr').forEach(tr=>tr.onclick=()=>play(+tr.dataset.i))}
+function render(){let a=rows;$('list').innerHTML=a.length?a.map((r,i)=>`<tr data-i="${i}"><td title="${r.name||''}">${r.name||''}</td><td>${r.artist||''}</td><td>${r.album||''}</td><td><span class="tag">酷我</span></td><td>♡</td></tr>`).join(''):'<tr><td class="empty" colspan="5">暂无歌曲</td></tr>';document.querySelectorAll('#list tr').forEach(tr=>tr.onclick=()=>play(+tr.dataset.i))}
 async function search(){let q=$('kw').value.trim();if(!q){toast('请输入搜索词');return}toast('搜索中');try{let r=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(q));let j=await r.json();let lines=(j.message||'').split('\n').filter(x=>/^\d+\./.test(x));rows=lines.map(x=>{let m=x.replace(/^\d+\.\s*/,'').split('——');return{name:(m[0]||'').trim(),artist:(m[1]||'').trim(),album:''}});if(!rows.length&&j.data)rows=[{name:j.data.song,artist:j.data.singer,album:j.data.album}];page=0;render();toast(rows.length?'搜索完成':'没有搜到，换个词试试')}catch(e){toast('搜索失败，换个词试试')}}
 async function play(i){cur=i;let r=rows[i];if(!r)return;$('now').textContent=r.name+' '+r.artist;try{let res=await fetch('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(r.name+' '+r.artist)+'&n=1');let j=await res.json();let url=j.data&&j.data.url;if(j.data&&j.data.picture)$('cover').src=j.data.picture;if(url){$('audio').src=url.replace('http://','https://');$('audio').play();$('play').textContent='⏸'}else toast('这首拿不到播放链接，换一首或换个源')}catch(e){toast('这首拿不到播放链接，换一首或换个源')}}
 $('go').onclick=search;$('kw').onkeydown=e=>{if(e.key=='Enter')search()};
