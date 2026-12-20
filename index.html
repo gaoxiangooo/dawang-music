@@ -925,5 +925,8 @@ setInterval(()=>{document.querySelectorAll('td,div,p').forEach(e=>{if(e.children
 </style><style>
 @media(max-aspect-ratio:1/1){#player>*{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4vw;width:100%}#player button{flex:0 0 auto}}
 @media(min-aspect-ratio:1001/1000){#player>*{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:2vw;width:100%}#player button{flex:0 0 auto}}
+</style><style>
+@media(max-aspect-ratio:1/1){#player{display:grid;grid-template-columns:12vw 1fr auto;grid-template-areas:"cover info controls" "prog prog prog" "modes modes modes";gap:1vh 3vw;padding:2vh 4vw;align-items:center;background:rgba(15,15,15,.97)}#modesrow{grid-area:modes;display:flex}#modesrow>*{flex:1}}
+@media(min-aspect-ratio:1001/1000){#player{display:grid;grid-template-columns:6vw 1fr auto;grid-template-areas:"cover info controls" "prog prog prog" "modes modes modes";gap:1vh 2vw;padding:2vh 3vw;align-items:center;background:rgba(15,15,15,.97)}#modesrow{grid-area:modes;display:flex}#modesrow>*{flex:1}}
 </style></body>
 </html>
