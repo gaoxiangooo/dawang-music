@@ -453,7 +453,7 @@ function addToPlaylist(t){if(!playlists.length){toast('先在「自建歌单」�
     <thead><tr><th style="width:44px"></th><th>歌曲</th><th>歌手</th><th>专辑</th><th>音源</th><th></th></tr></thead>
     <tbody id="list"></tbody>
   </table>
-  <div class="empty" id="empty" style="display:none"></div>
+  <div class="empty" id="empty" style="display:none;position:relative;text-align:center;padding:40px 0 24px"></div>
   <div class="toolbar" id="pagerbar"><div class="trow"><span id="status">搜一首歌试试</span> <button class="btn" id="prevpage" onclick="prevPage();this.blur()">上一页</button> <span id="pageinfo"></span> <button class="btn" id="nextpage" onclick="nextPage();this.blur()">下一页</button></div></div>
 </main>
 <div id="lyricbox" style="position:fixed;bottom:84px;max-border:1px solid #eee;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow-y:hidden;background:transparent;border:none;box-shadow:none;text-align:center;padding:18px 12px;z-index:5">
