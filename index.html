@@ -6,7 +6,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title></title>
 <!-- 界面借鉴 QQ音乐 的简洁风格；接口逻辑借鉴 CharlesPikachu/musicsquare（Apache-2.0） -->
-<meta name="theme-color" content="#1a2420"></head>
+<meta name="theme-color" content="#1a2420"><style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#000;color:#fff;font-family:"Microsoft YaHei","PingFang SC",sans-serif;overflow:hidden}
+button,input,select{font-family:inherit;cursor:pointer;text-align:center}
+table{border-collapse:collapse;table-layout:fixed;width:100%}
+th,td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+@media(min-aspect-ratio:1001/1000){
+ main{width:92vw;height:100vh;margin:0 auto;padding:3vh 0 15vh;display:flex;flex-direction:column}
+ tbody tr{height:5.4vh}th,td{padding:1vh 1vw;text-align:left}
+ #pagerbar{position:fixed;left:4vw;right:4vw;bottom:12vh;display:flex;justify-content:center;gap:1vw;z-index:5}
+ #player{position:fixed;left:0;right:0;bottom:0;height:11vh;background:#181818;border-top:1px solid #2a2a2a;display:flex;align-items:center;justify-content:space-between;gap:2vw;padding:0 4vw;z-index:10}
+ #cover{width:8vh;height:8vh;object-fit:cover;border-radius:1vh}
+ #seek{flex:1}#player button{background:transparent;color:#fff;border:0}
+ #playbtn{width:6vh;height:6vh;border-radius:50%;background:#31c27c}
+ #modesrow{display:flex;gap:1vw;align-items:center}
+}
+@media(max-aspect-ratio:1/1){
+ main{width:100vw;height:100vh;margin:0 auto;padding:3vh 4vw 18vh;display:flex;flex-direction:column}
+ tbody tr{height:6.2vh}th,td{padding:1vh 1vw;text-align:center}
+ #pagerbar{position:fixed;left:4vw;right:4vw;bottom:15vh;display:flex;justify-content:center;gap:2vw;z-index:5}
+ #player{position:fixed;left:0;right:0;bottom:0;min-height:14vh;background:#181818;border-top:1px solid #2a2a2a;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1vh 4vw;padding:1vh 4vw;z-index:10}
+ #cover{width:8vh;height:8vh;object-fit:cover;border-radius:1vh}
+ #seek{flex:1 1 100%;order:5}#player button{background:transparent;color:#fff;border:0}
+ #playbtn{width:7vh;height:7vh;border-radius:50%;background:#31c27c}
+ #modesrow{display:flex;gap:4vw;align-items:center;width:100%;justify-content:center}
+}
+</style></head>
 <body spellcheck="false">
 
 <script>window.onerror=function(m){var t=document.getElementById("toast");if(t){t.textContent="页面报错："+m;t.style.display="block";}};let prevVol=100;function toggleMute(btn){const v=document.getElementById('vol');if(!btn.classList.contains('muted')){prevVol=+v.value||100;audio.volume=0;v.value=0;btn.classList.add('muted')}else{v.value=prevVol;audio.volume=prevVol/100;btn.classList.remove('muted')}v.style.background='linear-gradient(to right,#fff8e7 '+v.value+'%,rgba(255,255,255,.35) '+v.value+'%)';btn.style.opacity=1}
