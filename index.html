@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title>
 <style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;color:#fff;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;overflow:hidden}
-button,input{font:inherit;color:#fff}button{cursor:pointer;text-align:center;background:#181818;border:0;border-radius:1vh}
+button,input{font:inherit;color:#fff}button{cursor:pointer;text-align:center;background:rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.10);border:0;border-radius:1vh}
 main{position:fixed;inset:0;display:flex;flex-direction:column;margin:0 auto;padding:2vh 4vw;gap:1vh}
 header,nav,#tools{display:flex;gap:1vw;width:100%}header{height:6%}nav,#tools{height:5%}
-header input{flex:1;min-width:0;background:#181818;border:0;border-radius:2vh;padding:0 3vw;text-align:left;outline:none}
+header input{flex:1;min-width:0;background:rgba(255,255,255,.07);backdrop-filter:blur(14px);border:0;border-radius:2vh;padding:0 3vw;text-align:left;outline:none}
 header button{flex:0 0 18%;background:#31c27c;color:#000}
 nav button,#tools button{flex:1;min-width:0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav button.on{color:#31c27c}
@@ -15,12 +15,12 @@ th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){text-align:cente
 tbody tr{height:5vh;cursor:pointer}tbody tr:hover{background:#181818}tbody tr.cur{color:#31c27c}td.heart{cursor:pointer;font-size:1.2em}td.heart.on{color:#31c27c}
 .tag{display:inline-block;border:1px solid #31c27c;color:#31c27c;border-radius:1vh;padding:0 1vw}
 .empty{text-align:center!important;color:#888;padding:8vh 0!important}
-#player{flex:0 0 auto;width:100%;background:#181818;border-top:1px solid #2a2a2a;border-radius:2vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1vh 2vw;padding:1vh 3vw;overflow:hidden}
+#player{flex:0 0 auto;width:100%;background:rgba(255,255,255,.08);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 1vh 4vh rgba(0,0,0,.45);border-radius:2vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1vh 2vw;padding:1vh 3vw;overflow:hidden}
 #seek{order:-1;flex:1 1 100%;width:100%;margin:0;accent-color:#31c27c}
 #cover{width:6vh;height:6vh;flex:0 0 auto;object-fit:cover;border-radius:1vh;background:#222}
 #lyric{flex:1 1 100%;order:5;text-align:center;color:#31c27c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1em}#now{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #prevSong,#nextSong,#mode,#mute{flex:0 0 auto;padding:1vh 2vw}
-#play{width:6vh;height:6vh;flex:0 0 auto;border-radius:50%;background:#31c27c;color:#000}
+#play{width:6vh;height:6vh;flex:0 0 auto;border-radius:50%;background:rgba(49,194,124,.85);color:#000;box-shadow:0 0 2.5vh rgba(49,194,124,.45)}
 #vol{flex:0 1 12vw;min-width:0;accent-color:#31c27c}
 #fold{display:none;background:transparent;color:#31c27c}#toast{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);background:#222;padding:1vh 3vw;border-radius:2vh;display:none;z-index:99;white-space:nowrap}
 @media(min-aspect-ratio:1001/1000){main{width:min(96vw,170vh);padding:2vh 2vw}body{font-size:clamp(.72rem,1.9vh,1.1rem)}tbody tr{height:5.5vh}nav button,#tools button{font-size:clamp(.68rem,1.7vh,1rem)}}
@@ -67,7 +67,14 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
 if(tab=='s')rows=searchRows;else if(tab=='f')rows=favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||''}));
 else rows=(lib().playlists||[]).map((x,i)=>({name:x.name,artist:(x.songs||[]).length+'首',album:'歌单',source:'自建',pl:i}));
 render()});
-$('syncNas').onclick=()=>{let d=lib();let out={version:1,savedAt:new Date().toISOString(),favorites:favs(),playlists:d.playlists||[]};
+$('syncNas').onclick=async()=>{let u=localStorage.getItem('nas-url');
+if(u&&!confirm('确定：同步到已存NAS地址\n取消：修改NAS自定义地址'))u='';
+if(!u){u=prompt('输入NAS自定义地址（如 http://192.168.0.100:端口/playlists.json）');if(!u){toast('已取消');return}localStorage.setItem('nas-url',u)}
+if(!/^https?:\/\//.test(u)){toast('网页只能连http/https地址，SMB地址请填NAS的Web服务地址');return}
+toast('正在同步NAS');let d=lib();let out={version:1,savedAt:new Date().toISOString(),favorites:favs(),playlists:d.playlists||[]};
+try{let r=await fetch(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)});if(!r.ok)throw 0;toast('已同步到NAS')}
+catch(e){try{let r=await fetch(u);if(!r.ok)throw 0;let j=await r.json();d.favorites=(j.favorites||[]).map(x=>({name:x.title||x.name,artist:x.artist,album:x.album||''}));d.playlists=j.playlists||[];saveLib(d);toast('NAS只读，已从NAS拉取收藏'+d.favorites.length+'首')}
+catch(e2){toast('NAS同步失败，检查地址和NAS服务')}}};
 let b=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='playlists.json';a.click();
 toast('网页不能直连SMB，已下载playlists.json，存到NAS共享即可')};
 async function ghPull(){toast('正在从GitHub拉取');try{let r=await fetch('https://raw.githubusercontent.com/gaoxiangooo/dawang-music/main/playlists.json?t='+Date.now());if(!r.ok)throw 0;let j=await r.json();
