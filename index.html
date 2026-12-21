@@ -187,6 +187,8 @@ td{vertical-align:top!important}
 #volBox{display:flex;align-items:center;gap:1vw;margin-left:auto}
 #vol{width:14vw}
 @media(max-aspect-ratio:1/1){#vol{width:22vw}}
+#fold{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;z-index:9999!important;display:block!important;min-width:18vw;min-height:3vh;background:rgba(255,255,255,.14)!important;backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25)!important;border-radius:999px!important}
+table,thead th,tbody td{font-size:1em!important}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
