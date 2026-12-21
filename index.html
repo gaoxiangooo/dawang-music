@@ -184,6 +184,9 @@ td{vertical-align:top!important}
 #player{display:none!important}
 #player.show{display:flex!important}
 #fold{display:block!important}
+#volBox{display:flex;align-items:center;gap:1vw;margin-left:auto}
+#vol{width:14vw}
+@media(max-aspect-ratio:1/1){#vol{width:22vw}}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
@@ -264,4 +267,5 @@ $('audio').onended=()=>{if(mi==1)play(cur);else if(mi==2&&rows.length)play(Math.
 render();
 function foldPos(){var pl=$('player');$('fold').style.bottom=(pl&&pl.classList.contains('show')?pl.offsetHeight+8:12)+'px'}setInterval(foldPos,600);foldPos();
 function thFix(){var t=document.querySelector('nav button.on');var ths=document.querySelectorAll('thead th');if(!t||ths.length<4)return;var c=t.textContent.includes('自建');ths[0].textContent=c?'歌单':'歌曲';ths[1].textContent=c?'首数':'歌手';ths[2].textContent=c?'类型':'专辑'}setInterval(thFix,500);thFix();
+(function(){var b=document.createElement('span');b.id='volBox';var m=$('mute'),v=$('vol');if(m&&v){b.appendChild(m);b.appendChild(v);$('lyric').before(b)}})();
 </script></body></html>
