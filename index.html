@@ -179,6 +179,8 @@ thead th{background:rgba(255,255,255,.08)!important;backdrop-filter:blur(20px)!i
 td{vertical-align:top!important}
 #syncBox button{width:100%}
 #lyric{color:#b7f4d2!important;background:transparent!important}
+#syncBox{padding:3vh 3vw}
+#cover{border-radius:50%!important}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
@@ -258,4 +260,5 @@ $('seek').oninput=e=>{let a=$('audio');if(a.duration)a.currentTime=e.target.valu
 $('audio').onended=()=>{if(mi==1)play(cur);else if(mi==2&&rows.length)play(Math.floor(Math.random()*rows.length));else if(cur+1<rows.length)play(cur+1);else $('play').innerHTML=ICON.play};
 render();
 function foldPos(){var pl=$('player');$('fold').style.bottom=(pl&&pl.classList.contains('show')?pl.offsetHeight+8:12)+'px'}setInterval(foldPos,600);foldPos();
+function thFix(){var t=document.querySelector('nav button.on');var ths=document.querySelectorAll('thead th');if(!t||ths.length<4)return;var c=t.textContent.includes('自建');ths[0].textContent=c?'歌单':'歌曲';ths[1].textContent=c?'首数':'歌手';ths[2].textContent=c?'类型':'专辑'}setInterval(thFix,500);thFix();
 </script></body></html>
