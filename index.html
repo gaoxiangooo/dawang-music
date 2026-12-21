@@ -105,6 +105,14 @@ td:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pfav svg{transform:scale(.9)}
 #seek{margin:0 2vw;width:calc(100% - 4vw)}
 @media(max-aspect-ratio:1/1){#tools{grid-template-columns:repeat(7,1fr)}#tools button{font-size:.62em}}
+thead{position:sticky;top:0;z-index:5}
+thead th{background:#141817!important;box-shadow:0 1px 0 #141817}
+td:nth-child(2),td:nth-child(3){white-space:normal;overflow-wrap:break-word;word-break:break-all;text-overflow:clip;font-size:.7em}
+td:first-child .nm{word-break:keep-all;overflow-wrap:break-word}
+#mute svg,#pdown svg{transform:scale(1.55)}
+#seek{-webkit-appearance:none;appearance:none;height:.5vh;background:rgba(255,255,255,.35);border-radius:1vh}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:2.2vh;height:2.2vh;border-radius:50%;background:#fff}
+@media(max-aspect-ratio:1/1){#tools button{font-size:.55em;overflow:visible;text-overflow:clip;letter-spacing:0}}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
