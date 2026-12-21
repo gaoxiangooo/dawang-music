@@ -159,6 +159,12 @@ main{padding-bottom:30vh}
 #fold{position:fixed;left:50%;transform:translateX(-50%);bottom:1.5vh;z-index:20}
 th{text-align:left!important}
 th:last-child,td:last-child{text-align:center!important}
+header{display:flex;gap:0}
+#tools button{display:flex;align-items:center;justify-content:center;line-height:1}
+th:first-child{padding-left:calc(1vw + 2.2em + 1vw + 3.6em + 1vw)}
+.tag{padding:.35em 0!important;line-height:1.2}
+@media(min-aspect-ratio:1001/1000){main{padding-bottom:32vh}}
+#player{padding-left:3vw;padding-right:3vw;box-sizing:border-box}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
