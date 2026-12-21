@@ -91,6 +91,13 @@ col:nth-child(1){width:44%!important}col:nth-child(2){width:22%!important}col:nt
 td:first-child .nm{white-space:normal;overflow-wrap:break-word;word-break:normal}
 .tag{width:3.6em!important;flex:0 0 3.6em!important}
 td:nth-child(2),td:nth-child(3){font-size:.82em;white-space:normal;overflow-wrap:break-word;text-overflow:clip}
+@media(max-aspect-ratio:1/1){#tools{display:grid;grid-template-columns:repeat(4,1fr)}#tools button{font-size:.78em;padding:1.2vh 0!important}}
+thead th{background:rgba(20,24,23,.88)!important;backdrop-filter:blur(12px)}
+td:nth-child(2),td:nth-child(3){overflow-wrap:normal;word-break:keep-all}
+#syncBox{display:grid;grid-template-columns:repeat(3,1fr)}
+#syncBox h3{grid-column:1/-1}
+#fold{margin-top:1vh}
+#player{padding-left:4vw;padding-right:4vw}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
