@@ -1,634 +1,924 @@
 {
   "version": 1,
-  "savedAt": "2026-12-21T03:56:37.015Z",
+  "savedAt": "2026-12-21T11:52:07.901Z",
   "favorites": [
     {
-      "uid": "song-undefined|刘若英",
-      "artist": "刘若英"
+      "uid": "song-为爱痴狂|刘若英",
+      "title": "为爱痴狂",
+      "artist": "刘若英",
+      "album": ""
     },
     {
-      "uid": "song-undefined|YLLL",
-      "artist": "YLLL"
+      "uid": "song-POLSKA JUMPSTYLE|YLLL",
+      "title": "POLSKA JUMPSTYLE",
+      "artist": "YLLL",
+      "album": ""
     },
     {
-      "uid": "song-undefined|六小乐",
-      "artist": "六小乐"
+      "uid": "song-大风在刮大雪在下 (合唱团版)|六小乐",
+      "title": "大风在刮大雪在下 (合唱团版)",
+      "artist": "六小乐",
+      "album": ""
     },
     {
-      "uid": "song-undefined|邓寓君(等什么君)",
-      "artist": "邓寓君(等什么君)"
+      "uid": "song-壁上观|邓寓君(等什么君)",
+      "title": "壁上观",
+      "artist": "邓寓君(等什么君)",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Ugress",
-      "artist": "Ugress"
+      "uid": "song-Witch Parade Assassin|Ugress",
+      "title": "Witch Parade Assassin",
+      "artist": "Ugress",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Mono Inc.",
-      "artist": "Mono Inc."
+      "uid": "song-Children Of The Dark|Mono Inc.",
+      "title": "Children Of The Dark",
+      "artist": "Mono Inc.",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Two Steps From Hell",
-      "artist": "Two Steps From Hell"
+      "uid": "song-Star Sky|Two Steps From Hell",
+      "title": "Star Sky",
+      "artist": "Two Steps From Hell",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Era",
-      "artist": "Era"
+      "uid": "song-The Mass|Era",
+      "title": "The Mass",
+      "artist": "Era",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Klaus Badelt",
-      "artist": "Klaus Badelt"
+      "uid": "song-He's A Pirate|Klaus Badelt",
+      "title": "He's A Pirate",
+      "artist": "Klaus Badelt",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Nightwish",
-      "artist": "Nightwish"
+      "uid": "song-She Is My Sin|Nightwish",
+      "title": "She Is My Sin",
+      "artist": "Nightwish",
+      "album": ""
     },
     {
-      "uid": "song-undefined|宋冬野",
-      "artist": "宋冬野"
+      "uid": "song-安和桥|宋冬野",
+      "title": "安和桥",
+      "artist": "宋冬野",
+      "album": ""
     },
     {
-      "uid": "song-undefined|MOORE",
-      "artist": "MOORE"
+      "uid": "song-多情的生肖兔（兔子来了）|MOORE",
+      "title": "多情的生肖兔（兔子来了）",
+      "artist": "MOORE",
+      "album": ""
     },
     {
-      "uid": "song-undefined|孙燕姿",
-      "artist": "孙燕姿"
+      "uid": "song-神奇|孙燕姿",
+      "title": "神奇",
+      "artist": "孙燕姿",
+      "album": ""
     },
     {
-      "uid": "song-undefined|周深",
-      "artist": "周深"
+      "uid": "song-起风了|周深",
+      "title": "起风了",
+      "artist": "周深",
+      "album": ""
     },
     {
-      "uid": "song-undefined|郭顶",
-      "artist": "郭顶"
+      "uid": "song-凄美地|郭顶",
+      "title": "凄美地",
+      "artist": "郭顶",
+      "album": ""
     },
     {
-      "uid": "song-undefined|AREGGY",
-      "artist": "AREGGY"
+      "uid": "song-LOCO MEXICANO|AREGGY",
+      "title": "LOCO MEXICANO",
+      "artist": "AREGGY",
+      "album": ""
     },
     {
-      "uid": "song-undefined|杨千嬅",
-      "artist": "杨千嬅"
+      "uid": "song-处处吻|杨千嬅",
+      "title": "处处吻",
+      "artist": "杨千嬅",
+      "album": ""
     },
     {
-      "uid": "song-undefined|许美静",
-      "artist": "许美静"
+      "uid": "song-边界1999|许美静",
+      "title": "边界1999",
+      "artist": "许美静",
+      "album": ""
     },
     {
-      "uid": "song-undefined|陈奕迅",
-      "artist": "陈奕迅"
+      "uid": "song-因为爱情|陈奕迅",
+      "title": "因为爱情",
+      "artist": "陈奕迅",
+      "album": ""
     },
     {
-      "uid": "song-undefined|陈慧琳",
-      "artist": "陈慧琳"
+      "uid": "song-希望|陈慧琳",
+      "title": "希望",
+      "artist": "陈慧琳",
+      "album": ""
     },
     {
-      "uid": "song-undefined|黄小琥",
-      "artist": "黄小琥"
+      "uid": "song-没那么简单|黄小琥",
+      "title": "没那么简单",
+      "artist": "黄小琥",
+      "album": ""
     },
     {
-      "uid": "song-undefined|卢巧音",
-      "artist": "卢巧音"
+      "uid": "song-好心分手|卢巧音",
+      "title": "好心分手",
+      "artist": "卢巧音",
+      "album": ""
     },
     {
-      "uid": "song-undefined|莫文蔚",
-      "artist": "莫文蔚"
+      "uid": "song-盛夏的果实|莫文蔚",
+      "title": "盛夏的果实",
+      "artist": "莫文蔚",
+      "album": ""
     },
     {
-      "uid": "song-undefined|孙燕姿",
-      "artist": "孙燕姿"
+      "uid": "song-绿光|孙燕姿",
+      "title": "绿光",
+      "artist": "孙燕姿",
+      "album": ""
     },
     {
-      "uid": "song-undefined|G.E.M.邓紫棋",
-      "artist": "G.E.M.邓紫棋"
+      "uid": "song-光年之外|G.E.M.邓紫棋",
+      "title": "光年之外",
+      "artist": "G.E.M.邓紫棋",
+      "album": ""
     },
     {
-      "uid": "song-undefined|G.E.M.邓紫棋",
-      "artist": "G.E.M.邓紫棋"
+      "uid": "song-来自天堂的魔鬼|G.E.M.邓紫棋",
+      "title": "来自天堂的魔鬼",
+      "artist": "G.E.M.邓紫棋",
+      "album": ""
     },
     {
-      "uid": "song-undefined|郑中基",
-      "artist": "郑中基"
+      "uid": "song-无赖|郑中基",
+      "title": "无赖",
+      "artist": "郑中基",
+      "album": ""
     },
     {
-      "uid": "song-undefined|周传雄",
-      "artist": "周传雄"
+      "uid": "song-黄昏|周传雄",
+      "title": "黄昏",
+      "artist": "周传雄",
+      "album": ""
     },
     {
-      "uid": "song-undefined|弦子",
-      "artist": "弦子"
+      "uid": "song-醉清风|弦子",
+      "title": "醉清风",
+      "artist": "弦子",
+      "album": ""
     },
     {
-      "uid": "song-undefined|阿杜",
-      "artist": "阿杜"
+      "uid": "song-他一定很爱你|阿杜",
+      "title": "他一定很爱你",
+      "artist": "阿杜",
+      "album": ""
     },
     {
-      "uid": "song-undefined|金美滟",
-      "artist": "金美滟"
+      "uid": "song-산다는 건|金美滟",
+      "title": "산다는 건",
+      "artist": "金美滟",
+      "album": ""
     },
     {
-      "uid": "song-undefined|谢霆锋",
-      "artist": "谢霆锋"
+      "uid": "song-活着Viva|谢霆锋",
+      "title": "活着Viva",
+      "artist": "谢霆锋",
+      "album": ""
     },
     {
-      "uid": "song-undefined|方季惟",
-      "artist": "方季惟"
+      "uid": "song-怨苍天变了心|方季惟",
+      "title": "怨苍天变了心",
+      "artist": "方季惟",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Nicole",
-      "artist": "Nicole"
+      "uid": "song-Beyond the Trail of Tears|Nicole",
+      "title": "Beyond the Trail of Tears",
+      "artist": "Nicole",
+      "album": ""
     },
     {
-      "uid": "song-undefined|周杰伦",
-      "artist": "周杰伦"
+      "uid": "song-以父之名|周杰伦",
+      "title": "以父之名",
+      "artist": "周杰伦",
+      "album": ""
     },
     {
-      "uid": "song-undefined|NEFFEX",
-      "artist": "NEFFEX"
+      "uid": "song-BITE ME (Explicit)|NEFFEX",
+      "title": "BITE ME (Explicit)",
+      "artist": "NEFFEX",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Nightwish",
-      "artist": "Nightwish"
+      "uid": "song-Eramaan Viimeinen (Instrumental)|Nightwish",
+      "title": "Eramaan Viimeinen (Instrumental)",
+      "artist": "Nightwish",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Escala",
-      "artist": "Escala"
+      "uid": "song-Palladio|Escala",
+      "title": "Palladio",
+      "artist": "Escala",
+      "album": ""
     },
     {
-      "uid": "song-undefined|ROSÉ/Bruno Mars",
-      "artist": "ROSÉ/Bruno Mars"
+      "uid": "song-APT.|ROSÉ/Bruno Mars",
+      "title": "APT.",
+      "artist": "ROSÉ/Bruno Mars",
+      "album": ""
     },
     {
-      "uid": "song-undefined|陈文非",
-      "artist": "陈文非"
+      "uid": "song-孤独颂歌|陈文非",
+      "title": "孤独颂歌",
+      "artist": "陈文非",
+      "album": ""
     },
     {
-      "uid": "song-undefined|丸子呦",
-      "artist": "丸子呦"
+      "uid": "song-广寒宫|丸子呦",
+      "title": "广寒宫",
+      "artist": "丸子呦",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Full Trunk",
-      "artist": "Full Trunk"
+      "uid": "song-Let's Go (Explicit)|Full Trunk",
+      "title": "Let's Go (Explicit)",
+      "artist": "Full Trunk",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Multicyde",
-      "artist": "Multicyde"
+      "uid": "song-A Better Day|Multicyde",
+      "title": "A Better Day",
+      "artist": "Multicyde",
+      "album": ""
     },
     {
-      "uid": "song-undefined|莫叫姐姐",
-      "artist": "莫叫姐姐"
+      "uid": "song-风中有朵雨做的云 (粤语莫叫语版)|莫叫姐姐",
+      "title": "风中有朵雨做的云 (粤语莫叫语版)",
+      "artist": "莫叫姐姐",
+      "album": ""
     },
     {
-      "uid": "song-undefined|唐伯虎Annie",
-      "artist": "唐伯虎Annie"
+      "uid": "song-落 (花开花落日升日没)|唐伯虎Annie",
+      "title": "落 (花开花落日升日没)",
+      "artist": "唐伯虎Annie",
+      "album": ""
     },
     {
-      "uid": "song-undefined|曲婉婷",
-      "artist": "曲婉婷"
+      "uid": "song-我的歌声里|曲婉婷",
+      "title": "我的歌声里",
+      "artist": "曲婉婷",
+      "album": ""
     },
     {
-      "uid": "song-undefined|小炎同学",
-      "artist": "小炎同学"
+      "uid": "song-天下的乌鸦一般黑|小炎同学",
+      "title": "天下的乌鸦一般黑",
+      "artist": "小炎同学",
+      "album": ""
     },
     {
-      "uid": "song-undefined|淑熙",
-      "artist": "淑熙"
+      "uid": "song-라라라 (啦啦啦)|淑熙",
+      "title": "라라라 (啦啦啦)",
+      "artist": "淑熙",
+      "album": ""
     },
     {
-      "uid": "song-undefined|安艺恩",
-      "artist": "安艺恩"
+      "uid": "song-출항 (Sailing)|安艺恩",
+      "title": "출항 (Sailing)",
+      "artist": "安艺恩",
+      "album": ""
     },
     {
-      "uid": "song-undefined|就是南方凯",
-      "artist": "就是南方凯"
+      "uid": "song-离别开出花 (弹唱版)|就是南方凯",
+      "title": "离别开出花 (弹唱版)",
+      "artist": "就是南方凯",
+      "album": ""
     },
     {
-      "uid": "song-undefined|清水咲斗子",
-      "artist": "清水咲斗子"
+      "uid": "song-SHINING SOUL (Single Version)|清水咲斗子",
+      "title": "SHINING SOUL (Single Version)",
+      "artist": "清水咲斗子",
+      "album": ""
     },
     {
-      "uid": "song-undefined|李牌牌",
-      "artist": "李牌牌"
+      "uid": "song-Such A Whora|李牌牌",
+      "title": "Such A Whora",
+      "artist": "李牌牌",
+      "album": ""
     },
     {
-      "uid": "song-undefined|The Platters",
-      "artist": "The Platters"
+      "uid": "song-Only You (And You Alone)|The Platters",
+      "title": "Only You (And You Alone)",
+      "artist": "The Platters",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Fitz and The Tantrums",
-      "artist": "Fitz and The Tantrums"
+      "uid": "song-HandClap|Fitz and The Tantrums",
+      "title": "HandClap",
+      "artist": "Fitz and The Tantrums",
+      "album": ""
     },
     {
-      "uid": "song-undefined|大黒摩季",
-      "artist": "大黒摩季"
+      "uid": "song-あなただけ見つめてる (只凝视着你)|大黒摩季",
+      "title": "あなただけ見つめてる (只凝视着你)",
+      "artist": "大黒摩季",
+      "album": ""
     },
     {
-      "uid": "song-undefined|高梨康治/刃-yaiba-",
-      "artist": "高梨康治/刃-yaiba-"
+      "uid": "song-儀礼 (义礼)|高梨康治/刃-yaiba-",
+      "title": "儀礼 (义礼)",
+      "artist": "高梨康治/刃-yaiba-",
+      "album": ""
     },
     {
-      "uid": "song-undefined|刘容顺",
-      "artist": "刘容顺"
+      "uid": "song-大雨还在下 (烟嗓版)|刘容顺",
+      "title": "大雨还在下 (烟嗓版)",
+      "artist": "刘容顺",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Rauf & Faik",
-      "artist": "Rauf & Faik"
+      "uid": "song-колыбельная|Rauf & Faik",
+      "title": "колыбельная",
+      "artist": "Rauf & Faik",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Linkin Park",
-      "artist": "Linkin Park"
+      "uid": "song-In The End|Linkin Park",
+      "title": "In The End",
+      "artist": "Linkin Park",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Carpenters",
-      "artist": "Carpenters"
+      "uid": "song-Yesterday Once More|Carpenters",
+      "title": "Yesterday Once More",
+      "artist": "Carpenters",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Brian Hyland",
-      "artist": "Brian Hyland"
+      "uid": "song-Sealed With A Kiss|Brian Hyland",
+      "title": "Sealed With A Kiss",
+      "artist": "Brian Hyland",
+      "album": ""
     },
     {
-      "uid": "song-undefined|マキシマム ザ ホルモン",
-      "artist": "マキシマム ザ ホルモン"
+      "uid": "song-KAMIGAMI-神噛- (TV Version)|マキシマム ザ ホルモン",
+      "title": "KAMIGAMI-神噛- (TV Version)",
+      "artist": "マキシマム ザ ホルモン",
+      "album": ""
     },
     {
-      "uid": "song-undefined|原声大碟",
-      "artist": "原声大碟"
+      "uid": "song-暗战 之小巴上的邂逅|原声大碟",
+      "title": "暗战 之小巴上的邂逅",
+      "artist": "原声大碟",
+      "album": ""
     },
     {
-      "uid": "song-undefined|王小帅",
-      "artist": "王小帅"
+      "uid": "song-怨苍天变了心|王小帅",
+      "title": "怨苍天变了心",
+      "artist": "王小帅",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Joakim Karud",
-      "artist": "Joakim Karud"
+      "uid": "song-Dizzy|Joakim Karud",
+      "title": "Dizzy",
+      "artist": "Joakim Karud",
+      "album": ""
     },
     {
-      "uid": "song-undefined|VOGUE 5",
-      "artist": "VOGUE 5"
+      "uid": "song-异人Disco|VOGUE 5",
+      "title": "异人Disco",
+      "artist": "VOGUE 5",
+      "album": ""
     },
     {
-      "uid": "song-undefined|刘旭阳",
-      "artist": "刘旭阳"
+      "uid": "song-我已经爱上你|刘旭阳",
+      "title": "我已经爱上你",
+      "artist": "刘旭阳",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Zoso",
-      "artist": "Zoso"
+      "uid": "song-Deadwood|Zoso",
+      "title": "Deadwood",
+      "artist": "Zoso",
+      "album": ""
     },
     {
-      "uid": "song-undefined|冯宇",
-      "artist": "冯宇"
+      "uid": "song-Funk You|冯宇",
+      "title": "Funk You",
+      "artist": "冯宇",
+      "album": ""
     },
     {
-      "uid": "song-undefined|张雨生",
-      "artist": "张雨生"
+      "uid": "song-口是心非|张雨生",
+      "title": "口是心非",
+      "artist": "张雨生",
+      "album": ""
     },
     {
-      "uid": "song-undefined|周杰伦/潘儿",
-      "artist": "周杰伦/潘儿"
+      "uid": "song-夜的第七章|周杰伦/潘儿",
+      "title": "夜的第七章",
+      "artist": "周杰伦/潘儿",
+      "album": ""
     },
     {
-      "uid": "song-undefined|半阳",
-      "artist": "半阳"
+      "uid": "song-一曲相思|半阳",
+      "title": "一曲相思",
+      "artist": "半阳",
+      "album": ""
     },
     {
-      "uid": "song-undefined|梦然",
-      "artist": "梦然"
+      "uid": "song-少年|梦然",
+      "title": "少年",
+      "artist": "梦然",
+      "album": ""
     },
     {
-      "uid": "song-undefined|陈慧琳/郑中基",
-      "artist": "陈慧琳/郑中基"
+      "uid": "song-都是你的错|陈慧琳/郑中基",
+      "title": "都是你的错",
+      "artist": "陈慧琳/郑中基",
+      "album": ""
     },
     {
-      "uid": "song-undefined|任贤齐",
-      "artist": "任贤齐"
+      "uid": "song-朋友的酒|任贤齐",
+      "title": "朋友的酒",
+      "artist": "任贤齐",
+      "album": ""
     },
     {
-      "uid": "song-undefined|许嵩",
-      "artist": "许嵩"
+      "uid": "song-雅俗共赏|许嵩",
+      "title": "雅俗共赏",
+      "artist": "许嵩",
+      "album": ""
     },
     {
-      "uid": "song-undefined|章智捷",
-      "artist": "章智捷"
+      "uid": "song-出山|章智捷",
+      "title": "出山",
+      "artist": "章智捷",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Aviones de Papel",
-      "artist": "Aviones de Papel"
+      "uid": "song-Natural|Aviones de Papel",
+      "title": "Natural",
+      "artist": "Aviones de Papel",
+      "album": ""
     },
     {
-      "uid": "song-undefined|SeVen.13",
-      "artist": "SeVen.13"
+      "uid": "song-Limitless (无限)|SeVen.13",
+      "title": "Limitless (无限)",
+      "artist": "SeVen.13",
+      "album": ""
     },
     {
-      "uid": "song-undefined|M2M",
-      "artist": "M2M"
+      "uid": "song-The Day You Went Away|M2M",
+      "title": "The Day You Went Away",
+      "artist": "M2M",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Yusee西",
-      "artist": "Yusee西"
+      "uid": "song-心如止水|Yusee西",
+      "title": "心如止水",
+      "artist": "Yusee西",
+      "album": ""
     },
     {
-      "uid": "song-undefined|音阙诗听/赵方婧",
-      "artist": "音阙诗听/赵方婧"
+      "uid": "song-芒种|音阙诗听/赵方婧",
+      "title": "芒种",
+      "artist": "音阙诗听/赵方婧",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Dave Rodgers",
-      "artist": "Dave Rodgers"
+      "uid": "song-Deja Vu|Dave Rodgers",
+      "title": "Deja Vu",
+      "artist": "Dave Rodgers",
+      "album": ""
     },
     {
-      "uid": "song-undefined|王力宏/谭维维",
-      "artist": "王力宏/谭维维"
+      "uid": "song-缘分一道桥|王力宏/谭维维",
+      "title": "缘分一道桥",
+      "artist": "王力宏/谭维维",
+      "album": ""
     },
     {
-      "uid": "song-undefined|苏谭谭",
-      "artist": "苏谭谭"
+      "uid": "song-渡我不渡她|苏谭谭",
+      "title": "渡我不渡她",
+      "artist": "苏谭谭",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Marconi Union",
-      "artist": "Marconi Union"
+      "uid": "song-Weightless Part 1|Marconi Union",
+      "title": "Weightless Part 1",
+      "artist": "Marconi Union",
+      "album": ""
     },
     {
-      "uid": "song-undefined|蔡琴",
-      "artist": "蔡琴"
+      "uid": "song-被遗忘的时光|蔡琴",
+      "title": "被遗忘的时光",
+      "artist": "蔡琴",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Felicie Hüni-Mihacsek",
-      "artist": "Felicie Hüni-Mihacsek"
+      "uid": "song-Frühlingsstimmen|Felicie Hüni-Mihacsek",
+      "title": "Frühlingsstimmen",
+      "artist": "Felicie Hüni-Mihacsek",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Steven Heart",
-      "artist": "Steven Heart"
+      "uid": "song-Aloha Heja He|Steven Heart",
+      "title": "Aloha Heja He",
+      "artist": "Steven Heart",
+      "album": ""
     },
     {
-      "uid": "song-undefined|黄超/宁浩/文牧野",
-      "artist": "黄超/宁浩/文牧野"
+      "uid": "song-药神之歌|黄超/宁浩/文牧野",
+      "title": "药神之歌",
+      "artist": "黄超/宁浩/文牧野",
+      "album": ""
     },
     {
-      "uid": "song-undefined|陈光荣",
-      "artist": "陈光荣"
+      "uid": "song-Intro(AE86)|陈光荣",
+      "title": "Intro(AE86)",
+      "artist": "陈光荣",
+      "album": ""
     },
     {
-      "uid": "song-undefined|虎二",
-      "artist": "虎二"
+      "uid": "song-一百万个可能|虎二",
+      "title": "一百万个可能",
+      "artist": "虎二",
+      "album": ""
     },
     {
-      "uid": "song-undefined|展展与罗罗",
-      "artist": "展展与罗罗"
+      "uid": "song-沙漠骆驼|展展与罗罗",
+      "title": "沙漠骆驼",
+      "artist": "展展与罗罗",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Lambsey",
-      "artist": "Lambsey"
+      "uid": "song-PLANET|Lambsey",
+      "title": "PLANET",
+      "artist": "Lambsey",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Joel Adams",
-      "artist": "Joel Adams"
+      "uid": "song-Please Don't Go|Joel Adams",
+      "title": "Please Don't Go",
+      "artist": "Joel Adams",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Rag'n'Bone Man",
-      "artist": "Rag'n'Bone Man"
+      "uid": "song-Skin|Rag'n'Bone Man",
+      "title": "Skin",
+      "artist": "Rag'n'Bone Man",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Sean Paul",
-      "artist": "Sean Paul"
+      "uid": "song-Ya Not Ready|Sean Paul",
+      "title": "Ya Not Ready",
+      "artist": "Sean Paul",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Martin Garrix",
-      "artist": "Martin Garrix"
+      "uid": "song-Animals (Explicit)|Martin Garrix",
+      "title": "Animals (Explicit)",
+      "artist": "Martin Garrix",
+      "album": ""
     },
     {
-      "uid": "song-undefined|The Collapsable Hearts Club/Jim Bianco/Petra Haden",
-      "artist": "The Collapsable Hearts Club/Jim Bianco/Petra Haden"
+      "uid": "song-Easy Street|The Collapsable Hearts Club/Jim Bianco/Petra Haden",
+      "title": "Easy Street",
+      "artist": "The Collapsable Hearts Club/Jim Bianco/Petra Haden",
+      "album": ""
     },
     {
-      "uid": "song-undefined|大壮",
-      "artist": "大壮"
+      "uid": "song-我们不一样|大壮",
+      "title": "我们不一样",
+      "artist": "大壮",
+      "album": ""
     },
     {
-      "uid": "song-undefined|王建房",
-      "artist": "王建房"
+      "uid": "song-在人间|王建房",
+      "title": "在人间",
+      "artist": "王建房",
+      "album": ""
     },
     {
-      "uid": "song-undefined|赵方婧",
-      "artist": "赵方婧"
+      "uid": "song-尽头|赵方婧",
+      "title": "尽头",
+      "artist": "赵方婧",
+      "album": ""
     },
     {
-      "uid": "song-undefined|张宇",
-      "artist": "张宇"
+      "uid": "song-给你们|张宇",
+      "title": "给你们",
+      "artist": "张宇",
+      "album": ""
     },
     {
-      "uid": "song-undefined|薛之谦",
-      "artist": "薛之谦"
+      "uid": "song-演员|薛之谦",
+      "title": "演员",
+      "artist": "薛之谦",
+      "album": ""
     },
     {
-      "uid": "song-undefined|薛之谦",
-      "artist": "薛之谦"
+      "uid": "song-丑八怪|薛之谦",
+      "title": "丑八怪",
+      "artist": "薛之谦",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Dr. Dre/Snoop Dogg",
-      "artist": "Dr. Dre/Snoop Dogg"
+      "uid": "song-The Next Episode (Explicit)|Dr. Dre/Snoop Dogg",
+      "title": "The Next Episode (Explicit)",
+      "artist": "Dr. Dre/Snoop Dogg",
+      "album": ""
     },
     {
-      "uid": "song-undefined|许嵩/黄龄",
-      "artist": "许嵩/黄龄"
+      "uid": "song-惊鸿一面|许嵩/黄龄",
+      "title": "惊鸿一面",
+      "artist": "许嵩/黄龄",
+      "album": ""
     },
     {
-      "uid": "song-undefined|华晨宇",
-      "artist": "华晨宇"
+      "uid": "song-Here We Are|华晨宇",
+      "title": "Here We Are",
+      "artist": "华晨宇",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Alan Walker",
-      "artist": "Alan Walker"
+      "uid": "song-Faded|Alan Walker",
+      "title": "Faded",
+      "artist": "Alan Walker",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Adele",
-      "artist": "Adele"
+      "uid": "song-Rolling in the Deep (Explicit)|Adele",
+      "title": "Rolling in the Deep (Explicit)",
+      "artist": "Adele",
+      "album": ""
     },
     {
-      "uid": "song-undefined|群星",
-      "artist": "群星"
+      "uid": "song-Sweet Dreams (Are Made Of This)|群星",
+      "title": "Sweet Dreams (Are Made Of This)",
+      "artist": "群星",
+      "album": ""
     },
     {
-      "uid": "song-undefined|张芸京",
-      "artist": "张芸京"
+      "uid": "song-偏爱|张芸京",
+      "title": "偏爱",
+      "artist": "张芸京",
+      "album": ""
     },
     {
-      "uid": "song-undefined|莫文蔚/郑少秋",
-      "artist": "莫文蔚/郑少秋"
+      "uid": "song-世间始终你好|莫文蔚/郑少秋",
+      "title": "世间始终你好",
+      "artist": "莫文蔚/郑少秋",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Meghan Trainor",
-      "artist": "Meghan Trainor"
+      "uid": "song-All About That Bass|Meghan Trainor",
+      "title": "All About That Bass",
+      "artist": "Meghan Trainor",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Joe Strummer/The Mescaleros",
-      "artist": "Joe Strummer/The Mescaleros"
+      "uid": "song-Mondo Bongo|Joe Strummer/The Mescaleros",
+      "title": "Mondo Bongo",
+      "artist": "Joe Strummer/The Mescaleros",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Wiz Khalifa/Charlie Puth",
-      "artist": "Wiz Khalifa/Charlie Puth"
+      "uid": "song-See You Again (feat. Charlie Puth)|Wiz Khalifa/Charlie Puth",
+      "title": "See You Again (feat. Charlie Puth)",
+      "artist": "Wiz Khalifa/Charlie Puth",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Ramin Djawadi",
-      "artist": "Ramin Djawadi"
+      "uid": "song-Main Title (Game Of Thrones)|Ramin Djawadi",
+      "title": "Main Title (Game Of Thrones)",
+      "artist": "Ramin Djawadi",
+      "album": ""
     },
     {
-      "uid": "song-undefined|RubberBand",
-      "artist": "RubberBand"
+      "uid": "song-誓要入刀山|RubberBand",
+      "title": "誓要入刀山",
+      "artist": "RubberBand",
+      "album": ""
     },
     {
-      "uid": "song-undefined|王力宏/卢巧音",
-      "artist": "王力宏/卢巧音"
+      "uid": "song-好心分手|王力宏/卢巧音",
+      "title": "好心分手",
+      "artist": "王力宏/卢巧音",
+      "album": ""
     },
     {
-      "uid": "song-undefined|蔡琴",
-      "artist": "蔡琴"
+      "uid": "song-把悲伤留给自己|蔡琴",
+      "title": "把悲伤留给自己",
+      "artist": "蔡琴",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Rising Girl",
-      "artist": "Rising Girl"
+      "uid": "song-Rising Girl|Rising Girl",
+      "title": "Rising Girl",
+      "artist": "Rising Girl",
+      "album": ""
     },
     {
-      "uid": "song-undefined|姚斯婷",
-      "artist": "姚斯婷"
+      "uid": "song-寂静之声|姚斯婷",
+      "title": "寂静之声",
+      "artist": "姚斯婷",
+      "album": ""
     },
     {
-      "uid": "song-undefined|卢冠廷/莫文蔚",
-      "artist": "卢冠廷/莫文蔚"
+      "uid": "song-一生所爱|卢冠廷/莫文蔚",
+      "title": "一生所爱",
+      "artist": "卢冠廷/莫文蔚",
+      "album": ""
     },
     {
-      "uid": "song-undefined|曲婉婷",
-      "artist": "曲婉婷"
+      "uid": "song-我的歌声里 (Demo)|曲婉婷",
+      "title": "我的歌声里 (Demo)",
+      "artist": "曲婉婷",
+      "album": ""
     },
     {
-      "uid": "song-undefined|郑伊健",
-      "artist": "郑伊健"
+      "uid": "song-敢作敢为|郑伊健",
+      "title": "敢作敢为",
+      "artist": "郑伊健",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Linkin Park",
-      "artist": "Linkin Park"
+      "uid": "song-Numb|Linkin Park",
+      "title": "Numb",
+      "artist": "Linkin Park",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Skillet",
-      "artist": "Skillet"
+      "uid": "song-Monster (Alternate Radio Version)|Skillet",
+      "title": "Monster (Alternate Radio Version)",
+      "artist": "Skillet",
+      "album": ""
     },
     {
-      "uid": "song-undefined|David Garrett",
-      "artist": "David Garrett"
+      "uid": "song-He's a Pirate|David Garrett",
+      "title": "He's a Pirate",
+      "artist": "David Garrett",
+      "album": ""
     },
     {
-      "uid": "song-undefined|少女时代",
-      "artist": "少女时代"
+      "uid": "song-Gee (Japanese Version)|少女时代",
+      "title": "Gee (Japanese Version)",
+      "artist": "少女时代",
+      "album": ""
     },
     {
-      "uid": "song-undefined|未知",
-      "artist": "未知"
+      "uid": "song-Requiem For a Dream|未知",
+      "title": "Requiem For a Dream",
+      "artist": "未知",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Gillian Welch",
-      "artist": "Gillian Welch"
+      "uid": "song-One Monkey|Gillian Welch",
+      "title": "One Monkey",
+      "artist": "Gillian Welch",
+      "album": ""
     },
     {
-      "uid": "song-undefined|The Waterboys",
-      "artist": "The Waterboys"
+      "uid": "song-We Will Rock You|The Waterboys",
+      "title": "We Will Rock You",
+      "artist": "The Waterboys",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Hooverphonic",
-      "artist": "Hooverphonic"
+      "uid": "song-Mermaid Song|Hooverphonic",
+      "title": "Mermaid Song",
+      "artist": "Hooverphonic",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Linkin Park",
-      "artist": "Linkin Park"
+      "uid": "song-Day Of Your Beliefs|Amorphis",
+      "title": "Day Of Your Beliefs",
+      "artist": "Amorphis",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Amorphis",
-      "artist": "Amorphis"
+      "uid": "song-Crawling|Linkin Park",
+      "title": "Crawling",
+      "artist": "Linkin Park",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Linkin Park",
-      "artist": "Linkin Park"
+      "uid": "song-Yeah!|Usher/Lil Jon/Ludacris",
+      "title": "Yeah!",
+      "artist": "Usher/Lil Jon/Ludacris",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Usher/Lil Jon/Ludacris",
-      "artist": "Usher/Lil Jon/Ludacris"
+      "uid": "song-安和桥|宇西",
+      "title": "安和桥",
+      "artist": "宇西",
+      "album": ""
     },
     {
-      "uid": "song-undefined|宇西",
-      "artist": "宇西"
+      "uid": "song-Dizzy|KiiiKiii",
+      "title": "Dizzy",
+      "artist": "KiiiKiii",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Full Trunk",
-      "artist": "Full Trunk"
+      "uid": "song-Natural|Imagine Dragons",
+      "title": "Natural",
+      "artist": "Imagine Dragons",
+      "album": ""
     },
     {
-      "uid": "song-undefined|KiiiKiii",
-      "artist": "KiiiKiii"
+      "uid": "song-心如止水|Ice Paper",
+      "title": "心如止水",
+      "artist": "Ice Paper",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Imagine Dragons",
-      "artist": "Imagine Dragons"
+      "uid": "song-Intro AE 86|陈光荣",
+      "title": "Intro AE 86",
+      "artist": "陈光荣",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Ice Paper",
-      "artist": "Ice Paper"
+      "uid": "song-The Next Episode (Explicit)|Dr. Dre",
+      "title": "The Next Episode (Explicit)",
+      "artist": "Dr. Dre",
+      "album": ""
     },
     {
-      "uid": "song-undefined|蔡琴",
-      "artist": "蔡琴"
+      "uid": "song-Sweet Dreams (Are Made Of This)|Eurythmics",
+      "title": "Sweet Dreams (Are Made Of This)",
+      "artist": "Eurythmics",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Steven Heart",
-      "artist": "Steven Heart"
+      "uid": "song-Requiem for a Dream|Dark the Suns",
+      "title": "Requiem for a Dream",
+      "artist": "Dark the Suns",
+      "album": ""
     },
     {
-      "uid": "song-undefined|陈光荣",
-      "artist": "陈光荣"
+      "uid": "song-Yeah!|Usher",
+      "title": "Yeah!",
+      "artist": "Usher",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Dr. Dre",
-      "artist": "Dr. Dre"
+      "uid": "song-千本桜 (千本樱)|和乐器乐团",
+      "title": "千本桜 (千本樱)",
+      "artist": "和乐器乐团",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Eurythmics",
-      "artist": "Eurythmics"
+      "uid": "song-Late Night Melancholy|Rude Boy",
+      "title": "Late Night Melancholy",
+      "artist": "Rude Boy",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Dark the Suns",
-      "artist": "Dark the Suns"
+      "uid": "song-曲终人散|张宇",
+      "title": "曲终人散",
+      "artist": "张宇",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Usher",
-      "artist": "Usher"
+      "uid": "song-囚笼 (纯音乐)|北昼",
+      "title": "囚笼 (纯音乐)",
+      "artist": "北昼",
+      "album": ""
     },
     {
-      "uid": "song-undefined|和乐器乐团",
-      "artist": "和乐器乐团"
+      "uid": "song-此去半生|L（桃籽）",
+      "title": "此去半生",
+      "artist": "L（桃籽）",
+      "album": ""
     },
     {
-      "uid": "song-undefined|Rude Boy",
-      "artist": "Rude Boy"
+      "uid": "song-The Golden Triangle-《猎毒人》电视剧配乐|郑亦钧",
+      "title": "The Golden Triangle-《猎毒人》电视剧配乐",
+      "artist": "郑亦钧",
+      "album": ""
     },
     {
-      "uid": "song-undefined|张宇",
-      "artist": "张宇"
+      "uid": "song-舞女泪 (乐队版)|脏手（指尖乐动）",
+      "title": "舞女泪 (乐队版)",
+      "artist": "脏手（指尖乐动）",
+      "album": ""
     },
     {
-      "uid": "song-undefined|北昼",
-      "artist": "北昼"
-    },
-    {
-      "uid": "song-undefined|L（桃籽）",
-      "artist": "L（桃籽）"
-    },
-    {
-      "uid": "song-undefined|郑亦钧",
-      "artist": "郑亦钧"
-    },
-    {
-      "uid": "song-undefined|脏手（指尖乐动）",
-      "artist": "脏手（指尖乐动）"
-    },
-    {
-      "uid": "song-undefined|無名小卒",
-      "artist": "無名小卒"
+      "uid": "song-Hero's Come Back!!|無名小卒",
+      "title": "Hero's Come Back!!",
+      "artist": "無名小卒",
+      "album": ""
     }
   ],
   "playlists": [
