@@ -67,7 +67,20 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
 if(tab=='s')rows=searchRows;else if(tab=='f')rows=favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||''}));
 else rows=(lib().playlists||[]).map((x,i)=>({name:x.name,artist:(x.songs||[]).length+'首',album:'歌单',source:'自建',pl:i}));
 render()});
-$('syncNas').onclick=()=>toast('同步NAS暂未接通');$('syncGh').onclick=()=>toast('同步GitHub暂未接通');
+$('syncNas').onclick=()=>{let d=lib();let out={version:1,savedAt:new Date().toISOString(),favorites:favs(),playlists:d.playlists||[]};
+let b=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='playlists.json';a.click();
+toast('网页不能直连SMB，已下载playlists.json，存到NAS共享即可')};
+async function ghPull(){toast('正在从GitHub拉取');try{let r=await fetch('https://raw.githubusercontent.com/gaoxiangooo/dawang-music/main/playlists.json?t='+Date.now());if(!r.ok)throw 0;let j=await r.json();
+let d=lib();d.favorites=(j.favorites||[]).map(x=>({name:x.title||x.name,artist:x.artist,album:x.album||''}));d.playlists=j.playlists||[];saveLib(d);
+toast('已从GitHub同步收藏'+d.favorites.length+'首');if(tab=='f')rows=favs().map(x=>({name:x.name,artist:x.artist,album:x.album||''}));render()}catch(e){toast('GitHub拉取失败，检查网络')}}
+async function ghPush(){let t=localStorage.getItem('gh-token');if(!t){t=prompt('输入GitHub令牌（只存本机浏览器，不上传别处）');if(!t){toast('已取消推送');return}localStorage.setItem('gh-token',t)}
+toast('正在推送到GitHub');try{let api='https://api.github.com/repos/gaoxiangooo/dawang-music/contents/playlists.json';
+let cur=await (await fetch(api,{headers:{Authorization:'Bearer '+t}})).json();
+let d=lib();let out={version:1,savedAt:new Date().toISOString(),favorites:favs().map(x=>({uid:'song-'+x.name+'|'+x.artist,title:x.name,artist:x.artist})),playlists:d.playlists||[],deletedPlaylists:[],deletedFavorites:[]};
+let body={message:'同步收藏歌单',content:btoa(unescape(encodeURIComponent(JSON.stringify(out,null,2)))),sha:cur.sha};
+let r=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body)});
+if(!r.ok)throw 0;toast('已同步到GitHub仓库')}catch(e){localStorage.removeItem('gh-token');toast('推送失败，令牌可能不对，已清除')}}
+$('syncGh').onclick=()=>{if(confirm('确定：推送本机收藏到GitHub仓库\n取消：从GitHub仓库拉取收藏'))ghPush();else ghPull()};
 $('exp').onclick=()=>{let b=new Blob([JSON.stringify(favs(),null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='收藏歌单.json';a.click();toast('已导出收藏歌单')};
 $('imp').onclick=()=>{let f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{let arr=JSON.parse(await f.files[0].text());if(!Array.isArray(arr))throw 0;let d;try{d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){d={}}d.favorites=arr;localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d));toast('已导入'+arr.length+'首')}catch(e){toast('导入失败，文件不对')}};f.click()};
 $('newPl').onclick=()=>{let n=prompt('歌单名称');if(!n)return;let d=lib();d.playlists=d.playlists||[];d.playlists.push({name:n,songs:favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||''}))});saveLib(d);toast('已新建歌单（已放入当前收藏）')};
