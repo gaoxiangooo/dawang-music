@@ -198,6 +198,8 @@ main{padding-bottom:22vh}
 #searchFold{position:fixed;top:1vh;left:50%;transform:translateX(-50%);z-index:9999;min-width:18vw;min-height:3vh;background:rgba(255,255,255,.14);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#fff;cursor:pointer}
 body.searchHidden header{display:none!important}
 body.favTab .tag{display:none!important}
+body.favTab td:first-child .cell{gap:1vw}
+body.favTab .tag{width:0!important;flex:0 0 0!important;padding:0!important;border:0!important;overflow:hidden}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
@@ -277,7 +279,7 @@ $('seek').oninput=e=>{let a=$('audio');if(a.duration)a.currentTime=e.target.valu
 $('audio').onended=()=>{if(mi==1)play(cur);else if(mi==2&&rows.length)play(Math.floor(Math.random()*rows.length));else if(cur+1<rows.length)play(cur+1);else $('play').innerHTML=ICON.play};
 render();
 function foldPos(){var pl=$('player');$('fold').style.bottom=(pl&&pl.classList.contains('show')?pl.offsetHeight+8:12)+'px'}setInterval(foldPos,600);foldPos();
-function thFix(){var t=document.querySelector('nav button.on');var ths=document.querySelectorAll('thead th');if(!t||ths.length<4)return;var c=t.textContent.includes('自建');ths[0].textContent=c?'歌单':'歌曲';ths[1].textContent=c?'首数':'歌手';ths[2].textContent=c?'类型':'专辑';document.body.classList.toggle('favTab',t.textContent.includes('收藏')||c)}setInterval(thFix,500);thFix();
+function thFix(){var t=document.querySelector('nav button.on');var ths=document.querySelectorAll('thead th');if(!t||ths.length<4)return;var c=t.textContent.includes('自建');ths[0].textContent=c?'歌单':'歌曲';ths[1].textContent=c?'首数':'歌手';ths[2].textContent=c?'类型':'专辑';document.body.classList.toggle('favTab',t.textContent.includes('收藏')||c)}setInterval(thFix,100);thFix();document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){setTimeout(thFix,0);setTimeout(thFix,50)})});
 (function(){var b=document.createElement('span');b.id='volBox';var m=$('mute'),v=$('vol');if(m&&v){b.appendChild(m);b.appendChild(v);$('lyric').before(b)}})();
 (function(){var c=$('ctl');var l=document.createElement('span');l.id='ctlL';var r=document.createElement('span');r.id='ctlR';['prevSong','play','nextSong'].forEach(function(i){l.appendChild($(i))});['mode','pfav','pdown'].forEach(function(i){if($(i))r.appendChild($(i))});c.appendChild(l);c.appendChild(r)})();
 (function(){var b=document.createElement('button');b.id='searchFold';b.title='显示或隐藏搜索栏';b.textContent='—';document.body.appendChild(b);b.onclick=function(){document.body.classList.toggle('searchHidden')}})();
