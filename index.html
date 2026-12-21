@@ -113,6 +113,12 @@ td:first-child .nm{word-break:keep-all;overflow-wrap:break-word}
 #seek{-webkit-appearance:none;appearance:none;height:.5vh;background:rgba(255,255,255,.35);border-radius:1vh}
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:2.2vh;height:2.2vh;border-radius:50%;background:#fff}
 @media(max-aspect-ratio:1/1){#tools button{font-size:.55em;overflow:visible;text-overflow:clip;letter-spacing:0}}
+thead{position:static}th{position:static!important}
+td:first-child .nm{line-break:strict}
+td:nth-child(2),td:nth-child(3){word-break:keep-all;overflow-wrap:normal}
+#listWrap,main{padding-bottom:2vh}
+#mute svg,#pdown svg{transform:scale(2)}
+#seek{margin:0 3.5vw;width:calc(100% - 7vw)}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
