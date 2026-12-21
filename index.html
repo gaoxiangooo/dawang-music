@@ -171,6 +171,9 @@ th:first-child{padding-left:calc(1vw + 2.2em + 1vw + 3.6em + 1vw + 2.2em)}
 #prow{display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
 #seek{margin:0;width:100%}
 #controls{display:flex;justify-content:center;gap:6vw}
+td:first-child .nm{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:break-word}
+#cover{border-radius:2vh!important;overflow:hidden}
+thead th{background:rgba(255,255,255,.08)!important;backdrop-filter:blur(20px)!important}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
@@ -249,4 +252,5 @@ $('audio').ontimeupdate=e=>{let a=e.target;if(a.duration){$('seek').value=a.curr
 $('seek').oninput=e=>{let a=$('audio');if(a.duration)a.currentTime=e.target.value/100*a.duration};
 $('audio').onended=()=>{if(mi==1)play(cur);else if(mi==2&&rows.length)play(Math.floor(Math.random()*rows.length));else if(cur+1<rows.length)play(cur+1);else $('play').innerHTML=ICON.play};
 render();
+function foldPos(){var pl=$('player');$('fold').style.bottom=(pl&&pl.offsetParent!==null&&getComputedStyle(pl).display!=='none'?pl.offsetHeight+8:12)+'px'}setInterval(foldPos,600);foldPos();
 </script></body></html>
