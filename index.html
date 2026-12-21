@@ -84,7 +84,9 @@ thead th{backdrop-filter:blur(12px)}
 @media(max-aspect-ratio:1/1){#tools{flex-wrap:wrap}#tools button{flex:1 1 22%}}
 #mode,#pfav,#pdown,#mute{font-size:3vmin!important}
 #player button svg{width:1em;height:1em;display:block}
-td:first-child{padding-left:calc(6.8em);text-indent:calc(-6.8em)}
+td:first-child .cell{display:flex;align-items:baseline;gap:1vw}
+td:first-child .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.idx{flex:0 0 2.2em}.tag{flex:0 0 3.6em}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
@@ -100,7 +102,7 @@ function favs(){try{let d=JSON.parse(localStorage.getItem('pikachu-music-library
 const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tab='s',searchRows=[],curPl=-1;
 function isFav(r){return favs().some(x=>(x.name||x.title||x.song)==r.name&&(x.artist||x.singer||'')==r.artist)}
-function render(){let canPlay=rows.length&&!(tab=='p'&&curPl<0);$('all').disabled=!canPlay;$('all').style.opacity=canPlay?1:.4;$('delPl').disabled=curPl<0;$('delPl').style.opacity=curPl<0?.4:1;let a=rows;$('list').innerHTML=a.length?a.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'cur':''}"><td title="${esc(r.name)}"><span class="idx">${i+1}</span><span class="tag">${esc(r.source||'酷我')}</span>${esc(r.name)}</td><td title="${esc(r.artist)}">${esc(r.artist)}</td><td title="${esc(r.album||'—')}">${esc(r.album||'—')}</td><td class="heart ${isFav(r)?'on':''}" data-h="${i}" title="收藏">${isFav(r)?'♥':'♡'}</td></tr>`).join(''):'<tr><td class="empty" colspan="4">'+(tab=='p'?'暂无歌单，点“新建歌单”创建':tab=='f'?'暂无收藏，搜索后点♡收藏':'暂无歌曲，输入歌名搜索')+'</td></tr>';
+function render(){let canPlay=rows.length&&!(tab=='p'&&curPl<0);$('all').disabled=!canPlay;$('all').style.opacity=canPlay?1:.4;$('delPl').disabled=curPl<0;$('delPl').style.opacity=curPl<0?.4:1;let a=rows;$('list').innerHTML=a.length?a.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'cur':''}"><td title="${esc(r.name)}"><span class="cell"><span class="idx">${i+1}</span><span class="tag">${esc(r.source||'酷我')}</span><span class="nm">${esc(r.name)}</span></span></td><td title="${esc(r.artist)}">${esc(r.artist)}</td><td title="${esc(r.album||'—')}">${esc(r.album||'—')}</td><td class="heart ${isFav(r)?'on':''}" data-h="${i}" title="收藏">${isFav(r)?'♥':'♡'}</td></tr>`).join(''):'<tr><td class="empty" colspan="4">'+(tab=='p'?'暂无歌单，点“新建歌单”创建':tab=='f'?'暂无收藏，搜索后点♡收藏':'暂无歌曲，输入歌名搜索')+'</td></tr>';
 document.querySelectorAll('#list tr[data-i]').forEach(tr=>tr.onclick=()=>{let r=rows[+tr.dataset.i];if(tab=='p'&&r.pl!==undefined){curPl=r.pl;rows=(lib().playlists[curPl].songs||[]).map(x=>({name:x.name,artist:x.artist,album:x.album||''}));render();toast('已打开歌单')}else play(+tr.dataset.i)});
 document.querySelectorAll('td.heart').forEach(td=>td.onclick=e=>{e.stopPropagation();toggleFav(rows[+td.dataset.h])})}
 function toggleFav(r){if(!r)return;let d;try{d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){d={}}d.favorites=d.favorites||[];
