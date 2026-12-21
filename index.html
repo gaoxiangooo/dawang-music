@@ -98,17 +98,17 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
 if(tab=='s')rows=searchRows;else if(tab=='f')rows=favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||''}));
 else rows=(lib().playlists||[]).map((x,i)=>({name:x.name,artist:(x.songs||[]).length+'首',album:'歌单',source:'自建',pl:i}));
 render()});
-$('syncNas').onclick=async()=>{let u=localStorage.getItem('nas-url')||'';
-u=prompt('NAS自定义地址（https地址，如 https://你的域名/playlists.json）',u);if(!u){toast('已取消');return}u=u.trim();localStorage.setItem('nas-url',u);
-if(!/^https?:\/\//.test(u)){toast('请填http/https地址，SMB地址网页连不了');return}
-if(location.protocol=='https:'&&u.startsWith('http://')){toast('本页是https，连不了http的NAS地址，请填https地址');return}
-let push=confirm('确定：推送本机收藏到NAS\n取消：从NAS拉取收藏（会覆盖本机）');
-if(push){toast('正在推送到NAS');let d=lib();let out={version:1,savedAt:new Date().toISOString(),favorites:favs(),playlists:d.playlists||[]};
-try{let r=await fetch(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)});if(!r.ok)throw 0;toast('已同步到NAS')}catch(e){toast('推送NAS失败，本机收藏未改动，检查地址和NAS服务')}return}
-try{toast('正在从NAS拉取');let r=await fetch(u);if(!r.ok)throw 0;let j=await r.json();let nf=(j.favorites||[]).map(x=>({name:x.title||x.name,artist:x.artist,album:x.album||''}));
-if(!confirm('NAS上有收藏'+nf.length+'首，确定覆盖本机收藏吗？')){toast('已取消拉取');return}
-let d=lib();d.favorites=nf;d.playlists=j.playlists||[];saveLib(d);if(tab=='f'){rows=favs().map(x=>({name:x.name,artist:x.artist,album:x.album||''}));render()}toast('已从NAS拉取收藏'+nf.length+'首')}
-catch(e){toast('从NAS拉取失败，本机收藏未改动')}};
+$('syncNas').onclick=()=>{let push=confirm('NAS走SMB局域网：\n确定：保存歌单文件，请存到NAS的SMB共享文件夹\n取消：从NAS的SMB共享文件夹选歌单文件拉取');
+if(push){let d=lib();let out={version:1,savedAt:new Date().toISOString(),favorites:favs(),playlists:d.playlists||[]};
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='playlists.json';a.click();toast('请选择NAS的SMB共享文件夹保存');return}
+let inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+inp.onchange=async()=>{let f=inp.files[0];if(!f)return;try{let j=JSON.parse(await f.text());
+let nf=(j.favorites||[]).map(x=>({name:x.title||x.name,artist:x.artist,album:x.album||''}));
+if(!confirm('文件里有收藏'+nf.length+'首，确定覆盖本机收藏吗？')){toast('已取消拉取');return}
+let d=lib();d.favorites=nf;d.playlists=j.playlists||[];saveLib(d);
+if(tab=='f'){rows=favs().map(x=>({name:x.name,artist:x.artist,album:x.album||''}));render()}
+toast('已从NAS拉取收藏'+nf.length+'首')}catch(e){toast('文件读不了，本机收藏未改动')}};
+inp.click();toast('请选择NAS的SMB共享文件夹里的playlists.json')};
 async function ghPull(){toast('正在从GitHub拉取');try{let r=await fetch('https://raw.githubusercontent.com/gaoxiangooo/dawang-music/main/playlists.json?t='+Date.now());if(!r.ok)throw 0;let j=await r.json();
 let d=lib();d.favorites=(j.favorites||[]).map(x=>({name:x.title||x.name,artist:x.artist,album:x.album||''}));d.playlists=j.playlists||[];saveLib(d);
 toast('已从GitHub同步收藏'+d.favorites.length+'首');if(tab=='f')rows=favs().map(x=>({name:x.name,artist:x.artist,album:x.album||''}));render()}catch(e){toast('GitHub拉取失败，检查网络')}}
