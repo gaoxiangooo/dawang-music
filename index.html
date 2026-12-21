@@ -75,8 +75,6 @@ toast('正在同步NAS');let d=lib();let out={version:1,savedAt:new Date().toISO
 try{let r=await fetch(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)});if(!r.ok)throw 0;toast('已同步到NAS')}
 catch(e){try{let r=await fetch(u);if(!r.ok)throw 0;let j=await r.json();d.favorites=(j.favorites||[]).map(x=>({name:x.title||x.name,artist:x.artist,album:x.album||''}));d.playlists=j.playlists||[];saveLib(d);toast('NAS只读，已从NAS拉取收藏'+d.favorites.length+'首')}
 catch(e2){toast('NAS同步失败，检查地址和NAS服务')}}};
-let b=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='playlists.json';a.click();
-toast('网页不能直连SMB，已下载playlists.json，存到NAS共享即可')};
 async function ghPull(){toast('正在从GitHub拉取');try{let r=await fetch('https://raw.githubusercontent.com/gaoxiangooo/dawang-music/main/playlists.json?t='+Date.now());if(!r.ok)throw 0;let j=await r.json();
 let d=lib();d.favorites=(j.favorites||[]).map(x=>({name:x.title||x.name,artist:x.artist,album:x.album||''}));d.playlists=j.playlists||[];saveLib(d);
 toast('已从GitHub同步收藏'+d.favorites.length+'首');if(tab=='f')rows=favs().map(x=>({name:x.name,artist:x.artist,album:x.album||''}));render()}catch(e){toast('GitHub拉取失败，检查网络')}}
