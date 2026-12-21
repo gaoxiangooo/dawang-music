@@ -136,6 +136,14 @@ thead th:first-child{border-radius:2vh 0 0 2vh}
 thead th:last-child{border-radius:0 2vh 2vh 0}
 tbody tr{border-radius:2vh}
 #fold{border-radius:999px!important}
+thead th{background:rgba(255,255,255,.08)!important;backdrop-filter:blur(20px);border:none!important}
+nav button.on{background:rgba(49,194,124,.18)!important;backdrop-filter:blur(20px)}
+tbody tr:hover{background:rgba(255,255,255,.06)!important}
+td:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#prow button svg{width:1.15em;height:1.15em}
+#mute svg,#pdown svg,#pfav svg{transform:none}
+#seek{margin:0 4.5vw;width:calc(100% - 9vw)}
+main{padding-bottom:6vh}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
