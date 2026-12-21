@@ -98,6 +98,13 @@ td:nth-child(2),td:nth-child(3){overflow-wrap:normal;word-break:keep-all}
 #syncBox h3{grid-column:1/-1}
 #fold{margin-top:1vh}
 #player{padding-left:4vw;padding-right:4vw}
+thead th{background:#141817!important;backdrop-filter:none}
+td:nth-child(3){font-size:.72em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mute svg,#pdown svg{transform:scale(1.3)}
+#pfav svg{transform:scale(.9)}
+#seek{margin:0 2vw;width:calc(100% - 4vw)}
+@media(max-aspect-ratio:1/1){#tools{grid-template-columns:repeat(7,1fr)}#tools button{font-size:.62em}}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
