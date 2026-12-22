@@ -290,4 +290,5 @@ function thFix(){var t=document.querySelector('nav button.on');var ths=document.
 (function(){var b=document.createElement('span');b.id='volBox';var m=$('mute'),v=$('vol');if(m&&v){b.appendChild(m);b.appendChild(v);$('lyric').before(b)}})();
 (function(){var c=$('ctl');var l=document.createElement('span');l.id='ctlL';var r=document.createElement('span');r.id='ctlR';['prevSong','play','nextSong'].forEach(function(i){l.appendChild($(i))});['mode','pfav','pdown'].forEach(function(i){if($(i))r.appendChild($(i))});c.appendChild(l);c.appendChild(r)})();
 document.addEventListener('click',function audioUnlock(){var a=$('audio');if(a&&!a.src){a.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==';a.play().then(function(){a.pause();a.removeAttribute('src')}).catch(function(){})}document.removeEventListener('click',audioUnlock)},true);
+(function scrollHide(){var last=0;var main=document.querySelector('main');if(!main)return;main.addEventListener('scroll',function(){if(innerWidth>innerHeight)return;var y=main.scrollTop;if(y>last+30)$('player').classList.remove('show');last=y},{passive:true})})();
 </script></body></html>
