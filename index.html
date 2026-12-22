@@ -205,6 +205,8 @@ body.playerOpen main{padding-bottom:6vh!important}
 main{scrollbar-gutter:stable;overflow-y:scroll}
 #fold::after{content:'';display:block;width:60%;height:.45vh;margin:0 auto;background:rgba(255,255,255,.75);border-radius:999px}
 @media(max-aspect-ratio:1/1){#player button{font-size:1.5em;padding:1vh 2vw}#ctlL,#ctlR{gap:6vw;justify-content:space-evenly;flex:1}}
+#vol{display:block!important;width:22vw;accent-color:#31c27c}
+#mute svg{width:1.2em;height:1.2em}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
@@ -287,4 +289,5 @@ function foldPos(){var pl=$('player');document.body.classList.toggle('playerOpen
 function thFix(){var t=document.querySelector('nav button.on');var ths=document.querySelectorAll('thead th');if(!t||ths.length<4)return;var c=t.textContent.includes('自建');ths[0].textContent=c?'歌单':'歌曲';ths[1].textContent=c?'首数':'歌手';ths[2].textContent=c?'类型':'专辑';}thFix();document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){setTimeout(thFix,0);setTimeout(thFix,50)})});
 (function(){var b=document.createElement('span');b.id='volBox';var m=$('mute'),v=$('vol');if(m&&v){b.appendChild(m);b.appendChild(v);$('lyric').before(b)}})();
 (function(){var c=$('ctl');var l=document.createElement('span');l.id='ctlL';var r=document.createElement('span');r.id='ctlR';['prevSong','play','nextSong'].forEach(function(i){l.appendChild($(i))});['mode','pfav','pdown'].forEach(function(i){if($(i))r.appendChild($(i))});c.appendChild(l);c.appendChild(r)})();
+document.addEventListener('click',function audioUnlock(){var a=$('audio');if(a&&!a.src){a.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==';a.play().then(function(){a.pause();a.removeAttribute('src')}).catch(function(){})}document.removeEventListener('click',audioUnlock)},true);
 </script></body></html>
