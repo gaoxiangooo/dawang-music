@@ -34,7 +34,7 @@ td.heart.on{color:#31c27c}
 
 
 #fold{color:#31c27c}
-#toast{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);padding:1vh 3vw;border-radius:2vh;display:none;z-index:99;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);padding:1vh 3vw;border-radius:2vh;display:none;z-index:99;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
 @media(min-aspect-ratio:1001/1000){main{width:min(96vw,170vh);padding:2vh 2vw}}
 @media(min-aspect-ratio:1001/1000){body{font-size:clamp(.72rem,1.9vh,1.1rem)}}
 @media(min-aspect-ratio:1001/1000){tbody tr{height:5.5vh}}
@@ -85,7 +85,7 @@ button{font-family:inherit}
 #syncBox{flex-wrap:wrap;justify-content:center;gap:1.5vh 1.5vw}
 #syncBox h3{flex:1 1 100%}
 #syncBox button{flex:1 1 0;min-width:0;white-space:nowrap;margin:0!important}
-#tools button{flex:1 1 0;min-width:0;white-space:nowrap}
+#tools button{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
 .idx{display:inline-block;width:2.2em;text-align:right}
 .tag{display:inline-block;text-align:center;box-sizing:border-box}
 @media(max-aspect-ratio:1/1){#tools{flex-wrap:wrap}}
@@ -194,7 +194,7 @@ thead th:first-child{text-align:left!important;padding-left:calc(1vw + 2.2em + 1
 .pRow{display:flex;align-items:center;width:100%;box-sizing:border-box}
 .pRow1{gap:2vw}
 #cover{order:2;flex:0 0 auto;width:6vh;height:6vh;border-radius:1vh;object-fit:cover;background:#222}
-#now{order:3;flex:0 1 auto;max-width:38%;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#now{order:3;flex:0 1 auto;max-width:38%;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
 #ctl{order:1;flex:0 0 auto;margin-right:auto;display:flex;align-items:center;gap:min(3vw,28px)}
 #player button{flex:0 0 auto;width:1.7em;text-align:center;background:transparent;border:0;color:#fff;cursor:pointer;padding:.6vh .4vw;font-size:1.85em;line-height:1}
 #player button svg{width:1em;height:1em;display:block;margin:0 auto}
@@ -209,7 +209,7 @@ thead th:first-child{text-align:left!important;padding-left:calc(1vw + 2.2em + 1
 @media(max-aspect-ratio:1/1){#cover{width:5.4vh;height:5.4vh}#ctl{gap:3.4vw}#player button{font-size:1.6em;padding:.6vh .2vw}}
 #mute{font-size:1.3em!important}
 @media(max-aspect-ratio:1/1){body{font-size:clamp(.72rem,1.9vh,1.1rem)!important}nav button,#tools button{font-size:clamp(.68rem,1.7vh,1rem)!important}table,tbody td,tbody td *,thead th,.tag{font-size:1em!important}#player button{font-size:1.85em!important;padding:.6vh .4vw!important}#mute{font-size:1.3em!important}}
-#volWrap{position:relative}#volVal{position:absolute;bottom:2.6vh;transform:translateX(-50%);color:#31c27c;font-size:.9em;opacity:0;pointer-events:none;transition:opacity .15s;white-space:nowrap}
+#volWrap{position:relative}#volVal{position:absolute;bottom:2.6vh;transform:translateX(-50%);color:#31c27c;font-size:.9em;opacity:0;pointer-events:none;transition:opacity .15s;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button></nav>
