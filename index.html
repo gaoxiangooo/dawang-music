@@ -207,6 +207,9 @@ main{scrollbar-gutter:stable;overflow-y:scroll}
 @media(max-aspect-ratio:1/1){#player button{font-size:1.5em;padding:1vh 2vw}#ctlL,#ctlR{gap:6vw;justify-content:space-evenly;flex:1}}
 #vol{display:block!important;width:22vw;accent-color:#31c27c}
 #mute svg{width:1.2em;height:1.2em}
+#player{background:rgba(20,24,23,.92)!important}
+#ctl button{font-size:1.5em!important}
+#ctlL,#ctlR{gap:5vw}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
@@ -291,4 +294,5 @@ function thFix(){var t=document.querySelector('nav button.on');var ths=document.
 (function(){var c=$('ctl');var l=document.createElement('span');l.id='ctlL';var r=document.createElement('span');r.id='ctlR';['prevSong','play','nextSong'].forEach(function(i){l.appendChild($(i))});['mode','pfav','pdown'].forEach(function(i){if($(i))r.appendChild($(i))});c.appendChild(l);c.appendChild(r)})();
 document.addEventListener('click',function audioUnlock(){var a=$('audio');if(a&&!a.src){a.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==';a.play().then(function(){a.pause();a.removeAttribute('src')}).catch(function(){})}document.removeEventListener('click',audioUnlock)},true);
 (function scrollHide(){var last=0;var main=document.querySelector('main');if(!main)return;main.addEventListener('scroll',function(){if(innerWidth>innerHeight)return;var y=main.scrollTop;if(y>last+30)$('player').classList.remove('show');last=y},{passive:true})})();
+(function muteFix(){var m=$('mute'),v=$('vol'),a=$('audio'),last=100;if(!m)return;m.onclick=function(){if(a.muted||a.volume===0){a.muted=false;a.volume=last/100;v.value=last;m.title='静音'}else{last=+v.value||100;a.muted=true;v.value=0;m.title='取消静音'}};v.oninput=function(){a.volume=v.value/100;a.muted=v.value==0}})();
 </script></body></html>
