@@ -204,6 +204,7 @@ body.playerOpen main{padding-bottom:6vh!important}
 .tag{font-size:1em!important}
 main{scrollbar-gutter:stable;overflow-y:scroll}
 #fold::after{content:'';display:block;width:60%;height:.45vh;margin:0 auto;background:rgba(255,255,255,.75);border-radius:999px}
+@media(max-aspect-ratio:1/1){#player button{font-size:1.5em;padding:1vh 2vw}#ctlL,#ctlR{gap:6vw;justify-content:space-evenly;flex:1}}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="p">自建歌单</button></nav>
