@@ -53,5 +53,10 @@ jobs:
             throw new Error('Legacy duplicate mute handlers are still present.');
           }
 
+          const searchSequence = (html.match(/let searchSeq=0/g) || []).length;
+          if (searchSequence !== 1 || !html.includes('if(requestId!==searchSeq)return;')) {
+            throw new Error('Search request sequencing guard is missing.');
+          }
+
           console.log(`Validated ${scripts.length} inline script blocks and ${ids.length} unique static IDs.`);
           NODE
