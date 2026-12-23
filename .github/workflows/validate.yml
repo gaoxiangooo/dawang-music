@@ -58,5 +58,10 @@ jobs:
             throw new Error('Search request sequencing guard is missing.');
           }
 
+          const playbackSequence = (html.match(/let searchSeq=0,playSeq=0/g) || []).length;
+          if (playbackSequence !== 1 || !html.includes('if(requestId!==playSeq)return;')) {
+            throw new Error('Playback request sequencing guard is missing.');
+          }
+
           console.log(`Validated ${scripts.length} inline script blocks and ${ids.length} unique static IDs.`);
           NODE
