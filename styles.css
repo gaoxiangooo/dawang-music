@@ -251,5 +251,5 @@ thead th{line-height:1.6!important}
 
 .qual{background:rgba(49,194,124,.18);color:#79c79b;border-radius:999px;padding:.1em .55em;font-weight:600}
 
-.qualNormal{background:#3d0f16;color:#e8a0a8}
-.qualLossless{background:#123524;color:#8fd8ae}
+.qual.qualNormal{background:#3d0f16;color:#e8a0a8}
+.qual.qualLossless{background:#123524;color:#8fd8ae}
