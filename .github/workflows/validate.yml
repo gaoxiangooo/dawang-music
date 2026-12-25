@@ -28,7 +28,21 @@ jobs:
           const vm = require('node:vm');
 
           const html = fs.readFileSync('index.html', 'utf8');
+          const css = fs.readFileSync('styles.css', 'utf8');
           const library = JSON.parse(fs.readFileSync('playlists.json', 'utf8'));
+
+          if (!html.includes('<link rel="stylesheet" href="./styles.css">')) {
+            throw new Error('External stylesheet link is missing.');
+          }
+
+          if (css.includes('<style') || css.includes('</style>')) {
+            throw new Error('styles.css must contain CSS only.');
+          }
+
+          const cssBalance = (css.match(/{/g) || []).length - (css.match(/}/g) || []).length;
+          if (cssBalance !== 0) {
+            throw new Error('styles.css has unbalanced braces.');
+          }
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 
