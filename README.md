@@ -5,7 +5,7 @@
 ## 当前功能
 
 - 单页音乐搜索与播放，支持五个音源并行搜索、收藏、最近播放、播放模式和下载入口；搜索结果跨音源去重，腾讯分页有最大请求量限制。
-- 当前代码接入五个搜索服务：酷我（oiapi.net）、落月/腾讯音乐（vkeys.cn）、QQ（tang.api.s01s.cn）、千千（music.91q.com）和 JOOX（apicx.asia）。第三方服务由各自提供方维护，可用性、接口格式和访问策略可能变化。
+- 当前代码接入四个搜索服务：酷我（oiapi.net）、落月/腾讯音乐（vkeys.cn）、QQ（tang.api.s01s.cn）和 JOOX（apicx.asia）。第三方服务由各自提供方维护，可用性、接口格式和访问策略可能变化。
 - 收藏数据可通过 JSON 导出/导入，并可使用 GitHub 或 NAS 文件进行同步。
 - `playlists.json` 使用 `favorites`、`playlists`、`deletedPlaylists`、`deletedFavorites` 等字段保存同步数据。当前页面的主要管理界面仍以收藏列表为主；保留歌单数据不代表页面已经提供完整的歌单编辑功能。
 
