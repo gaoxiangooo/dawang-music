@@ -255,3 +255,4 @@ thead th{line-height:1.6!important}
 .qual.qualLossless{background:#123524;color:#8fd8ae}
 tr.cur td.heart{color:#fff}tr.cur td.heart.on{color:#e5484d}
 #player{padding-top:2.2vh!important;gap:1.2vh!important}
+nav button,.tools button,#go,#kw{height:5.2vmin!important;min-height:34px;box-sizing:border-box}
