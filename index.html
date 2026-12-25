@@ -54,10 +54,10 @@ function sameSong(name,artist,r){let n=normTxt(name),a=normTxt(artist),rn=normTx
 async function favCandidates(r){
  let kw=encodeURIComponent(r.name+' '+r.artist);
  let jobs=[
-  (async()=>{let j=await fetchJsonT('https://oiapi.net/api/Kuwo?msg='+kw+'&n=1');let u=j.data&&j.data.url;if(!u||!sameSong(j.data.song,j.data.singer,r))throw 0;return{source:'酷我',url:u.replace('http://','https://'),flac:false,picture:j.data.picture}})(),
-  (async()=>{let j=await fetchJsonT('https://api.vkeys.cn/music/tencent/search/song?keyword='+kw);let hit=((j.data&&j.data.list)||[]).find(x=>sameSong(x.title,x.singer,r));if(!hit)throw 0;let lj=await fetchJsonT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(hit.songMID));let u=lj.data&&lj.data.url;if(!u)throw 0;return{source:'落月',url:u,flac:parseInt(lj.data.kbps)>320,picture:hit.cover}})(),
-  (async()=>{let j=await fetchJsonT('https://tang.api.s01s.cn/music_open_api.php?msg='+kw+'&type=json',4000);let d=Array.isArray(j)?j:(j.data||[]);let hit=d.find(x=>sameSong(x.song_title,x.singer_name,r));if(!hit||!hit.song_mid)throw 0;let dj=await fetchJsonT('https://tang.api.s01s.cn/music_open_api.php?msg='+kw+'&type=json&mid='+encodeURIComponent(hit.song_mid),4000);let u=dj.song_play_url_sq||dj.song_play_url_pq||dj.song_play_url_hq||dj.song_play_url_standard||dj.song_play_url;r.quality=(dj.song_play_url_sq||dj.song_play_url_pq)?'FLAC':'';if(r.quality)$('now').textContent=r.name+' '+r.artist+' FLAC';if(!u)throw 0;return{source:'QQ',url:u,flac:!!(dj.song_play_url_sq||dj.song_play_url_pq),picture:dj.album_pic||dj.singer_pic}})(),
-  (async()=>{let tok='f84ao9lMF_q7husBWRfgUw';let j=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(r.name)+'&token='+tok+'&br=4');let songs=(j.data&&j.data.songs)||[];let idx=songs.findIndex(x=>sameSong(x['歌曲名称'],x['歌手'],r));if(idx<0)throw 0;if(!songs.length)throw 0;let jj=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(r.name)+'&n='+(idx+1)+'&token='+tok+'&br=4');let pl=jj.data&&jj.data['播放链接'];let u=typeof pl=='string'?pl:(pl&&Object.values(pl)[0]);if(!u)throw 0;return{source:'JOOX',url:u.replace('http://','https://'),flac:!!(pl&&Object.keys(pl)[0]&&Object.keys(pl)[0].includes('无损'))}})()
+  (async()=>{let j=await fetchJsonT('https://oiapi.net/api/Kuwo?msg='+kw+'&n=1');let u=j.data&&j.data.url;if(!u||!sameSong(j.data.song,j.data.singer,r))throw 0;return{source:'酷我',url:u.replace('http://','https://'),flac:false,quality:(u.match(/bitrate\$(\d+)/)||[])[1]?(u.match(/bitrate\$(\d+)/)[1]+'k'):'',picture:j.data.picture}})(),
+  (async()=>{let j=await fetchJsonT('https://api.vkeys.cn/music/tencent/search/song?keyword='+kw);let hit=((j.data&&j.data.list)||[]).find(x=>sameSong(x.title,x.singer,r));if(!hit)throw 0;let lj=await fetchJsonT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(hit.songMID));let u=lj.data&&lj.data.url;if(!u)throw 0;return{source:'落月',url:u,flac:parseInt(lj.data.kbps)>320,quality:lj.data.kbps?lj.data.kbps+'k':'',picture:hit.cover}})(),
+  (async()=>{let j=await fetchJsonT('https://tang.api.s01s.cn/music_open_api.php?msg='+kw+'&type=json',4000);let d=Array.isArray(j)?j:(j.data||[]);let hit=d.find(x=>sameSong(x.song_title,x.singer_name,r));if(!hit||!hit.song_mid)throw 0;let dj=await fetchJsonT('https://tang.api.s01s.cn/music_open_api.php?msg='+kw+'&type=json&mid='+encodeURIComponent(hit.song_mid),4000);let u=dj.song_play_url_sq||dj.song_play_url_pq||dj.song_play_url_hq||dj.song_play_url_standard||dj.song_play_url;r.quality=(dj.song_play_url_sq||dj.song_play_url_pq)?'FLAC':'';if(r.quality)$('now').textContent=r.name+' '+r.artist+' FLAC';if(!u)throw 0;return{source:'QQ',url:u,flac:!!(dj.song_play_url_sq||dj.song_play_url_pq),quality:dj.song_play_url_sq?'FLAC':dj.song_play_url_pq?'FLAC':dj.song_play_url_hq?'320k':'',picture:dj.album_pic||dj.singer_pic}})(),
+  (async()=>{let tok='f84ao9lMF_q7husBWRfgUw';let j=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(r.name)+'&token='+tok+'&br=4');let songs=(j.data&&j.data.songs)||[];let idx=songs.findIndex(x=>sameSong(x['歌曲名称'],x['歌手'],r));if(idx<0)throw 0;if(!songs.length)throw 0;let jj=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(r.name)+'&n='+(idx+1)+'&token='+tok+'&br=4');let pl=jj.data&&jj.data['播放链接'];let u=typeof pl=='string'?pl:(pl&&Object.values(pl)[0]);if(!u)throw 0;return{source:'JOOX',url:u.replace('http://','https://'),flac:!!(pl&&Object.keys(pl)[0]&&Object.keys(pl)[0].includes('无损')),quality:pl&&Object.keys(pl)[0]?Object.keys(pl)[0]:''}})()
  ];
  return jobs;
 }
@@ -73,7 +73,7 @@ async function switchSource(){
   try{a.pause();a.src=c.url;a.load();if(c.picture)$('cover').src=c.picture;if(pos>0)a.currentTime=pos;await a.play();
    if(requestId!==playSeq){a.pause();return}
    if(pos>0&&Math.abs(a.currentTime-pos)>2)a.currentTime=pos;
-   r.source=c.source;r.quality=c.flac?'FLAC':'';$('now').textContent=r.name+' '+r.artist+(c.flac?' FLAC':'');$('play').innerHTML=ICON.pause;render();toast('已切换到'+c.source);return;
+   r.source=c.source;r.quality=c.flac?'FLAC':(c.quality||'');$('now').textContent=r.name+' '+r.artist+(r.quality?' '+r.quality:'');$('play').innerHTML=ICON.pause;render();toast('已切换到'+c.source);return;
   }catch(e){}
  }
  toast('其他音源也无法播放');
@@ -87,7 +87,7 @@ async function playFav(r,requestId){
    if(pos>0)a.currentTime=pos;
    await a.play();if(requestId!==playSeq){a.pause();return false}
    if(pos>0&&Math.abs(a.currentTime-pos)>2)a.currentTime=pos;
-   r.source=c.source;r.quality=c.flac?'FLAC':'';$('now').textContent=r.name+' '+r.artist+(c.flac?' FLAC':'');$('play').innerHTML=ICON.pause;render();return true;
+   r.source=c.source;r.quality=c.flac?'FLAC':(c.quality||'');$('now').textContent=r.name+' '+r.artist+(r.quality?' '+r.quality:'');$('play').innerHTML=ICON.pause;render();return true;
   }catch(e){return false}
  };
  await new Promise(resolve=>{
