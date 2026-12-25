@@ -269,3 +269,4 @@ thead th{position:sticky;top:0;background:#000;z-index:5}table.emptyHead thead t
 #cover{width:3.2vh!important;height:3.2vh!important}#now{font-size:1.5vh!important}
 #player{height:4.7vh!important}
 #mute{background:transparent!important;border:0!important}
+#player button,#player #mute{background:none!important;backdrop-filter:none!important;border-radius:0!important}
