@@ -62,7 +62,7 @@ async function favCandidates(r){
  return jobs;
 }
 async function switchSource(){
- let r=rows[cur];if(!r||tab!='f')return;let requestId=++playSeq;let a=$('audio');let pos=a.currentTime||0;let curSrc=r.source;
+ let r=rows[cur];if(!r||(tab!='f'&&tab!='h'))return;let requestId=++playSeq;let a=$('audio');let pos=a.currentTime||0;let curSrc=r.source;
  toast('正在更换音源…');
  let jobs=await favCandidates(r);let settled=await Promise.allSettled(jobs);if(requestId!==playSeq)return;
  let cands=settled.filter(x=>x.status==='fulfilled').map(x=>x.value);
