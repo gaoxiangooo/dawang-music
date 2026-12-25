@@ -233,3 +233,5 @@ nav button{min-height:44px}
 #curTime,#durTime{flex:0 0 auto;min-width:3.2em;text-align:center;color:#ccc;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 #seek{background:linear-gradient(to right,#31c27c 0%,#31c27c var(--seek-p,0%),rgba(255,255,255,.32) var(--seek-p,0%),rgba(255,255,255,.32) 100%)}
+
+#timeRow{text-align:right;color:#ccc;font-variant-numeric:tabular-nums;padding-right:1vw;line-height:1}
