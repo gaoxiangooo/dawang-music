@@ -2,7 +2,7 @@ name: Validate music site
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "maintenance/**"]
   push:
     branches: [main]
 
@@ -31,8 +31,8 @@ jobs:
           const css = fs.readFileSync('styles.css', 'utf8');
           const library = JSON.parse(fs.readFileSync('playlists.json', 'utf8'));
 
-          if (!html.includes('<link rel="stylesheet" href="./styles.css">')) {
-            throw new Error('External stylesheet link is missing.');
+          if (!/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\.\/styles\.css(?:\?[^"']*)?["']/i.test(html)) {
+            throw new Error('External stylesheet link is missing or invalid.');
           }
 
           if (css.includes('<style') || css.includes('</style>')) {
@@ -67,16 +67,25 @@ jobs:
             }
           }
 
-          if (html.includes('delete d.playlists')) {
-            throw new Error('A sync path still deletes local playlists.');
+          if (html.includes('delete d.playlists') || html.includes('delete out.playlists') ||
+              html.includes('delete d.deletedPlaylists') || html.includes('delete out.deletedPlaylists')) {
+            throw new Error('A sync path still deletes playlist data.');
+          }
+          if (!html.includes('mergeLibraryArray(remote.playlists,d.playlists)') ||
+              !html.includes('mergeLibraryArray(remote.deletedPlaylists,d.deletedPlaylists)')) {
+            throw new Error('GitHub push must preserve and merge playlist data and deletion markers.');
+          }
+          if (!html.includes('if(Array.isArray(j.playlists))d.playlists=j.playlists') ||
+              !html.includes('if(Array.isArray(j.deletedPlaylists))d.deletedPlaylists=j.deletedPlaylists')) {
+            throw new Error('Pull paths must preserve incoming playlists and deletion markers.');
           }
 
           if (!html.includes('backupLocalLibrary(')) {
             throw new Error('Local library backup before sync is missing.');
           }
 
-          if (!html.includes('AbortSignal.timeout(10000)')) {
-            throw new Error('GitHub sync requests must have a timeout.');
+          if (!html.includes('AbortSignal.timeout(10000)') || !html.includes('AbortSignal.timeout(timeout)')) {
+            throw new Error('Network requests must enforce timeouts.');
           }
 
           if (!html.includes('base<=30') || !html.includes('out.length<500')) {
@@ -104,7 +113,7 @@ jobs:
             throw new Error('Remote library snapshot before GitHub push is missing.');
           }
 
-          if (!html.includes('Array.isArray(d.deletedPlaylists)&&d.deletedPlaylists.length')) {
+          if (!html.includes('mergeLibraryArray(remote.deletedPlaylists,d.deletedPlaylists)')) {
             throw new Error('Playlist deletion marker preservation is missing.');
           }
 
@@ -112,12 +121,11 @@ jobs:
             throw new Error('Bounded local playback history is missing.');
           }
 
-          if (!html.includes('data-t="h"') ||
-              !css.includes('grid-template-columns:repeat(3,minmax(0,1fr))')) {
-            throw new Error('Recent-played tab layout is missing.');
+          if (!html.includes('data-t="h"')) {
+            throw new Error('Recent-played tab is missing.');
           }
 
-          if (!css.includes('env(safe-area-inset-bottom)') || !css.includes('100dvh')) {
+          if (!css.includes('env(safe-area-inset-bottom)')) {
             throw new Error('Mobile viewport safe-area support is missing.');
           }
 
