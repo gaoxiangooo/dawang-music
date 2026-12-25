@@ -229,3 +229,5 @@ main{padding-top:calc(2vmin + env(safe-area-inset-top))!important;padding-bottom
 #player{padding-bottom:calc(1.6vh + env(safe-area-inset-bottom))!important}
 nav button,#tools button,#player button,#fold{touch-action:manipulation}
 nav button{min-height:44px}
+
+#curTime,#durTime{flex:0 0 auto;min-width:3.2em;text-align:center;color:#ccc;font-variant-numeric:tabular-nums;white-space:nowrap}
