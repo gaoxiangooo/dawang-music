@@ -52,6 +52,31 @@ jobs:
             throw new Error('GitHub sync requests must have a timeout.');
           }
 
+          if (!html.includes('base<=30') || !html.includes('out.length<500')) {
+            throw new Error('Tencent pagination safety limits are missing.');
+          }
+
+          if (!html.includes('seenGlobal.has(key)')) {
+            throw new Error('Cross-source search deduplication is missing.');
+          }
+
+          if (!html.includes('await playFav(r,requestId)')) {
+            throw new Error('Playback fallback path is missing.');
+          }
+
+          if (!html.includes("audioEl.addEventListener('playing'") ||
+              !html.includes("audioEl.addEventListener('pause'")) {
+            throw new Error('Audio event-driven state handling is missing.');
+          }
+
+          if (!html.includes("sessionStorage.setItem('music-github-token'")) {
+            throw new Error('Session-scoped GitHub token storage is missing.');
+          }
+
+          if (html.includes('if(false)')) {
+            throw new Error('Dead disabled playback code remains.');
+          }
+
           const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
 
           if (scripts.length === 0) {
