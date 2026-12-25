@@ -253,3 +253,4 @@ thead th{line-height:1.6!important}
 
 .qual.qualNormal{background:#3d0f16;color:#e8a0a8}
 .qual.qualLossless{background:#123524;color:#8fd8ae}
+tr.cur td.heart{color:#fff}tr.cur td.heart.on{color:#e5484d}
