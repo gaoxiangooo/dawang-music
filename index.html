@@ -175,7 +175,7 @@ tbody tr:has(td[colspan]) td{background:transparent!important;backdrop-filter:no
 @media(max-aspect-ratio:1/1){tbody td{font-size:.85rem!important}}
 @media(max-aspect-ratio:1/1){tbody td *{font-size:.85rem!important}}
 #tools{display:grid!important;grid-template-columns:repeat(4,1fr)!important;width:100%!important}
-nav{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%!important}
+nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important}
 *{font-family:"Microsoft YaHei","微软雅黑",sans-serif!important}
 thead{background:transparent!important;backdrop-filter:none!important}
 thead tr{background:transparent!important;backdrop-filter:none!important}
@@ -223,9 +223,16 @@ td:nth-child(4),th:nth-child(4){text-align:center}
 .src-JOOX{color:#31c27c;border-color:rgba(49,194,124,.7);background:rgba(49,194,124,.12)}
 #player{background:rgba(255,255,255,.14)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border:1px solid rgba(255,255,255,.25)!important;border-bottom:none!important}
 thead th{position:sticky!important;top:0!important;background:#000!important;z-index:5!important;padding:1vmin 1vw;vertical-align:middle!important}
+
+/* Mobile viewport and touch safety */
+html,body{height:100dvh!important;min-height:100dvh!important}
+main{padding-top:calc(2vmin + env(safe-area-inset-top))!important;padding-bottom:calc(2vmin + env(safe-area-inset-bottom))!important}
+#player{padding-bottom:calc(1.6vh + env(safe-area-inset-bottom))!important}
+nav button,#tools button,#player button,#fold{touch-action:manipulation}
+nav button{min-height:44px}
 </style></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
-<nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button></nav>
+<nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="h">最近播放</button></nav>
 <div id="tools"><button id="syncNas">同步NAS</button><button id="syncGh">同步GitHub</button><button id="exp">导出收藏</button><button id="imp">导入收藏</button></div>
 <div id="wrap"><table><colgroup><col><col><col><col><col></colgroup><thead><tr><th>歌曲</th><th>歌手</th><th>专辑</th><th>音源</th><th>收藏</th></tr></thead><tbody id="list"></tbody></table></div>
 
@@ -235,10 +242,12 @@ const ICON={prev:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="curren
 let rows=[],page=0,cur=-1;const $=id=>document.getElementById(id);
 function toast(t){let e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3000)}
 function favs(){try{let d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}');return d.favorites||[]}catch(e){return[]}}
+function playHistory(){try{let h=JSON.parse(localStorage.getItem('dawang-music-history-v1')||'[]');return Array.isArray(h)?h:[]}catch(e){return[]}}
+function recordHistory(r){if(!r||!r.name)return;try{let h=playHistory();h=h.filter(x=>!(x.name==r.name&&x.artist==r.artist));h.unshift({name:r.name,artist:r.artist||'',album:r.album||'',source:r.source||'',playedAt:new Date().toISOString()});localStorage.setItem('dawang-music-history-v1',JSON.stringify(h.slice(0,50)));if(tab=='h'){rows=playHistory();render()}}catch(e){}}
 const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let searchSeq=0,playSeq=0,tab='s',searchRows=[],searchState='';
 function isFav(r){return favs().some(x=>(x.name||x.title||x.song)==r.name&&(x.artist||x.singer||'')==r.artist)}
-function render(){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==tab));document.body.classList.toggle('favTab',tab=='f');let th4=document.querySelector('thead th:nth-child(4)'),th5=document.querySelector('thead th:nth-child(5)');if(th4)th4.textContent='音源';if(th5)th5.textContent=tab=='s'?'收藏':'';let a=rows;$('list').innerHTML=a.length?a.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'cur':''}"><td title="${esc(r.name)}"><span class="cell"><span class="idx">${i+1}</span><span class="nm">${esc(r.name)}</span></span></td><td title="${esc(r.artist)}">${esc(r.artist)}</td><td title="${esc(r.album||'—')}">${esc(r.album||'—')}</td><td>${r.source?'<span class="src src-'+esc(r.source)+'">'+esc(r.source)+'</span>':''}</td>${tab=='s'?'<td class="heart '+(isFav(r)?'on':'')+'" data-h="'+i+'" title="收藏">'+(isFav(r)?'♥':'♡')+'</td>':'<td></td>'}</tr>`).join(''):'<tr><td class="empty" colspan="5">'+(tab=='f'?'暂无收藏，搜索后点♡收藏':(searchState||'暂无歌曲，输入歌名搜索'))+'</td></tr>';
+function render(){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==tab));document.body.classList.toggle('favTab',tab=='f');let th4=document.querySelector('thead th:nth-child(4)'),th5=document.querySelector('thead th:nth-child(5)');if(th4)th4.textContent='音源';if(th5)th5.textContent=tab=='s'?'收藏':'';let a=rows;let emptyText=tab=='f'?'暂无收藏，搜索后点♡收藏':tab=='h'?'暂无播放记录':(searchState||'暂无歌曲，输入歌名搜索');$('list').innerHTML=a.length?a.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'cur':''}"><td title="${esc(r.name)}"><span class="cell"><span class="idx">${i+1}</span><span class="nm">${esc(r.name)}</span></span></td><td title="${esc(r.artist)}">${esc(r.artist)}</td><td title="${esc(r.album||'—')}">${esc(r.album||'—')}</td><td>${r.source?'<span class="src src-'+esc(r.source)+'">'+esc(r.source)+'</span>':''}</td>${tab=='s'?'<td class="heart '+(isFav(r)?'on':'')+'" data-h="'+i+'" title="收藏">'+(isFav(r)?'♥':'♡')+'</td>':'<td></td>'}</tr>`).join(''):'<tr><td class="empty" colspan="5">'+emptyText+'</td></tr>';
 document.querySelectorAll('#list tr[data-i]').forEach(tr=>tr.onclick=()=>play(+tr.dataset.i));
 document.querySelectorAll('td.heart').forEach(td=>td.onclick=e=>{e.stopPropagation();toggleFav(rows[+td.dataset.h])})}
 function toggleFav(r){if(!r)return;let d;try{d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){d={}}d.favorites=d.favorites||[];
@@ -318,7 +327,7 @@ function lib(){try{return JSON.parse(localStorage.getItem('pikachu-music-library
 function saveLib(d){localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d))}
 function backupLocalLibrary(reason,d){try{const key='music-library-backup-'+Date.now()+'-'+reason;localStorage.setItem(key,JSON.stringify({savedAt:new Date().toISOString(),reason,data:d}));const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('music-library-backup-'))keys.push(k)}keys.sort();while(keys.length>5)localStorage.removeItem(keys.shift());return true}catch(e){return false}}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{++playSeq;document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=b.dataset.t;cur=-1;
-if(tab=='s')rows=searchRows;else rows=favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||'',source:''}));
+if(tab=='s')rows=searchRows;else if(tab=='f')rows=favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||'',source:''}));else rows=playHistory();
 render();thFix();$('wrap').scrollTop=0});
 function chooseSync(name){return new Promise(res=>{let m=$('syncModal');$('syncTitle').textContent='同步'+name;$('syncPush').textContent='推送到'+name;$('syncPull').textContent='从'+name+'拉取';m.style.display='flex';
 let done=v=>{m.style.display='none';res(v)};
@@ -358,12 +367,12 @@ $('audio').ontimeupdate=e=>{let a=e.target;if(a.duration){$('seek').value=a.curr
 $('seek').oninput=e=>{let a=$('audio');if(a.duration)a.currentTime=e.target.value/100*a.duration};
 const audioEl=$('audio');
 audioEl.addEventListener('play',()=>{$('play').innerHTML=ICON.pause});
-audioEl.addEventListener('playing',()=>{$('play').innerHTML=ICON.pause});
+audioEl.addEventListener('playing',()=>{$('play').innerHTML=ICON.pause;if(cur>=0&&rows[cur])recordHistory(rows[cur])});
 audioEl.addEventListener('pause',()=>{$('play').innerHTML=ICON.play});
 audioEl.addEventListener('error',()=>{$('play').innerHTML=ICON.play});
 audioEl.addEventListener('ended',()=>{if(Date.now()-(window.__switchAt||0)<3000)return;if(mi==1)play(cur);else if(mi==2&&rows.length)play(Math.floor(Math.random()*rows.length));else if(cur+1<rows.length)play(cur+1);else $('play').innerHTML=ICON.play});
 render();
-function foldPos(){var pl=$('player');var show=pl&&pl.classList.contains('show');document.body.classList.toggle('playerOpen',!!show);$('fold').classList.toggle('open',!!show);$('fold').style.bottom=(show?pl.offsetHeight+8:12)+'px';var w=$('wrap');if(w)w.style.paddingBottom=((show?pl.offsetHeight:0)+64)+'px';var tb=document.querySelector('table');if(tb)tb.style.marginBottom=((show?pl.offsetHeight:0)+64)+'px'}
+function foldPos(){var pl=$('player');var show=pl&&pl.classList.contains('show');document.body.classList.toggle('playerOpen',!!show);$('fold').classList.toggle('open',!!show);$('fold').style.bottom=show?(pl.offsetHeight+8)+'px':'calc(12px + env(safe-area-inset-bottom))';var w=$('wrap');if(w)w.style.paddingBottom=((show?pl.offsetHeight:0)+64)+'px';var tb=document.querySelector('table');if(tb)tb.style.marginBottom=((show?pl.offsetHeight:0)+64)+'px'}
 function setPlayerOpen(show){var p=$('player');if(!p)return;p.classList.toggle('show',!!show);requestAnimationFrame(foldPos)}foldPos();addEventListener('resize',()=>requestAnimationFrame(foldPos));addEventListener('orientationchange',()=>setTimeout(foldPos,50));
 function thFix(){var t=document.querySelector('nav button.on');var ths=document.querySelectorAll('thead th');if(!t||ths.length<4)return;var isS=t.textContent.includes('搜索');document.body.classList.toggle('favTab',!isS);var cols=document.querySelectorAll('colgroup col');ths[0].textContent='歌曲';ths[1].textContent='歌手';ths[2].textContent='专辑';ths[3].textContent='音源';if(ths[4])ths[4].textContent=isS?'收藏':'';}thFix();document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){setTimeout(thFix,0);setTimeout(thFix,50)})});
 document.addEventListener('click',function audioUnlock(){var a=$('audio');if(a&&!a.src){a.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==';a.play().then(function(){a.pause();a.removeAttribute('src')}).catch(function(){})}document.removeEventListener('click',audioUnlock)},true);
