@@ -237,3 +237,5 @@ nav button{min-height:44px}
 #timeRow{text-align:right;color:#ccc;font-variant-numeric:tabular-nums;padding-right:1vw;line-height:1}
 
 #vol{background:linear-gradient(to right,#31c27c 0%,#31c27c var(--vol-p,100%),rgba(255,255,255,.32) var(--vol-p,100%),rgba(255,255,255,.32) 100%)}
+
+#timeRow{width:calc((100% - 2vw)*3.3/4.3);text-align:right;align-self:flex-start}
