@@ -26,7 +26,7 @@ localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d));if(tab=='f')r
 async function search(){
  let requestId=++searchSeq;++playSeq;let q=$('kw').value.trim();
  if(!q){rows=[];render();$('go').disabled=false;$('go').textContent='搜索';searchState='';toast('请输入搜索词');return}
- tab='s';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t=='s'));document.body.classList.remove('favTab');searchState='搜索中…';rows=[];render();$('go').disabled=true;$('go').textContent='搜索中';toast('搜索中');
+ tab='s';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t=='s'));document.body.classList.remove('favTab');searchState='搜索中…';rows=[];render();$('go').disabled=false;$('go').textContent='搜索';toast('搜索中');
  try{
   const jobs=[
    (async()=>{let j=await fetchJsonT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(q)+'&page=1&limit=500',8000);let lines=(j.message||'').split('\n').filter(x=>/^\d+\./.test(x));let a=lines.map(x=>{let m=x.replace(/^\d+\.\s*/,'').split('——');return{name:(m[0]||'').trim(),artist:(m[1]||'').trim(),album:'',source:'酷我'}});if(!a.length&&j.data)a=[{name:j.data.song,artist:j.data.singer,album:j.data.album||'',source:'酷我'}];return a})(),
