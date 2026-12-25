@@ -235,3 +235,5 @@ nav button{min-height:44px}
 #seek{background:linear-gradient(to right,#31c27c 0%,#31c27c var(--seek-p,0%),rgba(255,255,255,.32) var(--seek-p,0%),rgba(255,255,255,.32) 100%)}
 
 #timeRow{text-align:right;color:#ccc;font-variant-numeric:tabular-nums;padding-right:1vw;line-height:1}
+
+#vol{background:linear-gradient(to right,#31c27c 0%,#31c27c var(--vol-p,100%),rgba(255,255,255,.32) var(--vol-p,100%),rgba(255,255,255,.32) 100%)}
