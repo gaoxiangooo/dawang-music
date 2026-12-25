@@ -29,6 +29,19 @@ jobs:
 
           const html = fs.readFileSync('index.html', 'utf8');
           const library = JSON.parse(fs.readFileSync('playlists.json', 'utf8'));
+          const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+          const serviceWorker = fs.readFileSync('sw.js', 'utf8');
+
+          if (!manifest.name || !manifest.start_url || !manifest.icons?.length) {
+            throw new Error('Web app manifest is incomplete.');
+          }
+
+          if (!fs.existsSync('icon.svg') || !html.includes('rel="manifest"') ||
+              !html.includes("navigator.serviceWorker.register('./sw.js')")) {
+            throw new Error('PWA icon, manifest link, or service worker registration is missing.');
+          }
+
+          new vm.Script(serviceWorker, { filename: 'sw.js' });
 
           if (!/<title>\s*[^<]+\s*<\/title>/i.test(html)) {
             throw new Error('Page title must not be empty.');
