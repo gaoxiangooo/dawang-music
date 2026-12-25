@@ -263,3 +263,4 @@ thead th{position:sticky;top:0;background:#000;z-index:5}table.emptyHead thead t
 #timeRow{margin-top:1.2vh}
 #timeRow{margin-top:1.6vh}
 #player{height:11.5vh!important;padding-top:1.4vh!important}
+#player{height:10.5vh!important;padding-top:1vh!important;gap:.6vh!important}
