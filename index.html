@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon.svg"><title>大王的音乐站</title>
-<link rel="stylesheet" href="./styles.css?v=202612260056"></head><body><main>
+<link rel="stylesheet" href="./styles.css?v=202612260058"></head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="h">最近播放</button></nav>
 <div id="tools"><button id="syncNas">同步NAS</button><button id="syncGh">同步GitHub</button><button id="exp">导出收藏</button><button id="imp">导入收藏</button></div>
@@ -78,7 +78,7 @@ async function switchSource(){
  }
  toast('其他音源也无法播放');
 }
-async function setNow(r){var loss=/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||"");$("now").innerHTML=esc(r.name+" "+r.artist)+(r.quality?' <span class="qual '+(loss?"qualLossless":"qualNormal")+'">'+esc(r.quality)+"</span>":"")}
+async function setNow(r){$('pfav').style.color=isFav(r)?'#e5484d':'#fff';$('pfav').querySelector('svg').setAttribute('fill',isFav(r)?'currentColor':'none');$('pfav').querySelector('path').setAttribute('stroke','currentColor');$('pfav').querySelector('path').setAttribute('stroke-width','1.8');var loss=/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||"");$("now").innerHTML=esc(r.name+" "+r.artist)+(r.quality?' <span class="qual '+(loss?"qualLossless":"qualNormal")+'">'+esc(r.quality)+"</span>":"")}
 async function playFav(r,requestId){
  let jobs=await favCandidates(r);let a=$('audio');let started=false,pending=jobs.length,failed=0;
  let tryPlay=async c=>{
