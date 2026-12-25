@@ -33,7 +33,7 @@ jobs:
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 
-          if (!/<link\\b[^>]*rel=["']stylesheet["'][^>]*href=["']\\.\\/styles\\.css(?:\\?[^"']*)?["']/i.test(html)) {
+          if (!/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\.\/styles\.css(?:\?[^"']*)?["']/i.test(html)) {
             throw new Error('External stylesheet link is missing or invalid.');
           }
           if (css.includes('<style') || css.includes('</style>')) throw new Error('styles.css must contain CSS only.');
@@ -43,7 +43,7 @@ jobs:
             throw new Error('PWA icon, manifest link, or service worker registration is missing.');
           }
           new vm.Script(serviceWorker, { filename: 'sw.js' });
-          if (!/<title>\\s*[^<]+\\s*<\\/title>/i.test(html)) throw new Error('Page title must not be empty.');
+          if (!/<title>\s*[^<]+\s*<\/title>/i.test(html)) throw new Error('Page title must not be empty.');
 
           for (const key of ['favorites', 'playlists', 'deletedPlaylists', 'deletedFavorites']) {
             if (!Array.isArray(library[key])) throw new Error(`playlists.json field "${key}" must be an array.`);
@@ -80,10 +80,10 @@ jobs:
           if (!html.includes('env(safe-area-inset-bottom)')) throw new Error('Mobile safe-area support is missing.');
           if (html.includes('if(false)')) throw new Error('Dead disabled playback code remains.');
 
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
           if (!scripts.length) throw new Error('No inline script blocks found.');
           scripts.forEach((match, index) => new vm.Script(match[1], { filename: `index.html:inline-script-${index + 1}` }));
-          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
           if (duplicates.length) throw new Error(`Duplicate HTML id(s): ${duplicates.join(', ')}`);
 
