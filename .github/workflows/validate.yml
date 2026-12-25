@@ -31,7 +31,7 @@ jobs:
           const css = fs.readFileSync('styles.css', 'utf8');
           const library = JSON.parse(fs.readFileSync('playlists.json', 'utf8'));
 
-          if (!/<link\\b[^>]*rel=["']stylesheet["'][^>]*href=["']\\.\\/styles\\.css(?:\\?[^"']*)?["']/i.test(html)) {
+          if (!/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\.\/styles\.css(?:\?[^"']*)?["']/i.test(html)) {
             throw new Error('External stylesheet link is missing or invalid.');
           }
 
