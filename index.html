@@ -128,7 +128,7 @@ async function syncNasToSMB(){
  if(!window.showSaveFilePicker){toast('当前浏览器不支持保存位置选择，请使用最新版Chrome或Edge');return}
  try{
   const d=lib();
-  const out={...d,version:Math.max(1,Number(d.version)||1),savedAt:new Date().toISOString(),favorites:favs(),deletedFavorites:Array.isArray(d.deletedFavorites)?d.deletedFavorites:[]};
+  const out={...d,version:Math.max(1,Number(d.version)||1),savedAt:new Date().toISOString(),favorites:favs().map(x=>({name:x.name||x.title||x.song||'',artist:x.artist||x.singer||'',album:x.album||''})),deletedFavorites:Array.isArray(d.deletedFavorites)?d.deletedFavorites:[]};
   const handle=await window.showSaveFilePicker({suggestedName:'playlists.json',types:[{description:'JSON同步文件',accept:{'application/json':['.json']}}]});
   const writable=await handle.createWritable();
   await writable.write(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
