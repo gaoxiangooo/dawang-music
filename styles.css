@@ -261,3 +261,4 @@ table.emptyHead thead{visibility:hidden}
 nav button,.tools button,#go,#kw{height:4.6vmin!important;min-height:36px}
 thead th{position:sticky;top:0;background:#000;z-index:5}table.emptyHead thead th{position:static}
 #timeRow{margin-top:1.2vh}
+#timeRow{margin-top:1.6vh}
