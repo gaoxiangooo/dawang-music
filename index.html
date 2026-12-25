@@ -22,7 +22,7 @@ document.querySelectorAll('td.heart').forEach(td=>td.onclick=e=>{e.stopPropagati
 function toggleFav(r){if(!r)return;let d;try{d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){d={}}d.favorites=d.favorites||[];
 let i=d.favorites.findIndex(x=>(x.name||x.title||x.song)==r.name&&(x.artist||x.singer||'')==r.artist);
 if(i>=0){d.favorites.splice(i,1);toast('已取消收藏')}else{d.favorites.push({name:r.name,artist:r.artist,album:r.album||''});toast('已收藏')}
-localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d));if(tab=='f')rows=favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||'',source:''}));render()}
+localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d));if(cur>=0&&rows[cur]){let p=$('pfav'),on=isFav(rows[cur]),svg=p.querySelector('svg'),path=svg&&svg.querySelector('path');p.style.color=on?'#e5484d':'#fff';if(svg)svg.setAttribute('fill',on?'currentColor':'none');if(path){path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.8')}}if(tab=='f')rows=favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||'',source:''}));render()}
 async function search(){
  let requestId=++searchSeq;++playSeq;let q=$('kw').value.trim();
  if(!q){rows=[];render();$('go').disabled=false;$('go').textContent='搜索';searchState='';toast('请输入搜索词');return}
