@@ -28,7 +28,21 @@ jobs:
           const vm = require('node:vm');
 
           const html = fs.readFileSync('index.html', 'utf8');
+          const css = fs.readFileSync('styles.css', 'utf8');
           const library = JSON.parse(fs.readFileSync('playlists.json', 'utf8'));
+
+          if (!html.includes('<link rel="stylesheet" href="./styles.css">')) {
+            throw new Error('External stylesheet link is missing.');
+          }
+
+          if (css.includes('<style') || css.includes('</style>')) {
+            throw new Error('styles.css must contain CSS only.');
+          }
+
+          const cssBalance = (css.match(/{/g) || []).length - (css.match(/}/g) || []).length;
+          if (cssBalance !== 0) {
+            throw new Error('styles.css has unbalanced braces.');
+          }
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 
@@ -99,11 +113,11 @@ jobs:
           }
 
           if (!html.includes('data-t="h"') ||
-              !html.includes('grid-template-columns:repeat(3,minmax(0,1fr))')) {
+              !css.includes('grid-template-columns:repeat(3,minmax(0,1fr))')) {
             throw new Error('Recent-played tab layout is missing.');
           }
 
-          if (!html.includes('env(safe-area-inset-bottom)') || !html.includes('100dvh')) {
+          if (!css.includes('env(safe-area-inset-bottom)') || !css.includes('100dvh')) {
             throw new Error('Mobile viewport safe-area support is missing.');
           }
 
