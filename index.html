@@ -95,13 +95,13 @@ async function playFav(r,requestId){
   let check=()=>{if(pending<=0)resolve()};
   jobs.forEach(job=>{job.then(async c=>{
     if(requestId!==playSeq){pending--;check();return}
-    if(!started){started=true;let ok=await tryPlay(c);if(!ok)started=false;else if(c.flac){pending--;check();return}}
+    if(!started&&c.source=='酷我'&&pending>1){window._kuwoHold=c;pending--;check();return}if(!started){started=true;let ok=await tryPlay(c);if(!ok)started=false;else if(c.flac){pending--;check();return}}
     else if(c.flac&&r.quality!=='FLAC'){await tryPlay(c)}
     pending--;check();
    }).catch(()=>{failed++;pending--;check()})});
   check();
  });
- if(requestId===playSeq&&!started)toast('没有可用的播放地址，请稍后重试');
+ if(requestId===playSeq&&!started&&window._kuwoHold){let c=window._kuwoHold;window._kuwoHold=null;await tryPlay(c);started=true}if(requestId===playSeq&&!started)toast('没有可用的播放地址，请稍后重试');
 }
 
 async function play(i){let requestId=++playSeq;let r=rows[i];if(!r){toast('没有可播放的歌曲');return}cur=i;r.quality='';render();setPlayerOpen(true);$('now').textContent=r.name+' '+r.artist;;fetch('https://itunes.apple.com/search?term='+encodeURIComponent(r.name+' '+r.artist)+'&media=music&limit=1').then(x=>x.json()).then(j=>{if(requestId!==playSeq)return;let a=j.results&&j.results[0]&&j.results[0].artworkUrl100;if(a)$('cover').src=a.replace('100x100','300x300')}).catch(()=>{});
