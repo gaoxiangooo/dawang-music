@@ -239,3 +239,5 @@ nav button{min-height:44px}
 #vol{background:linear-gradient(to right,#31c27c 0%,#31c27c var(--vol-p,100%),rgba(255,255,255,.32) var(--vol-p,100%),rgba(255,255,255,.32) 100%)}
 
 #timeRow{width:calc((100% - 2vw)*3.3/4.3);text-align:right;align-self:flex-start}
+
+#toast{bottom:calc(13.2vh + 5vh)!important;z-index:1000!important}
