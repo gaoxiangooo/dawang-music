@@ -81,6 +81,19 @@ jobs:
             throw new Error('Playlist deletion marker preservation is missing.');
           }
 
+          if (!html.includes("dawang-music-history-v1") || !html.includes('h.slice(0,50)')) {
+            throw new Error('Bounded local playback history is missing.');
+          }
+
+          if (!html.includes('data-t="h"') ||
+              !html.includes('grid-template-columns:repeat(3,minmax(0,1fr))')) {
+            throw new Error('Recent-played tab layout is missing.');
+          }
+
+          if (!html.includes('env(safe-area-inset-bottom)') || !html.includes('100dvh')) {
+            throw new Error('Mobile viewport safe-area support is missing.');
+          }
+
           if (html.includes('if(false)')) {
             throw new Error('Dead disabled playback code remains.');
           }
