@@ -228,4 +228,38 @@ td:first-child .cell{gap:clamp(4px,.6vw,10px)}
  tbody tr{min-height:30px}
 }
 </style>
+
+<style id="mobile-layout-refinement">
+@media(max-width:760px){
+  main{gap:5px!important;padding-left:8px!important;padding-right:8px!important}
+  header{display:flex!important;gap:5px!important}
+  #kw,#go{height:36px!important;min-height:36px!important;padding:5px 9px!important;font-size:14px!important}
+  #go{flex:0 0 70px!important}
+  nav{gap:5px!important}
+  nav button{height:36px!important;min-height:36px!important;padding:5px 3px!important;font-size:13px!important;line-height:1.15!important}
+  #tools{gap:5px!important}
+  #tools button{height:34px!important;min-height:34px!important;padding:5px 3px!important;font-size:12px!important;line-height:1.1!important;white-space:nowrap!important}
+  #wrap{overflow-x:hidden!important;overflow-y:auto!important;min-width:0!important}
+  #wrap table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-spacing:0!important}
+  #wrap colgroup col:nth-child(1){width:36%!important}
+  #wrap colgroup col:nth-child(2){width:22%!important}
+  #wrap colgroup col:nth-child(3){width:20%!important}
+  #wrap colgroup col:nth-child(4){width:12%!important}
+  #wrap colgroup col:nth-child(5){width:10%!important}
+  #wrap th,#wrap td{min-width:0!important;max-width:0;overflow:hidden!important;text-overflow:ellipsis!important}
+  #wrap td:first-child .cell{display:flex!important;min-width:0!important;overflow:hidden!important}
+  #wrap td:first-child .nm{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:anywhere!important}
+  #wrap td:nth-child(2),#wrap td:nth-child(3){white-space:nowrap!important}
+}
+@media(max-width:380px){
+  #kw,#go{height:34px!important;min-height:34px!important}
+  nav button{height:34px!important;min-height:34px!important;font-size:12px!important}
+  #tools button{font-size:11px!important}
+  #wrap colgroup col:nth-child(1){width:38%!important}
+  #wrap colgroup col:nth-child(2){width:22%!important}
+  #wrap colgroup col:nth-child(3){width:19%!important}
+  #wrap colgroup col:nth-child(4){width:12%!important}
+  #wrap colgroup col:nth-child(5){width:9%!important}
+}
+</style>
 </body></html>
