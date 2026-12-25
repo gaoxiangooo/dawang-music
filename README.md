@@ -28,6 +28,10 @@
 - 提供 Web App Manifest、SVG 图标和 Service Worker，可在支持的 HTTPS 静态托管环境安装，并缓存页面外壳供离线打开。离线状态下音乐搜索、播放地址获取和音频播放仍需要网络；本功能不缓存音频文件。
 - CI 只检查静态约束和脚本语法，不代替实际音源播放测试或 iOS 主屏幕安装验证。
 
+## 项目结构
+
+- 页面结构与交互逻辑位于 `index.html`，样式独立维护在 `styles.css`；PWA 文件为 `manifest.webmanifest`、`sw.js` 和 `icon.svg`。
+
 ## 开发检查
 
 GitHub Actions 会检查内联 JavaScript 语法、静态 HTML ID、关键播放器/搜索约束，以及同步数据 JSON 的基本结构。CI 通过只表示这些自动化检查通过，不等于已完成真实音源、移动端 Safari 或后台播放的端到端测试。
