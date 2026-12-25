@@ -136,9 +136,9 @@ $('exp').onclick=()=>{let b=new Blob([JSON.stringify(favs(),null,2)],{type:'appl
 $('imp').onclick=()=>{let f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{let arr=JSON.parse(await f.files[0].text());if(!Array.isArray(arr))throw 0;let d;try{d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){d={}}d.favorites=arr;localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d));toast('已导入'+arr.length+'首')}catch(e){toast('导入失败，文件不对')}};f.click()};
 $('fold').onclick=()=>setPlayerOpen(!$('player').classList.contains('show'));
 function fmtTime(v){if(!isFinite(v)||v<0)v=0;let m=Math.floor(v/60),sec=Math.floor(v%60);return m+':'+String(sec).padStart(2,'0')}
-$('audio').ontimeupdate=e=>{let a=e.target;$('curTime').textContent=fmtTime(a.currentTime);if(a.duration){$('seek').value=a.currentTime/a.duration*100;$('durTime').textContent=fmtTime(a.duration)}};
+$('audio').ontimeupdate=e=>{let a=e.target;$('curTime').textContent=fmtTime(a.currentTime);if(a.duration){let p=a.currentTime/a.duration*100;$('seek').value=p;$('seek').style.setProperty('--seek-p',p+'%');$('durTime').textContent=fmtTime(a.duration)}};
 $('audio').onloadedmetadata=e=>{$('durTime').textContent=fmtTime(e.target.duration)};
-$('seek').oninput=e=>{let a=$('audio');if(a.duration)a.currentTime=e.target.value/100*a.duration};
+$('seek').oninput=e=>{let a=$('audio');e.target.style.setProperty('--seek-p',e.target.value+'%');$('curTime').textContent=fmtTime(e.target.value/100*(a.duration||0));if(a.duration)a.currentTime=e.target.value/100*a.duration};
 const audioEl=$('audio');
 audioEl.addEventListener('play',()=>{$('play').innerHTML=ICON.pause});
 audioEl.addEventListener('playing',()=>{$('play').innerHTML=ICON.pause;if(cur>=0&&rows[cur])recordHistory(rows[cur])});
