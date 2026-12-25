@@ -16,8 +16,8 @@ function recordHistory(r){if(!r||!r.name)return;try{let h=playHistory();h=h.filt
 const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let searchSeq=0,playSeq=0,tab='s',searchRows=[],searchState='';
 function isFav(r){return favs().some(x=>(x.name||x.title||x.song)==r.name&&(x.artist||x.singer||'')==r.artist)}
-function render(){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==tab));document.body.classList.toggle('favTab',tab=='f');let th4=document.querySelector('thead th:nth-child(4)'),th5=document.querySelector('thead th:nth-child(5)');if(th4)th4.textContent='音源';if(th5)th5.textContent=tab=='s'?'收藏':'';let a=rows;let emptyText=tab=='f'?'暂无收藏，搜索后点♡收藏':tab=='h'?'暂无播放记录':(searchState||'暂无歌曲，输入歌名搜索');$('list').innerHTML=a.length?a.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'cur':''}"><td title="${esc(r.name)}"><span class="cell"><span class="idx">${i+1}</span><span class="nm">${esc(r.name)}</span></span></td><td title="${esc(r.artist)}">${esc(r.artist)}</td><td title="${esc(r.album||'—')}">${esc(r.album||'—')}</td><td>${r.source?'<span class="src src-'+esc(r.source)+'">'+esc(r.source)+'</span>':''}</td>${tab=='s'?'<td class="heart '+(isFav(r)?'on':'')+'" data-h="'+i+'" title="收藏">'+(isFav(r)?'♥':'♡')+'</td>':'<td></td>'}</tr>`).join(''):'<tr><td class="empty" colspan="5">'+emptyText+'</td></tr>';
-document.querySelectorAll('#list tr[data-i]').forEach(tr=>tr.onclick=()=>play(+tr.dataset.i));
+function render(){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==tab));document.body.classList.toggle('favTab',tab=='f');let th4=document.querySelector('thead th:nth-child(4)'),th5=document.querySelector('thead th:nth-child(5)');if(th4)th4.textContent='音源';if(th5)th5.textContent=tab=='s'?'收藏':'';let a=rows;let emptyText=tab=='f'?'暂无收藏，搜索后点♡收藏':tab=='h'?'暂无播放记录':(searchState||'暂无歌曲，输入歌名搜索');$('list').innerHTML=a.length?a.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'cur':''}"><td title="${esc(r.name)}"><span class="cell"><span class="idx">${i+1}</span><span class="nm">${esc(r.name)}</span></span></td><td title="${esc(r.artist)}">${esc(r.artist)}</td><td title="${esc(r.album||'—')}">${esc(r.album||'—')}</td><td>${r.source?'<span class="src src-'+esc(r.source)+'"'+(tab=='f'&&i==cur?' data-switch="1" title="点击更换音源" style="cursor:pointer"':'')+'>'+esc(r.source)+'</span>':''}</td>${tab=='s'?'<td class="heart '+(isFav(r)?'on':'')+'" data-h="'+i+'" title="收藏">'+(isFav(r)?'♥':'♡')+'</td>':'<td></td>'}</tr>`).join(''):'<tr><td class="empty" colspan="5">'+emptyText+'</td></tr>';
+document.querySelectorAll('#list tr[data-i]').forEach(tr=>tr.onclick=e=>{if(e.target.closest('[data-switch]')){e.stopPropagation();switchSource();return}play(+tr.dataset.i)});
 document.querySelectorAll('td.heart').forEach(td=>td.onclick=e=>{e.stopPropagation();toggleFav(rows[+td.dataset.h])})}
 function toggleFav(r){if(!r)return;let d;try{d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){d={}}d.favorites=d.favorites||[];
 let i=d.favorites.findIndex(x=>(x.name||x.title||x.song)==r.name&&(x.artist||x.singer||'')==r.artist);
@@ -60,6 +60,23 @@ async function favCandidates(r){
   (async()=>{let tok='f84ao9lMF_q7husBWRfgUw';let j=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(r.name)+'&token='+tok+'&br=4');let songs=(j.data&&j.data.songs)||[];let idx=songs.findIndex(x=>sameSong(x['歌曲名称'],x['歌手'],r));if(idx<0)throw 0;if(!songs.length)throw 0;let jj=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(r.name)+'&n='+(idx+1)+'&token='+tok+'&br=4');let pl=jj.data&&jj.data['播放链接'];let u=typeof pl=='string'?pl:(pl&&Object.values(pl)[0]);if(!u)throw 0;return{source:'JOOX',url:u.replace('http://','https://'),flac:!!(pl&&Object.keys(pl)[0]&&Object.keys(pl)[0].includes('无损'))}})()
  ];
  return jobs;
+}
+async function switchSource(){
+ let r=rows[cur];if(!r||tab!='f')return;let requestId=++playSeq;let a=$('audio');let pos=a.currentTime||0;let curSrc=r.source;
+ toast('正在更换音源…');
+ let jobs=await favCandidates(r);let settled=await Promise.allSettled(jobs);if(requestId!==playSeq)return;
+ let cands=settled.filter(x=>x.status==='fulfilled').map(x=>x.value);
+ let order=['酷我','落月','QQ','JOOX'];let start=order.indexOf(curSrc);
+ let sorted=cands.sort((x,y)=>((order.indexOf(x.source)-start+4)%4)-((order.indexOf(y.source)-start+4)%4)).filter(c=>c.source!==curSrc);
+ if(!sorted.length){toast('没有其他可用音源');return}
+ for(let c of sorted){
+  try{a.pause();a.src=c.url;a.load();if(c.picture)$('cover').src=c.picture;if(pos>0)a.currentTime=pos;await a.play();
+   if(requestId!==playSeq){a.pause();return}
+   if(pos>0&&Math.abs(a.currentTime-pos)>2)a.currentTime=pos;
+   r.source=c.source;r.quality=c.flac?'FLAC':'';$('now').textContent=r.name+' '+r.artist+(c.flac?' FLAC':'');$('play').innerHTML=ICON.pause;render();toast('已切换到'+c.source);return;
+  }catch(e){}
+ }
+ toast('其他音源也无法播放');
 }
 async function playFav(r,requestId){
  let jobs=await favCandidates(r);let a=$('audio');let started=false,pending=jobs.length,failed=0;
