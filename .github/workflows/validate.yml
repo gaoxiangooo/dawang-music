@@ -73,6 +73,14 @@ jobs:
             throw new Error('Session-scoped GitHub token storage is missing.');
           }
 
+          if (!html.includes("backupLocalLibrary('github-push-remote',remote)")) {
+            throw new Error('Remote library snapshot before GitHub push is missing.');
+          }
+
+          if (!html.includes('Array.isArray(d.deletedPlaylists)&&d.deletedPlaylists.length')) {
+            throw new Error('Playlist deletion marker preservation is missing.');
+          }
+
           if (html.includes('if(false)')) {
             throw new Error('Dead disabled playback code remains.');
           }
