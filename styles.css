@@ -278,3 +278,7 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 #go{background:linear-gradient(135deg,#31c27c 0%,#24a968 100%)!important;color:#ffffff!important;border:1px solid rgba(121,199,155,.85)!important;box-shadow:0 0 14px rgba(49,194,124,.22)!important;font-weight:600!important}
 #go:hover{background:linear-gradient(135deg,#43d891 0%,#2fbd79 100%)!important;box-shadow:0 0 18px rgba(49,194,124,.34)!important}
 #go:active{transform:scale(.98)}
+
+/* NAS sync dialog: two actions only */
+#syncBox.nasMode{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#syncBox button[hidden]{display:none!important}
