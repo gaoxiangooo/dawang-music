@@ -113,11 +113,11 @@ jobs:
           }
 
           if (!html.includes('data-t="h"') ||
-              !html.includes('grid-template-columns:repeat(3,minmax(0,1fr))')) {
+              !css.includes('grid-template-columns:repeat(3,minmax(0,1fr))')) {
             throw new Error('Recent-played tab layout is missing.');
           }
 
-          if (!html.includes('env(safe-area-inset-bottom)') || !html.includes('100dvh')) {
+          if (!css.includes('env(safe-area-inset-bottom)') || !css.includes('100dvh')) {
             throw new Error('Mobile viewport safe-area support is missing.');
           }
 
