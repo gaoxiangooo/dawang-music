@@ -28,6 +28,30 @@ jobs:
           const vm = require('node:vm');
 
           const html = fs.readFileSync('index.html', 'utf8');
+          const library = JSON.parse(fs.readFileSync('playlists.json', 'utf8'));
+
+          if (!/<title>\s*[^<]+\s*<\/title>/i.test(html)) {
+            throw new Error('Page title must not be empty.');
+          }
+
+          for (const key of ['favorites', 'playlists', 'deletedPlaylists', 'deletedFavorites']) {
+            if (!Array.isArray(library[key])) {
+              throw new Error(`playlists.json field "${key}" must be an array.`);
+            }
+          }
+
+          if (html.includes('delete d.playlists')) {
+            throw new Error('A sync path still deletes local playlists.');
+          }
+
+          if (!html.includes('backupLocalLibrary(')) {
+            throw new Error('Local library backup before sync is missing.');
+          }
+
+          if (!html.includes('AbortSignal.timeout(10000)')) {
+            throw new Error('GitHub sync requests must have a timeout.');
+          }
+
           const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
 
           if (scripts.length === 0) {
