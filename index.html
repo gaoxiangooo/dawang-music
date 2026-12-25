@@ -243,7 +243,7 @@ let rows=[],page=0,cur=-1;const $=id=>document.getElementById(id);
 function toast(t){let e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3000)}
 function favs(){try{let d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}');return d.favorites||[]}catch(e){return[]}}
 function playHistory(){try{let h=JSON.parse(localStorage.getItem('dawang-music-history-v1')||'[]');return Array.isArray(h)?h:[]}catch(e){return[]}}
-function recordHistory(r){if(!r||!r.name)return;try{let h=playHistory();h=h.filter(x=>!(x.name==r.name&&x.artist==r.artist));h.unshift({name:r.name,artist:r.artist||'',album:r.album||'',source:r.source||'',playedAt:new Date().toISOString()});localStorage.setItem('dawang-music-history-v1',JSON.stringify(h.slice(0,50)));if(tab=='h'){rows=playHistory();render()}}catch(e){}}
+function recordHistory(r){if(!r||!r.name)return;try{let h=playHistory();h=h.filter(x=>!(x.name==r.name&&x.artist==r.artist));h.unshift({name:r.name,artist:r.artist||'',album:r.album||'',source:r.source||'',playedAt:new Date().toISOString()});localStorage.setItem('dawang-music-history-v1',JSON.stringify(h.slice(0,50)));if(tab=='h'){rows=playHistory();cur=rows.findIndex(x=>x.name==r.name&&x.artist===(r.artist||''));render()}}catch(e){}}
 const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let searchSeq=0,playSeq=0,tab='s',searchRows=[],searchState='';
 function isFav(r){return favs().some(x=>(x.name||x.title||x.song)==r.name&&(x.artist||x.singer||'')==r.artist)}
