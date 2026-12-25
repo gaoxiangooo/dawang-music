@@ -60,18 +60,28 @@ async function favCandidates(r){
  return jobs;
 }
 async function playFav(r,requestId){
- let jobs=await favCandidates(r);let settled=await Promise.allSettled(jobs);if(requestId!==playSeq)return;
- let candidates=settled.filter(x=>x.status==='fulfilled').map(x=>x.value).sort((a,b)=>Number(!!b.flac)-Number(!!a.flac));
- let a=$('audio'),lastError=null;
- for(let c of candidates){
-  if(requestId!==playSeq)return;
-  try{
-   a.pause();a.src=c.url;a.load();if(c.picture)$('cover').src=c.picture;
-   await a.play();if(requestId!==playSeq){a.pause();return}
-   r.source=c.source;r.quality=c.flac?'FLAC':'';$('now').textContent=r.name+' '+r.artist+(c.flac?' FLAC':'');$('play').innerHTML=ICON.pause;render();return;
-  }catch(e){lastError=e;try{a.pause();a.removeAttribute('src');a.load()}catch(_){}}
- }
- if(requestId===playSeq)toast(candidates.length?'备用音源也无法播放，请稍后重试':'没有可用的播放地址'+(lastError?'（音源请求失败）':''));
+ let jobs=await favCandidates(r);let a=$('audio');let started=false,pending=jobs.length,failed=0;
+ let tryPlay=async c=>{
+  if(requestId!==playSeq)return false;
+  let pos=started?a.currentTime:0,wasPlaying=started&&!a.paused;
+  try{a.pause();a.src=c.url;a.load();if(c.picture)$('cover').src=c.picture;
+   if(pos>0)a.currentTime=pos;
+   await a.play();if(requestId!==playSeq){a.pause();return false}
+   if(pos>0&&Math.abs(a.currentTime-pos)>2)a.currentTime=pos;
+   r.source=c.source;r.quality=c.flac?'FLAC':'';$('now').textContent=r.name+' '+r.artist+(c.flac?' FLAC':'');$('play').innerHTML=ICON.pause;render();return true;
+  }catch(e){return false}
+ };
+ await new Promise(resolve=>{
+  let check=()=>{if(pending<=0)resolve()};
+  jobs.forEach(job=>{job.then(async c=>{
+    if(requestId!==playSeq){pending--;check();return}
+    if(!started){started=true;let ok=await tryPlay(c);if(!ok)started=false;else if(c.flac){pending--;check();return}}
+    else if(c.flac&&r.quality!=='FLAC'){await tryPlay(c)}
+    pending--;check();
+   }).catch(()=>{failed++;pending--;check()})});
+  check();
+ });
+ if(requestId===playSeq&&!started)toast('没有可用的播放地址，请稍后重试');
 }
 
 async function play(i){let requestId=++playSeq;let r=rows[i];if(!r){toast('没有可播放的歌曲');return}cur=i;render();setPlayerOpen(true);$('now').textContent=r.name+' '+r.artist;;fetch('https://itunes.apple.com/search?term='+encodeURIComponent(r.name+' '+r.artist)+'&media=music&limit=1').then(x=>x.json()).then(j=>{if(requestId!==playSeq)return;let a=j.results&&j.results[0]&&j.results[0].artworkUrl100;if(a)$('cover').src=a.replace('100x100','300x300')}).catch(()=>{});
