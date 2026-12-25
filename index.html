@@ -80,7 +80,7 @@ async function switchSource(){
 }
 async function setNow(r){$('pfav').style.color=isFav(r)?'#e5484d':'#fff';$('pfav').querySelector('svg').setAttribute('fill',isFav(r)?'currentColor':'none');$('pfav').querySelector('path').setAttribute('stroke','currentColor');$('pfav').querySelector('path').setAttribute('stroke-width','1.8');var loss=/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||"");$("now").innerHTML=esc(r.name+" "+r.artist)+(r.quality?' <span class="qual '+(loss?"qualLossless":"qualNormal")+'">'+esc(r.quality)+"</span>":"")}
 async function playFav(r,requestId){
- let jobs=await favCandidates(r);let a=$('audio');let started=false,pending=jobs.length,failed=0;
+ let jobs=await favCandidates(r);let a=$('audio');let started=false,pending=jobs.length,failed=0,kuwoHold=null;
  let tryPlay=async c=>{
   if(requestId!==playSeq)return false;
   let pos=started?a.currentTime:0,wasPlaying=started&&!a.paused;
@@ -95,13 +95,13 @@ async function playFav(r,requestId){
   let check=()=>{if(pending<=0)resolve()};
   jobs.forEach(job=>{job.then(async c=>{
     if(requestId!==playSeq){pending--;check();return}
-    if(!started&&c.source=='酷我'&&pending>1){window._kuwoHold=c;pending--;check();return}if(!started){started=true;let ok=await tryPlay(c);if(!ok)started=false;else if(c.flac){pending--;check();return}}
+    if(!started&&c.source=='酷我'&&pending>1){kuwoHold=c;pending--;check();return}if(!started){started=true;let ok=await tryPlay(c);if(!ok)started=false;else if(c.flac){pending--;check();return}}
     else if(c.flac&&r.quality!=='FLAC'){await tryPlay(c)}
     pending--;check();
    }).catch(()=>{failed++;pending--;check()})});
   check();
  });
- if(requestId===playSeq&&!started&&window._kuwoHold){let c=window._kuwoHold;window._kuwoHold=null;await tryPlay(c);started=true}if(requestId===playSeq&&!started)toast('没有可用的播放地址，请稍后重试');
+ if(requestId===playSeq&&!started&&kuwoHold){started=await tryPlay(kuwoHold)}if(requestId===playSeq&&!started)toast('没有可用的播放地址，请稍后重试');
 }
 
 async function play(i){let requestId=++playSeq;let r=rows[i];if(!r){toast('没有可播放的歌曲');return}cur=i;r.quality='';setNow(r);render();setPlayerOpen(true);$('now').textContent=r.name+' '+r.artist;;fetch('https://itunes.apple.com/search?term='+encodeURIComponent(r.name+' '+r.artist)+'&media=music&limit=1').then(x=>x.json()).then(j=>{if(requestId!==playSeq)return;let a=j.results&&j.results[0]&&j.results[0].artworkUrl100;if(a)$('cover').src=a.replace('100x100','300x300')}).catch(()=>{});
@@ -109,7 +109,7 @@ try{if(tab=='f'||tab=='h'){await playFav(r,requestId);return}
 if(r.joox){let jj=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(r.kw)+'&n='+r.joox+'&token=f84ao9lMF_q7husBWRfgUw&br=4',8000);if(requestId!==playSeq)return;let pl=jj.data&&jj.data['播放链接'];r.quality=pl&&Object.keys(pl)[0]?Object.keys(pl)[0]:'';if(r.quality)setNow(r);let u=typeof pl=='string'?pl:(pl&&Object.values(pl)[0]);if(u){let a=$('audio');a.src=u.replace('http://','https://');await a.play();if(requestId!==playSeq)return;$('play').innerHTML=ICON.pause;return}throw new Error('JOOX无播放链接')}if(r.mid){let lj=await fetchJsonT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(r.mid),8000);if(requestId!==playSeq)return;let u=lj.data&&lj.data.url;r.quality=(lj.data&&lj.data.kbps)?(parseInt(lj.data.kbps)>320?'FLAC':lj.data.kbps+'k'):'';if(r.quality)setNow(r);if(u){let a=$('audio');a.src=u.replace('http://','https://');await a.play();if(requestId!==playSeq)return;$('play').innerHTML=ICON.pause;return}throw new Error('落月无播放链接')}if(r.url){if(r.picture)$('cover').src=r.picture;$('audio').src=r.url;await $('audio').play();if(requestId!==playSeq)return;$('play').innerHTML=ICON.pause;return}if(r.qqmid){let dj=await fetchJsonT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(r.kw||r.name)+'&type=json&mid='+encodeURIComponent(r.qqmid),4000);if(requestId!==playSeq)return;let u=dj.song_play_url_sq||dj.song_play_url_pq||dj.song_play_url_hq||dj.song_play_url_standard||dj.song_play_url;r.quality=(dj.song_play_url_sq||dj.song_play_url_pq)?'FLAC':'';if(r.quality)setNow(r);if(dj.album_pic)$('cover').src=dj.album_pic;if(u){$('audio').src=u;await $('audio').play();if(requestId!==playSeq)return;$('play').innerHTML=ICON.pause;return}throw new Error('QQ无播放链接')}let j=await fetchJsonT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(r.name+' '+r.artist)+'&n=1',8000);if(requestId!==playSeq)return;let url=j.data&&j.data.url;r.quality=url&&url.match(/bitrate\$(\d+)/)?url.match(/bitrate\$(\d+)/)[1]+'k':'';if(r.quality)setNow(r);if(j.data&&j.data.picture)$('cover').src=j.data.picture;if(url){$('audio').src=url.replace('http://','https://');await $('audio').play();if(requestId!==playSeq)return;$('play').innerHTML=ICON.pause;}else throw new Error('酷我无播放链接')}catch(e){if(requestId!==playSeq)return;toast('该音源无法播放')}}
 $('go').onclick=search;$('kw').onkeydown=e=>{if(e.key=='Enter')search()};
 $('play').onclick=()=>{let a=$('audio');if(!a.src){rows.length?play(Math.max(0,cur)):toast('没有可播放的歌曲');return}if(a.paused){a.play().catch(()=>toast('播放失败，请尝试下一首'))}else a.pause()};
-$('prevSong').onclick=()=>play(Math.max(0,cur-1));$('nextSong').onclick=()=>play(Math.min(rows.length-1,cur+1));
+$('prevSong').onclick=()=>{if(!rows.length){toast('列表为空');return}if(cur>0)play(cur-1);else toast('已是第一首')};$('nextSong').onclick=()=>{if(!rows.length){toast('列表为空');return}if(cur>=0&&cur<rows.length-1)play(cur+1);else toast('已到列表末尾')};
 let modes=['顺序','循环','随机'],mi=0;let modeIcons=[ICON.order,ICON.loop,ICON.rand];$('mode').onclick=()=>{mi=(mi+1)%3;$('mode').innerHTML=modeIcons[mi];toast(modes[mi]+'播放')};
 $('pfav').onclick=()=>cur>=0?toggleFav(rows[cur]):toast('先选一首歌');
 $('pdown').onclick=()=>{let a=$('audio');if(!a.src){toast('先播放一首歌再下载');return}let l=document.createElement('a');l.href=a.src;l.download=(rows[cur]?rows[cur].name:'music');l.click()};
