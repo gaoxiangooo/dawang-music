@@ -78,7 +78,7 @@ async function switchSource(){
  }
  toast('其他音源也无法播放');
 }
-async function setNow(r){$('now').innerHTML=esc(r.name+' '+r.artist)+(r.quality?' <span class="qual">'+esc(r.quality)+'</span>':'')}
+async function setNow(r){var loss=/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||"");$("now").innerHTML=esc(r.name+" "+r.artist)+(r.quality?' <span class="qual '+(loss?"qualLossless":"qualNormal")+'">'+esc(r.quality)+"</span>":"")}
 async function playFav(r,requestId){
  let jobs=await favCandidates(r);let a=$('audio');let started=false,pending=jobs.length,failed=0;
  let tryPlay=async c=>{
