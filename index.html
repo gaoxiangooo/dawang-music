@@ -132,7 +132,7 @@ let nf=j.favorites.map(x=>({...x,name:x.title||x.name,artist:x.artist,album:x.al
 if(!confirm('文件里有收藏'+nf.length+'首'+'，确定覆盖本机对应数据吗？')){toast('已取消拉取');return}
 let d=lib();if(!backupLocalLibrary('nas-pull',d)){toast('本地备份失败，已取消拉取');return}d.favorites=nf;if(Array.isArray(j.playlists))d.playlists=j.playlists;if(Array.isArray(j.deletedPlaylists))d.deletedPlaylists=j.deletedPlaylists;if(Array.isArray(j.deletedFavorites))d.deletedFavorites=j.deletedFavorites;saveLib(d);
 if(tab=='f'){rows=favs().map(x=>({name:x.name,artist:x.artist,album:x.album||'',source:''}));render()}
-toast('已取消收藏'+nf.length+'首')}catch(e){toast('文件读不了，本机收藏未改动')}};
+toast('已同步收藏'+nf.length+'首')}catch(e){toast('文件读不了，本机收藏未改动')}};
 inp.click();toast('请选择NAS的SMB共享文件夹里的playlists.json')};
 async function ghPull(){toast('正在从GitHub拉取');try{let r=await fetch('https://raw.githubusercontent.com/gaoxiangooo/dawang-music/main/playlists.json?t='+Date.now(),{signal:AbortSignal.timeout(10000)});if(!r.ok)throw new Error('HTTP '+r.status);let j=await r.json();if(!j||!Array.isArray(j.favorites))throw new Error('invalid library');
 if(!confirm('GitHub文件包含收藏'+j.favorites.length+'首'+'。确定覆盖本机对应数据吗？')){toast('已取消拉取');return}
