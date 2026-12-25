@@ -249,4 +249,7 @@ nav button{min-height:44px}
 
 thead th{line-height:1.6!important}
 
-.qual{background:#31c27c;color:#000;border-radius:999px;padding:.1em .55em;font-weight:600}
+.qual{background:rgba(49,194,124,.18);color:#79c79b;border-radius:999px;padding:.1em .55em;font-weight:600}
+
+.qualNormal{background:#6e1423;color:#f3c1c1}
+.qualLossless{background:rgba(49,194,124,.18);color:#79c79b}
