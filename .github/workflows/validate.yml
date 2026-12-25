@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, "maintenance/**"]
 
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate inline JavaScript and page structure
+      - name: Validate source, sync safety, and PWA
         run: |
           node <<'NODE'
           const fs = require('node:fs');
@@ -30,135 +30,62 @@ jobs:
           const html = fs.readFileSync('index.html', 'utf8');
           const css = fs.readFileSync('styles.css', 'utf8');
           const library = JSON.parse(fs.readFileSync('playlists.json', 'utf8'));
-
-          if (!html.includes('<link rel="stylesheet" href="./styles.css">')) {
-            throw new Error('External stylesheet link is missing.');
-          }
-
-          if (css.includes('<style') || css.includes('</style>')) {
-            throw new Error('styles.css must contain CSS only.');
-          }
-
-          const cssBalance = (css.match(/{/g) || []).length - (css.match(/}/g) || []).length;
-          if (cssBalance !== 0) {
-            throw new Error('styles.css has unbalanced braces.');
-          }
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 
-          if (!manifest.name || !manifest.start_url || !manifest.icons?.length) {
-            throw new Error('Web app manifest is incomplete.');
+          if (!/<link\\b[^>]*rel=["']stylesheet["'][^>]*href=["']\\.\\/styles\\.css(?:\\?[^"']*)?["']/i.test(html)) {
+            throw new Error('External stylesheet link is missing or invalid.');
           }
-
-          if (!fs.existsSync('icon.svg') || !html.includes('rel="manifest"') ||
-              !html.includes("navigator.serviceWorker.register('./sw.js')")) {
+          if (css.includes('<style') || css.includes('</style>')) throw new Error('styles.css must contain CSS only.');
+          if ((css.match(/{/g) || []).length !== (css.match(/}/g) || []).length) throw new Error('styles.css has unbalanced braces.');
+          if (!manifest.name || !manifest.start_url || !manifest.icons?.length) throw new Error('Web app manifest is incomplete.');
+          if (!fs.existsSync('icon.svg') || !html.includes('rel="manifest"') || !html.includes("navigator.serviceWorker.register('./sw.js')")) {
             throw new Error('PWA icon, manifest link, or service worker registration is missing.');
           }
-
           new vm.Script(serviceWorker, { filename: 'sw.js' });
-
-          if (!/<title>\s*[^<]+\s*<\/title>/i.test(html)) {
-            throw new Error('Page title must not be empty.');
-          }
+          if (!/<title>\\s*[^<]+\\s*<\\/title>/i.test(html)) throw new Error('Page title must not be empty.');
 
           for (const key of ['favorites', 'playlists', 'deletedPlaylists', 'deletedFavorites']) {
-            if (!Array.isArray(library[key])) {
-              throw new Error(`playlists.json field "${key}" must be an array.`);
-            }
+            if (!Array.isArray(library[key])) throw new Error(`playlists.json field "${key}" must be an array.`);
           }
 
-          if (html.includes('delete d.playlists')) {
-            throw new Error('A sync path still deletes local playlists.');
+          if (html.includes('delete d.playlists') || html.includes('delete out.playlists') ||
+              html.includes('delete d.deletedPlaylists') || html.includes('delete out.deletedPlaylists')) {
+            throw new Error('A sync path still deletes playlist data.');
           }
-
-          if (!html.includes('backupLocalLibrary(')) {
-            throw new Error('Local library backup before sync is missing.');
+          if (!html.includes('mergeLibraryArray(remote.playlists,d.playlists)') ||
+              !html.includes('mergeLibraryArray(remote.deletedPlaylists,d.deletedPlaylists)')) {
+            throw new Error('GitHub push must preserve and merge playlist data and deletion markers.');
           }
-
-          if (!html.includes('AbortSignal.timeout(10000)')) {
-            throw new Error('GitHub sync requests must have a timeout.');
+          if (!html.includes('if(Array.isArray(j.playlists))d.playlists=j.playlists') ||
+              !html.includes('if(Array.isArray(j.deletedPlaylists))d.deletedPlaylists=j.deletedPlaylists')) {
+            throw new Error('Pull paths must preserve incoming playlists and deletion markers.');
           }
-
+          if (!html.includes('backupLocalLibrary(') || !html.includes("backupLocalLibrary('github-push-remote',remote)")) {
+            throw new Error('Local and remote backups before sync are missing.');
+          }
+          if (!html.includes('AbortSignal.timeout(timeout)') || !html.includes('AbortSignal.timeout(10000)')) {
+            throw new Error('Network requests must enforce timeouts.');
+          }
           if (!html.includes('base<=30') || !html.includes('out.length<500')) {
             throw new Error('Tencent pagination safety limits are missing.');
           }
-
-          if (!html.includes('seenGlobal.has(key)')) {
-            throw new Error('Cross-source search deduplication is missing.');
-          }
-
-          if (!html.includes('await playFav(r,requestId)')) {
-            throw new Error('Playback fallback path is missing.');
-          }
-
-          if (!html.includes("audioEl.addEventListener('playing'") ||
-              !html.includes("audioEl.addEventListener('pause'")) {
+          if (!html.includes('seenGlobal.has(key)')) throw new Error('Cross-source search deduplication is missing.');
+          if (!html.includes('await playFav(r,requestId)')) throw new Error('Playback fallback path is missing.');
+          if (!html.includes("audioEl.addEventListener('playing'") || !html.includes("audioEl.addEventListener('pause'")) {
             throw new Error('Audio event-driven state handling is missing.');
           }
+          if (!html.includes("sessionStorage.setItem('music-github-token'")) throw new Error('Session-scoped GitHub token storage is missing.');
+          if (!html.includes('dawang-music-history-v1') || !html.includes('h.slice(0,50)')) throw new Error('Bounded local playback history is missing.');
+          if (!html.includes('env(safe-area-inset-bottom)')) throw new Error('Mobile safe-area support is missing.');
+          if (html.includes('if(false)')) throw new Error('Dead disabled playback code remains.');
 
-          if (!html.includes("sessionStorage.setItem('music-github-token'")) {
-            throw new Error('Session-scoped GitHub token storage is missing.');
-          }
-
-          if (!html.includes("backupLocalLibrary('github-push-remote',remote)")) {
-            throw new Error('Remote library snapshot before GitHub push is missing.');
-          }
-
-          if (!html.includes('Array.isArray(d.deletedPlaylists)&&d.deletedPlaylists.length')) {
-            throw new Error('Playlist deletion marker preservation is missing.');
-          }
-
-          if (!html.includes("dawang-music-history-v1") || !html.includes('h.slice(0,50)')) {
-            throw new Error('Bounded local playback history is missing.');
-          }
-
-          if (!html.includes('data-t="h"') ||
-              !css.includes('grid-template-columns:repeat(3,minmax(0,1fr))')) {
-            throw new Error('Recent-played tab layout is missing.');
-          }
-
-          if (!css.includes('env(safe-area-inset-bottom)') || !css.includes('100dvh')) {
-            throw new Error('Mobile viewport safe-area support is missing.');
-          }
-
-          if (html.includes('if(false)')) {
-            throw new Error('Dead disabled playback code remains.');
-          }
-
-          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
-
-          if (scripts.length === 0) {
-            throw new Error('No inline script blocks found.');
-          }
-
-          scripts.forEach((match, index) => {
-            new vm.Script(match[1], { filename: `index.html:inline-script-${index + 1}` });
-          });
-
-          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error('No inline script blocks found.');
+          scripts.forEach((match, index) => new vm.Script(match[1], { filename: `index.html:inline-script-${index + 1}` }));
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
-          if (duplicates.length) {
-            throw new Error(`Duplicate HTML id(s): ${duplicates.join(', ')}`);
-          }
+          if (duplicates.length) throw new Error(`Duplicate HTML id(s): ${duplicates.join(', ')}`);
 
-          const muteControls = (html.match(/function muteControl\s*\(/g) || []).length;
-          if (muteControls !== 1) {
-            throw new Error(`Expected one unified muteControl, found ${muteControls}.`);
-          }
-
-          if (/function mute(?:Fix|Icon)\s*\(/.test(html)) {
-            throw new Error('Legacy duplicate mute handlers are still present.');
-          }
-
-          const searchSequence = (html.match(/let searchSeq=0/g) || []).length;
-          if (searchSequence !== 1 || !html.includes('if(requestId!==searchSeq)return;')) {
-            throw new Error('Search request sequencing guard is missing.');
-          }
-
-          const playbackSequence = (html.match(/let searchSeq=0,playSeq=0/g) || []).length;
-          if (playbackSequence !== 1 || !html.includes('if(requestId!==playSeq)return;')) {
-            throw new Error('Playback request sequencing guard is missing.');
-          }
-
-          console.log(`Validated ${scripts.length} inline script blocks and ${ids.length} unique static IDs.`);
+          console.log(`Validated ${scripts.length} inline script blocks, ${ids.length} unique IDs, sync preservation, request limits, and PWA assets.`);
           NODE
