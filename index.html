@@ -275,7 +275,9 @@ $('mode').onclick=e=>{e.stopPropagation();playbackState.mode=(playbackState.mode
 renderMode();
 $('pfav').onclick=()=>playbackState.track?toggleFav(playbackState.track):toast('先选一首歌');
 $('pdown').onclick=()=>{let a=$('audio');if(!a.src){toast('先播放一首歌再下载');return}let l=document.createElement('a');l.href=a.src;l.download=(playbackState.track?playbackState.track.name:'music');l.click()};
+let syncInFlight=false;
 function lib(){try{return JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){return{}}}
+async function withSyncLock(task){if(syncInFlight){toast('同步正在进行，请稍后');return}syncInFlight=true;try{return await task()}finally{syncInFlight=false}}
 function saveLib(d){d.updatedAt=new Date().toISOString();localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d))}
 function backupLocalLibrary(reason,d){try{const key='music-library-backup-'+Date.now()+'-'+reason;localStorage.setItem(key,JSON.stringify({savedAt:new Date().toISOString(),reason,data:d}));const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('music-library-backup-'))keys.push(k)}keys.sort();while(keys.length>5)localStorage.removeItem(keys.shift());return true}catch(e){return false}}
 function mergeLibraryArray(remoteList,localList){const merged=[],seen=new Set();for(const item of [...(Array.isArray(remoteList)?remoteList:[]),...(Array.isArray(localList)?localList:[])]){const key=item&&(item.uid||item.id)||((item&&(item.name||item.title))?String(item.name||item.title)+'|'+String(item.artist||''):JSON.stringify(item));if(seen.has(key))continue;seen.add(key);merged.push(item)}return merged}
@@ -283,7 +285,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
 if(tab=='s')rows=searchRows;else if(tab=='f')rows=favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||'',source:''}));else rows=playHistory();
 syncCurrentIndex();render();thFix();$('wrap').scrollTop=0});
 function chooseSync(name){return new Promise(res=>{let m=$('syncModal'),box=$('syncBox'),pull=$('syncPull');$('syncTitle').textContent='同步'+name;box.classList.add('nasMode');pull.hidden=true;$('syncPush').textContent='同步';m.style.display='flex';let done=v=>{m.style.display='none';box.classList.remove('nasMode');pull.hidden=false;res(v)};$('syncPush').onclick=()=>done('sync');$('syncCancel').onclick=()=>done(null);m.onclick=e=>{if(e.target==m)done(null)}})}
-$('syncNas').onclick=async()=>{let act=await chooseSync('NAS');if(act==='sync')await syncNasBidirectional();else toast('已取消')};
+$('syncNas').onclick=()=>withSyncLock(async()=>{let act=await chooseSync('NAS');if(act==='sync')await syncNasBidirectional();else toast('已取消')});
 function syncPayload(d){
  const stamp=new Date().toISOString(),normalized=MusicSyncCore.mergeLibrary(d,d);
  return {...MusicSyncCore.toRemoteLibrary(normalized),version:Math.max(1,Number(d.version)||1),savedAt:stamp,updatedAt:stamp};
@@ -308,19 +310,28 @@ async function syncNasBidirectional(){
   }catch(pickError){
    if(pickError&&pickError.name==='AbortError'&&confirm('未选择已有同步文件。是否在NAS中创建新的 playlists.json？')){
     handle=await window.showSaveFilePicker({suggestedName:'playlists.json',types:[{description:'JSON同步文件',accept:{'application/json':['.json']}}]});
-    const initial=syncPayload(lib()),writer=await handle.createWritable();
-    await writer.write(new Blob([JSON.stringify(initial,null,2)],{type:'application/json'}));await writer.close();
+    const initial=syncPayload(lib()),serialized=JSON.stringify(initial,null,2),writer=await handle.createWritable();
+    await writer.write(new Blob([serialized],{type:'application/json'}));await writer.close();
+    const verify=await handle.getFile(),verifyText=await verify.text();
+    if(verifyText.trim()!==serialized.trim())throw new Error('NAS新文件写入后校验不一致，未应用本机数据');
     const d=lib();d.savedAt=initial.savedAt;d.updatedAt=initial.updatedAt;localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d));
-    toast('已在NAS创建同步文件');return;
+    toast('已在NAS创建并校验同步文件');return;
    }
    throw pickError;
   }
-  const file=await handle.getFile(),remote=JSON.parse(await file.text());
+  const firstFile=await handle.getFile(),firstText=await firstFile.text();
+  const remote=JSON.parse(firstText);
   if(!remote||!Array.isArray(remote.favorites))throw new Error('NAS同步文件格式不正确');
-  const local=lib(),merged=MusicSyncCore.mergeLibrary(local,remote),out=syncPayload(merged);
+  const initialSignature=MusicSyncCore.nasSnapshotSignature(firstFile,firstText);
+  const local=lib(),merged=MusicSyncCore.mergeLibrary(local,remote),out=syncPayload(merged),serialized=JSON.stringify(out,null,2);
   if(!backupLocalLibrary('nas-sync-local',local))throw new Error('本机备份失败，已停止同步');
+  const latestFile=await handle.getFile(),latestText=await latestFile.text();
+  const latestSignature=MusicSyncCore.nasSnapshotSignature(latestFile,latestText);
+  if(latestSignature!==initialSignature)throw new Error('NAS文件在同步期间已变化，已停止写入；请重新同步以合并最新数据');
   const writable=await handle.createWritable();
-  await writable.write(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));await writable.close();
+  await writable.write(new Blob([serialized],{type:'application/json'}));await writable.close();
+  const readbackFile=await handle.getFile(),readbackText=await readbackFile.text();
+  if(readbackText.trim()!==serialized.trim())throw new Error('NAS写入后读回校验不一致；未应用本机数据，请重新同步并检查文件');
   applySyncedLibrary(out,'nas-sync-apply');
   toast('NAS与本机数据已合并同步（收藏'+merged.favorites.length+'首）');
  }catch(e){
@@ -364,9 +375,9 @@ async function syncGithubBidirectional(){
   toast(needsPush?'本机与GitHub收藏及删除记录已双向合并':'GitHub数据已合并到本机，无需远端写入');
  }catch(e){toast('GitHub同步失败：'+(e.message||'检查网络或令牌'))}
 }
-$('syncGh').onclick=async()=>{let act=await chooseSync('GitHub');if(act==='sync')await syncGithubBidirectional();else toast('已取消')};
+$('syncGh').onclick=()=>withSyncLock(async()=>{let act=await chooseSync('GitHub');if(act==='sync')await syncGithubBidirectional();else toast('已取消')});
 $('exp').onclick=()=>{let b=new Blob([JSON.stringify(favs(),null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='收藏.json';a.click();toast('已导出收藏')};
-$('imp').onclick=()=>{let f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{let arr=JSON.parse(await f.files[0].text());if(!Array.isArray(arr))throw 0;let d;try{d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){d={}}d.favorites=arr;d.updatedAt=new Date().toISOString();localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d));toast('已导入'+arr.length+'首')}catch(e){toast('导入失败，文件不对')}};f.click()};
+$('imp').onclick=()=>{let f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{let arr=JSON.parse(await f.files[0].text());if(!Array.isArray(arr))throw new Error('文件内容不是收藏数组');let d=lib();if(!backupLocalLibrary('json-import',d))throw new Error('导入前本机备份失败，已停止导入');let merged=MusicSyncCore.mergeImportedLibrary(d,arr,new Date().toISOString());saveLib(merged);if(tab==='f')rows=favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||'',source:''}));syncCurrentIndex();render();toast('已合并导入'+arr.length+'首，原有收藏及歌单已保留')}catch(e){toast('导入失败：'+(e.message||'文件格式错误'))}};f.click()};
 $('fold').onclick=()=>setPlayerOpen(!$('player').classList.contains('show'));
 function fmtTime(v){if(!isFinite(v)||v<0)v=0;let m=Math.floor(v/60),sec=Math.floor(v%60);return m+':'+String(sec).padStart(2,'0')}
 $('audio').ontimeupdate=e=>{

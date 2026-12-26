@@ -148,9 +148,22 @@ jobs:
           }
 
           if (!syncCore.includes('deletedFavorites:mergedFavorites.deletedFavorites') ||
-              !syncCore.includes('playlists:mergeUnique(r.playlists,l.playlists)') ||
-              !syncCore.includes('deletedPlaylists:mergeUnique(r.deletedPlaylists,l.deletedPlaylists)')) {
-            throw new Error('Favorite, playlist, and deletion records must be merged from both devices.');
+              !syncCore.includes('function mergePlaylists') ||
+              !syncCore.includes('deletedPlaylists:mergedPlaylists.deletedPlaylists') ||
+              !syncCore.includes('function mergeImportedLibrary') ||
+              !syncCore.includes('function nasSnapshotSignature')) {
+            throw new Error('Favorite, playlist tombstone, import merge, or NAS conflict protection is missing.');
+          }
+
+          if (!html.includes('async function withSyncLock(task)') ||
+              !html.includes('MusicSyncCore.nasSnapshotSignature(firstFile,firstText)') ||
+              !html.includes('NAS文件在同步期间已变化')) {
+            throw new Error('Sync mutex or NAS pre-write conflict check is missing.');
+          }
+
+          if (!html.includes("backupLocalLibrary('json-import',d)") ||
+              !html.includes('MusicSyncCore.mergeImportedLibrary(d,arr')) {
+            throw new Error('JSON import must back up and merge instead of replacing local favorites.');
           }
 
           if (!html.includes("dawang-music-history-v1") || !html.includes('h.slice(0,50)')) {
