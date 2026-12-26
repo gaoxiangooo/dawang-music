@@ -130,16 +130,18 @@ async function favCandidates(r){
 }
 async function switchSource(){
  let r=rows[cur];if(!r||(tab!='f'&&tab!='h'))return;
- let requestId=PlayerCore.begin(playbackState,r,playbackState.queue,playbackState.queueIndex);
- PlayerCore.setStatus(playbackState,'loading');
+ const previousStatus=playbackState.status;
  let a=$('audio'),pos=a.currentTime||0,curSrc=r.source;
+ let requestId=PlayerCore.begin(playbackState,r,playbackState.queue,playbackState.queueIndex);
+ PlayerCore.setProgress(playbackState,pos,a.duration);
+ PlayerCore.setStatus(playbackState,'loading');
  toast('正在更换音源…');
  let jobs=await favCandidates(r),settled=await Promise.allSettled(jobs);
  if(!PlayerCore.isCurrent(playbackState,requestId))return;
  let cands=settled.filter(x=>x.status==='fulfilled').map(x=>x.value);
  let order=['酷我','落月','QQ','JOOX'],start=order.indexOf(curSrc);
  let sorted=cands.sort((x,y)=>((order.indexOf(x.source)-start+4)%4)-((order.indexOf(y.source)-start+4)%4)).filter(c=>c.source!==curSrc);
- if(!sorted.length){PlayerCore.setStatus(playbackState,'playing');toast('没有其他可用音源');return}
+ if(!sorted.length){PlayerCore.setStatus(playbackState,previousStatus);toast('没有其他可用音源');return}
  for(let c of sorted){
   try{
    a.pause();a.src=c.url;a.load();if(c.picture)$('cover').src=c.picture;if(pos>0)a.currentTime=pos;await a.play();
