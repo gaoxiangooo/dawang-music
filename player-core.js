@@ -46,11 +46,30 @@
     if(index+1<length)return index+1;
     return state.mode===1?0:-1;
   }
+  function playFirstAvailable(jobs,attempt,isCurrent){
+    const list=Array.isArray(jobs)?jobs:[];
+    if(!list.length)return Promise.resolve(false);
+    const current=typeof isCurrent==='function'?isCurrent:()=>true;
+    return new Promise(resolve=>{
+      let pending=list.length,settled=false,chain=Promise.resolve();
+      list.forEach(job=>{
+        Promise.resolve(job).then(candidate=>{
+          chain=chain.then(async()=>{
+            if(settled||!current())return;
+            let ok=false;
+            try{ok=!!(await attempt(candidate))}catch(e){}
+            if(ok&&!settled){settled=true;resolve(true)}
+          });
+          return chain;
+        }).catch(()=>{}).finally(()=>{pending--;if(pending===0&&!settled)resolve(false)});
+      });
+    });
+  }
   function previousIndex(state){
     const queue=state&&state.queue||[],length=queue.length,index=state.queueIndex;
     if(!length||index<0||index>=length)return -1;
     if(index>0)return index-1;
     return state.mode===1?length-1:-1;
   }
-  return {createState,begin,isCurrent,visibleIndex,setStatus,setSource,setProgress,nextIndex,previousIndex};
+  return {createState,begin,isCurrent,visibleIndex,setStatus,setSource,setProgress,nextIndex,previousIndex,playFirstAvailable};
 });

@@ -178,8 +178,13 @@ jobs:
             throw new Error('JSON import must back up and merge instead of replacing local favorites.');
           }
 
-          if (!html.includes("dawang-music-history-v1") || !html.includes('h.slice(0,50)')) {
-            throw new Error('Bounded local playback history is missing.');
+          if (!html.includes("dawang-music-history-v1") || !html.includes('h.slice(0,50)') ||
+              !html.includes("h.unshift({name:r.name,artist:r.artist||''})") ||
+              !html.includes("function playHistory()") || !html.includes('PlayerCore.playFirstAvailable(jobs')) {
+            throw new Error('Minimal recent-played records or first-ready-source playback is missing.');
+          }
+          if (!html.includes("function favs()") || !html.includes('MusicSyncCore.mergeFavorites(d.favorites,d.favorites,d.deletedFavorites,d.deletedFavorites)')) {
+            throw new Error('Legacy favorite metadata migration is missing.');
           }
 
           if (!html.includes('data-t="h"')) {
@@ -249,7 +254,8 @@ jobs:
           new vm.Script(playerCore, { filename: 'player-core.js' });
           if (!playerCore.includes('function createState') ||
               !playerCore.includes('function begin') ||
-              !playerCore.includes('function nextIndex')) {
+              !playerCore.includes('function nextIndex') ||
+              !playerCore.includes('function playFirstAvailable')) {
             throw new Error('Playback state core module is incomplete.');
           }
 
