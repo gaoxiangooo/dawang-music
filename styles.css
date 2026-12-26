@@ -25,7 +25,7 @@ th:nth-child(5){text-align:center}
 td:nth-child(5){text-align:center}
 tbody tr{height:5vh;cursor:pointer}
 tbody tr.cur{color:#31c27c}
-td.heart{cursor:pointer;font-size:1.2em}
+td.heart{cursor:pointer;font-size:1.2em}td.heart .heart-icon{display:block;width:1.15em;height:1.15em;overflow:visible}
 td.heart.on{color:#e5484d}
 .empty{text-align:center!important;color:#888;padding:8vh 0!important}
 
