@@ -13,6 +13,8 @@ test('merges independent additions from both devices',()=>{
 test('a deletion tombstone prevents an older favorite from reappearing',()=>{
   const result=Sync.mergeFavorites(
     [{name:'已删除歌曲',artist:'歌手',album:'专辑',addedAt:'2026-12-20T00:00:00Z'}],
+    [],
+    [],
     [{uid:Sync.favoriteKey({name:'已删除歌曲',artist:'歌手',album:'专辑'}),title:'已删除歌曲',artist:'歌手',album:'专辑',deletedAt:'2026-12-22T00:00:00Z'}]
   );
   assert.equal(result.favorites.length,0);
@@ -23,6 +25,8 @@ test('a later re-add wins over an older deletion tombstone',()=>{
   const item={name:'重新收藏',artist:'歌手',album:'专辑',addedAt:'2026-12-24T00:00:00Z'};
   const result=Sync.mergeFavorites(
     [item],
+    [],
+    [],
     [{uid:Sync.favoriteKey(item),title:item.name,artist:item.artist,album:item.album,deletedAt:'2026-12-22T00:00:00Z'}]
   );
   assert.equal(result.favorites.length,1);
