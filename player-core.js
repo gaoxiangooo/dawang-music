@@ -35,6 +35,7 @@
   function nextIndex(state,randomValue,manual){
     const queue=state&&state.queue||[],length=queue.length,index=state.queueIndex;
     if(!length||index<0||index>=length)return -1;
+    if(state.mode===2&&length===1)return 0;
     if(state.mode===3&&!manual)return index;
     if(state.mode===2&&length>1){
       const value=Number.isFinite(randomValue)?Math.max(0,Math.min(.999999,randomValue)):.5;
