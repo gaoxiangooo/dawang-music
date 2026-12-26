@@ -102,10 +102,13 @@ jobs:
             throw new Error('Local library backup before sync is missing.');
           }
 
-          if (!html.includes('async function fetchJsonT(u,ms)') ||
-              !html.includes('let r=await fetch(u)') ||
-              html.includes('AbortSignal.timeout')) {
-            throw new Error('Network requests must not be interrupted by application-level timeouts.');
+          const fetchJsonTMatch = html.match(/async function fetchJsonT\(u,ms=12000\)\{[\s\S]*?\n\}/);
+          if (!fetchJsonTMatch ||
+              !fetchJsonTMatch[0].includes('new AbortController()') ||
+              !fetchJsonTMatch[0].includes('controller.abort()') ||
+              !fetchJsonTMatch[0].includes('signal:controller.signal') ||
+              !fetchJsonTMatch[0].includes('clearTimeout(timeout)')) {
+            throw new Error('fetchJsonT must enforce its configured timeout and always clear the timer.');
           }
 
           if (!html.includes('while(!stop)') ||
