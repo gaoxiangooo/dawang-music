@@ -85,13 +85,15 @@ jobs:
           }
 
           if (!html.includes('async function fetchJsonT(u,ms)') ||
-              !html.includes('signal:AbortSignal.timeout(timeout)') ||
-              !html.includes('signal:AbortSignal.timeout(12000)')) {
-            throw new Error('Network requests must enforce timeouts through the shared helper and sync requests.');
+              !html.includes('let r=await fetch(u)') ||
+              html.includes('AbortSignal.timeout')) {
+            throw new Error('Network requests must not be interrupted by application-level timeouts.');
           }
 
-          if (!html.includes('base<=30') || !html.includes('out.length<500')) {
-            throw new Error('Tencent pagination safety limits are missing.');
+          if (!html.includes('while(true)') ||
+              !html.includes('base+=10') ||
+              html.includes('base<=30') || html.includes('out.length<500')) {
+            throw new Error('Tencent search must paginate until the provider returns no further results, without fixed page/result caps.');
           }
 
           if (!html.includes('seenGlobal.has(key)')) {
@@ -99,7 +101,12 @@ jobs:
           }
 
           if (!html.includes('await playFav(r,requestId)')) {
-            throw new Error('Playback fallback path is missing.');
+            throw new Error('Favorites/history playback resolver is missing.');
+          }
+
+          if (html.includes('fallbackSearchPlayback') ||
+              !html.includes("toast(r.source+'音源播放失败，未切换其他音源')")) {
+            throw new Error('Search playback must stay on the selected source and report failure without fallback.');
           }
 
           if (!html.includes("audioEl.addEventListener('playing'") ||
