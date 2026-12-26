@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon.svg"><title>大王的音乐站</title>
-<link rel="stylesheet" href="./styles.css?v=202612262100">
+<link rel="stylesheet" href="./styles.css?v=202612262340">
 <style id="qq-button-system-v1">
 /* QQ Music-inspired button system; original CSS, icons, and interactions remain local. */
 :root{
@@ -1029,5 +1029,31 @@ nav button{height:100%!important;min-height:0!important;border:0!important;borde
 nav button.on{background:rgba(49,194,124,.22)!important}
 header,#tools{align-items:stretch!important}
 #tools button{height:100%!important;min-height:0!important}
+
+/* Final override: playback controls must be frameless in every state.
+   Keep this after all component styles so no earlier rule can restore circles or focus squares. */
+#player button,
+#player button:hover,
+#player button:focus,
+#player button:focus-visible,
+#player button:active,
+#player button:disabled{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  border:0!important;
+  outline:none!important;
+  outline-offset:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+#player button::before,
+#player button::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
 </style>
 </body></html>
