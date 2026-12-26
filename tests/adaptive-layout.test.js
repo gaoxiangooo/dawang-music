@@ -6,7 +6,14 @@ const html = fs.readFileSync('index.html', 'utf8');
 const start = html.indexOf('<style id="adaptive-layout-v3">');
 const end = start < 0 ? -1 : html.indexOf('</style>', start);
 const css = start >= 0 && end >= 0 ? html.slice(start, end + 8) : '';
-const styles = [...html.matchAll(/<style([^>]*)>([\s\S]*?)<\/style>/gi)];
+const styles = [];
+for (let pos = 0; (pos = html.indexOf('<style', pos)) >= 0;) {
+  const openEnd = html.indexOf('>', pos);
+  const close = html.indexOf('</style>', openEnd);
+  if (openEnd < 0 || close < 0) break;
+  styles.push([null, html.slice(pos + 6, openEnd), html.slice(openEnd + 1, close)]);
+  pos = close + 8;
+}
 
 test('adaptive layout stylesheet exists and has balanced rules', () => {
   assert.ok(css, 'adaptive layout stylesheet is missing');
