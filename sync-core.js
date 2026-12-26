@@ -36,14 +36,14 @@
     if(tb<ta)return a;
     return JSON.stringify(b)>JSON.stringify(a)?b:a;
   }
-  function mergeFavorites(localList,remoteList){
+  function mergeFavorites(localList,remoteList,localDeletedList,remoteDeletedList){
     const favorites=new Map(),tombstones=new Map();
     for(const raw of [...(Array.isArray(remoteList)?remoteList:[]),...(Array.isArray(localList)?localList:[])]){
       const item=normalizeFavorite(raw);
       if(!item)continue;
       favorites.set(item.uid,favorites.has(item.uid)?preferNewest(favorites.get(item.uid),item,'addedAt'):item);
     }
-    for(const raw of [...(Array.isArray(remoteList)?remoteList:[]),...(Array.isArray(localList)?localList:[])]){
+    for(const raw of [...(Array.isArray(remoteDeletedList)?remoteDeletedList:[]),...(Array.isArray(localDeletedList)?localDeletedList:[])]){
       const item=normalizeTombstone(raw);
       if(!item)continue;
       tombstones.set(item.uid,tombstones.has(item.uid)?preferNewest(tombstones.get(item.uid),item,'deletedAt'):item);
@@ -68,7 +68,7 @@
   function mergeLibrary(local,remote){
     const l=local&&typeof local==='object'?local:{};
     const r=remote&&typeof remote==='object'?remote:{};
-    const mergedFavorites=mergeFavorites(l.favorites,r.favorites);
+    const mergedFavorites=mergeFavorites(l.favorites,r.favorites,l.deletedFavorites,r.deletedFavorites);
     return {...r,...l,
       version:Math.max(1,Number(l.version)||1,Number(r.version)||1),
       favorites:mergedFavorites.favorites,
@@ -78,14 +78,14 @@
     };
   }
   function toRemoteLibrary(library){
-    const merged=mergeFavorites(library&&library.favorites,library&&library.favorites);
+    const merged=mergeFavorites(library&&library.favorites,library&&library.favorites,library&&library.deletedFavorites,library&&library.deletedFavorites);
     return {...(library||{}),
       favorites:merged.favorites.map(item=>({uid:item.uid,title:item.name,artist:item.artist,album:item.album,addedAt:item.addedAt})),
       deletedFavorites:merged.deletedFavorites
     };
   }
   function signature(library){
-    const normalized=mergeFavorites(library&&library.favorites,library&&library.favorites);
+    const normalized=mergeFavorites(library&&library.favorites,library&&library.favorites,library&&library.deletedFavorites,library&&library.deletedFavorites);
     const favorites=normalized.favorites.map(x=>({uid:x.uid,addedAt:x.addedAt})).sort((a,b)=>a.uid.localeCompare(b.uid));
     const deletedFavorites=normalized.deletedFavorites.map(x=>({uid:x.uid,deletedAt:x.deletedAt})).sort((a,b)=>a.uid.localeCompare(b.uid));
     const sortItems=list=>mergeUnique([],list).sort((a,b)=>String(a.uid||a.id||a.title||a.name||'').localeCompare(String(b.uid||b.id||b.title||b.name||'')));
