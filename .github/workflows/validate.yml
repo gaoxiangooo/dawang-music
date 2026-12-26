@@ -231,7 +231,7 @@ jobs:
           const textUtils = fs.readFileSync('text-utils.js', 'utf8');
           new vm.Script(textUtils, { filename: 'text-utils.js' });
           if (!textUtils.includes('function toSimp') || !textUtils.includes('function normTxt') ||
-              !sw.includes("'./text-utils.js'")) {
+              !serviceWorker.includes("'./text-utils.js'")) {
             throw new Error('Text utility module or its offline cache entry is missing.');
           }
 
