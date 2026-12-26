@@ -257,3 +257,37 @@ thead th:first-child{text-align:left;padding-left:calc(1vw + 2.2em + 1vw)}
   .qqCtl button svg{width:clamp(18px,4.2vh,25px);height:clamp(18px,4.2vh,25px)}
   #play svg{width:clamp(24px,5.2vh,32px);height:clamp(24px,5.2vh,32px)}
 }
+
+/* 播放栏控制按钮尺寸、信息左对齐及进度条统一 */
+#prevSong svg,#nextSong svg{
+  width:clamp(27px,2.65vh,36px);
+  height:clamp(27px,2.65vh,36px);
+}
+#play svg{
+  width:clamp(35px,3.35vh,46px);
+  height:clamp(35px,3.35vh,46px);
+}
+.qqInfo{justify-content:flex-start}
+#now{flex:0 1 auto;min-width:0;text-align:left}
+#timeRow{margin-left:auto}
+#seek,#vol{height:3px!important}
+@media (max-width:700px), (max-aspect-ratio:1/1){
+  #prevSong svg,#nextSong svg{
+    width:clamp(25px,6vw,32px);
+    height:clamp(25px,6vw,32px);
+  }
+  #play svg{
+    width:clamp(33px,7vw,40px);
+    height:clamp(33px,7vw,40px);
+  }
+}
+@media (orientation:landscape) and (max-height:500px){
+  #prevSong svg,#nextSong svg{
+    width:clamp(22px,5vh,29px);
+    height:clamp(22px,5vh,29px);
+  }
+  #play svg{
+    width:clamp(29px,6vh,36px);
+    height:clamp(29px,6vh,36px);
+  }
+}
