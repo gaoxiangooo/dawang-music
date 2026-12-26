@@ -16,7 +16,10 @@ test('phone and narrow landscape results use compact cards with all metadata', (
   assert.ok(css.includes('@media (max-width:760px), (orientation:landscape)'));
   assert.ok(css.includes('grid-template-columns:minmax(0,1fr) minmax(0,.8fr) auto auto'));
   assert.ok(css.includes('td:nth-child(2){grid-column:1;grid-row:2'));
+  assert.ok(css.includes('padding-left:calc(2em + 5px)!important'));
   assert.ok(css.includes('td:nth-child(3){grid-column:2;grid-row:2'));
+  assert.ok(html.includes("esc(r.album||'')"));
+  assert.ok(!html.includes("esc(r.album||'—')"));
   assert.ok(css.includes('td:nth-child(4){'));
   assert.ok(css.includes('grid-column:3;grid-row:1/3'));
   assert.ok(css.includes('td:nth-child(5){'));
