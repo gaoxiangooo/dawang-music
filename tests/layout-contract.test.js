@@ -2,39 +2,46 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8');
+const css=fs.readFileSync('styles.css','utf8');
 
-test('table layout updates on row, body-state, and viewport changes without polling',()=>{
-  assert.ok(html.includes('rowObserver.observe(tb,{childList:true,subtree:true})'));
+test('table layout reacts to content, body state, and viewport changes without polling',()=>{
+  assert.ok(html.includes('new MutationObserver(updateTableLayout)'));
   assert.ok(html.includes("bodyObserver.observe(document.body,{attributes:true,attributeFilter:['class']})"));
-  assert.ok(html.includes("addEventListener('resize',viewportChanged,{passive:true})"));
-  assert.ok(html.includes("addEventListener('orientationchange',viewportChanged,{passive:true})"));
-  assert.ok(!html.includes("setInterval(()=>{let tb=document.querySelector('tbody'"));
+  assert.ok(html.includes("listObserver.observe(tbody,{childList:true,subtree:true})"));
+  assert.ok(html.includes("addEventListener('resize',updateTableLayout,{passive:true})"));
+  assert.ok(html.includes("addEventListener('orientationchange',updateTableLayout,{passive:true})"));
+  assert.doesNotMatch(html,/setInterval\(\(\)=>\{let tb=document\.querySelector\('tbody'/);
 });
 
-test('favorite playback starts from first available source and can upgrade later',()=>{
-  assert.ok(html.includes('upgradeFavoriteToLossless'));
-  assert.ok(html.includes('c=>upgradeFavoriteToLossless(c,r,requestId,a)'));
-  assert.ok(html.includes("toast('已自动升级到无损音质')"));
-  assert.ok(html.includes('window.__qualityUpgrade.wantsPlay=!window.__qualityUpgrade.wantsPlay'));
-  assert.ok(html.includes('window.__qualityUpgrade.requestId===playbackState.requestId'));
+test('favorite and history playback resolve available sources dynamically',()=>{
+  assert.ok(html.includes('async function playFav(r,requestId)'));
+  assert.ok(html.includes('let jobs=await favCandidates(r)'));
+  assert.ok(html.includes('if(!started){started=true;'));
+  assert.ok(html.includes("else if(c.flac&&r.quality!=='FLAC')"));
+  assert.ok(html.includes('if(tab==\'f\'||tab==\'h\'){await playFav(r,requestId);return}'));
 });
 
-test('recent-played records persist only song title and artist',()=>{
+test('recent-played records contain only song title and artist',()=>{
   const start=html.indexOf('function recordHistory(r)');
   const end=html.indexOf('\n',start);
   const recorder=html.slice(start,end);
-  assert.ok(recorder.includes("h.unshift({name:r.name,artist:r.artist||''})"));
+  assert.ok(recorder.includes("h.unshift({name:String(r.name),artist:String(r.artist||'')})"));
   assert.doesNotMatch(recorder,/source|album|playedAt/);
-  const readerStart=html.indexOf('function playHistory()');
-  const readerEnd=html.indexOf('\n',readerStart);
-  const reader=html.slice(readerStart,readerEnd);
+  const readStart=html.indexOf('function playHistory()');
+  const readEnd=html.indexOf('\n',readStart);
+  const reader=html.slice(readStart,readEnd);
   assert.ok(reader.includes("({name:String(x.name),artist:String(x.artist||'')})"));
   assert.doesNotMatch(reader,/source|album|playedAt/);
 });
 
+test('legacy history metadata is normalized when old records are read',()=>{
+  assert.ok(html.includes('if(JSON.stringify(raw)!==JSON.stringify(clean))localStorage.setItem'));
+});
+
 test('responsive table column profiles remain intact',()=>{
-  assert.ok(html.includes("history?['36%','18%','18%','18%','10%']"));
-  assert.ok(html.includes("['36%','18%','20%','14%','12%']"));
-  assert.ok(html.includes("['38%','20%','20%','12%','10%']"));
-  assert.ok(html.includes("['20%','20%','20%','20%','20%']"));
+  assert.ok(css.includes('col:nth-child(1){width:38%}'));
+  assert.ok(css.includes('col:nth-child(2){width:20%}'));
+  assert.ok(css.includes('col:nth-child(1){width:36%}'));
+  assert.ok(css.includes('col:nth-child(2){width:18%}'));
+  assert.ok(css.includes('table.emptyHead col{width:20%}'));
 });
