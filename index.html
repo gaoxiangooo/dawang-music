@@ -129,23 +129,30 @@ async function favCandidates(r){
  return jobs;
 }
 async function switchSource(){
- let r=rows[cur];if(!r||(tab!='f'&&tab!='h'))return;let requestId=++playSeq;let a=$('audio');let pos=a.currentTime||0;let curSrc=r.source;
+ let r=rows[cur];if(!r||(tab!='f'&&tab!='h'))return;
+ let requestId=PlayerCore.begin(playbackState,r,playbackState.queue,playbackState.queueIndex);
+ PlayerCore.setStatus(playbackState,'loading');
+ let a=$('audio'),pos=a.currentTime||0,curSrc=r.source;
  toast('正在更换音源…');
- let jobs=await favCandidates(r);let settled=await Promise.allSettled(jobs);if(requestId!==playSeq)return;
+ let jobs=await favCandidates(r),settled=await Promise.allSettled(jobs);
+ if(!PlayerCore.isCurrent(playbackState,requestId))return;
  let cands=settled.filter(x=>x.status==='fulfilled').map(x=>x.value);
- let order=['酷我','落月','QQ','JOOX'];let start=order.indexOf(curSrc);
+ let order=['酷我','落月','QQ','JOOX'],start=order.indexOf(curSrc);
  let sorted=cands.sort((x,y)=>((order.indexOf(x.source)-start+4)%4)-((order.indexOf(y.source)-start+4)%4)).filter(c=>c.source!==curSrc);
- if(!sorted.length){toast('没有其他可用音源');return}
+ if(!sorted.length){PlayerCore.setStatus(playbackState,'playing');toast('没有其他可用音源');return}
  for(let c of sorted){
-  try{a.pause();a.src=c.url;a.load();if(c.picture)$('cover').src=c.picture;if(pos>0)a.currentTime=pos;await a.play();
-   if(requestId!==playSeq){a.pause();return}
+  try{
+   a.pause();a.src=c.url;a.load();if(c.picture)$('cover').src=c.picture;if(pos>0)a.currentTime=pos;await a.play();
+   if(!PlayerCore.isCurrent(playbackState,requestId)){a.pause();return}
    if(pos>0&&Math.abs(a.currentTime-pos)>2)a.currentTime=pos;
-   r.source=c.source;r.quality=c.flac?'FLAC':(c.quality||'');setNow(r);$('play').innerHTML=ICON.pause;render();toast('已切换到'+c.source);return;
+   r.source=c.source;r.quality=c.flac?'FLAC':(c.quality||'');
+   PlayerCore.setSource(playbackState,c.source);PlayerCore.setStatus(playbackState,'playing');
+   setNow(r);$('play').innerHTML=ICON.pause;render();toast('已切换到'+c.source);return;
   }catch(e){}
  }
- toast('其他音源也无法播放');
+ PlayerCore.setStatus(playbackState,'error');toast('其他音源也无法播放');
 }
-async function setNow(r){$('pfav').style.color=isFav(r)?'#e5484d':'#fff';$('pfav').querySelector('svg').setAttribute('fill',isFav(r)?'currentColor':'none');$('pfav').querySelector('path').setAttribute('stroke','currentColor');$('pfav').querySelector('path').setAttribute('stroke-width','1.8');var loss=/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||"");$("now").innerHTML=esc(r.name+" "+r.artist)+(r.quality?' <span class="qual '+(loss?"qualLossless":"qualNormal")+'">'+esc(r.quality)+"</span>":"")}
+async function setNow(r){if(playbackState.track===r)PlayerCore.setSource(playbackState,r.source);$('pfav').style.color=isFav(r)?'#e5484d':'#fff';$('pfav').querySelector('svg').setAttribute('fill',isFav(r)?'currentColor':'none');$('pfav').querySelector('path').setAttribute('stroke','currentColor');$('pfav').querySelector('path').setAttribute('stroke-width','1.8');var loss=/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||"");$("now").innerHTML=esc(r.name+" "+r.artist)+(r.quality?' <span class="qual '+(loss?"qualLossless":"qualNormal")+'">'+esc(r.quality)+"</span>":"")}
 async function playFav(r,requestId){
  let jobs=await favCandidates(r);let a=$('audio');let started=false,pending=jobs.length,failed=0,kuwoHold=null;
  let tryPlay=async c=>{
