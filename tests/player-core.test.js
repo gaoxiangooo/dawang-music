@@ -63,6 +63,35 @@ test('progress and source state stay explicit',()=>{
   assert.equal(state.status,'playing');
 });
 
+test('first resolved playable candidate starts without waiting for slower sources',async()=>{
+  let resolveSlow;
+  const slow=new Promise(resolve=>{resolveSlow=resolve});
+  const played=[];
+  const result=Player.playFirstAvailable([slow,Promise.resolve({source:'fast'})],async candidate=>{played.push(candidate.source);return true});
+  assert.equal(await result,true);
+  assert.deepEqual(played,['fast']);
+  resolveSlow({source:'late'});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(played,['fast']);
+});
+
+test('a failed early candidate allows the next available candidate to start',async()=>{
+  const played=[];
+  const result=await Player.playFirstAvailable([Promise.resolve({source:'first'}),Promise.resolve({source:'second'})],async candidate=>{played.push(candidate.source);return candidate.source==='second'});
+  assert.equal(result,true);
+  assert.deepEqual(played,['first','second']);
+});
+
+test('a stale playback request does not attempt any candidate',async()=>{
+  const state=Player.createState();
+  const requestId=Player.begin(state,{name:'A'},[],0);
+  Player.begin(state,{name:'B'},[],0);
+  let attempts=0;
+  const result=await Player.playFirstAvailable([Promise.resolve({source:'first'})],async()=>{attempts++;return true},()=>Player.isCurrent(state,requestId));
+  assert.equal(result,false);
+  assert.equal(attempts,0);
+});
+
 test('random mode repeats when the queue contains only one track',()=>{
   const state=Player.createState(2);
   Player.begin(state,{name:'A'},[{name:'A'}],0);
