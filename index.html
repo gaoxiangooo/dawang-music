@@ -17,7 +17,7 @@ function favs(){try{let d=JSON.parse(localStorage.getItem('pikachu-music-library
 function playHistory(){try{let h=JSON.parse(localStorage.getItem('dawang-music-history-v1')||'[]');return Array.isArray(h)?h:[]}catch(e){return[]}}
 function recordHistory(r){if(!r||!r.name)return;try{let h=playHistory();h=h.filter(x=>!(x.name==r.name&&x.artist==r.artist));h.unshift({name:r.name,artist:r.artist||'',album:r.album||'',source:r.source||'',playedAt:new Date().toISOString()});localStorage.setItem('dawang-music-history-v1',JSON.stringify(h.slice(0,50)));if(tab=='h'){rows=playHistory();syncCurrentIndex();render()}}catch(e){}}
 const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let searchSeq=0,playSeq=0,tab='s',searchRows=[],searchState='';
+let searchSeq=0,tab='s',searchRows=[],searchState='';
 function isFav(r){return favs().some(x=>MusicSyncCore.favoriteKey(x)===MusicSyncCore.favoriteKey(r))}
 function render(){document.querySelector('thead').style.visibility=rows.length?'visible':'hidden';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==tab));document.body.classList.toggle('favTab',tab=='f');document.body.classList.toggle('historyTab',tab=='h');let th4=document.querySelector('thead th:nth-child(4)'),th5=document.querySelector('thead th:nth-child(5)');if(th4)th4.textContent='音源';if(th5)th5.textContent=tab=='s'?'收藏':'';let a=rows;let emptyText=tab=='f'?'暂无收藏，搜索后点♡收藏':tab=='h'?'暂无播放记录':(searchState||'暂无歌曲，输入歌名搜索');$('list').innerHTML=a.length?a.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'cur':''}"><td title="${esc(tab=='f'?toSimp(r.name):r.name)}"><span class="cell"><span class="idx">${i+1}</span><span class="nm">${esc(tab=='f'?toSimp(r.name):r.name)}</span></span></td><td title="${esc(r.artist)}">${esc(r.artist)}</td><td title="${esc(r.album||'—')}">${esc(r.album||'—')}</td><td>${r.source?'<span class="src src-'+esc(r.source)+'"'+((tab=='f'||tab=='h')&&i==cur?' data-switch="1" title="点击更换音源" style="cursor:pointer"':'')+'>'+esc(r.source)+'</span>':''}</td>${tab=='s'?'<td class="heart '+(isFav(r)?'on':'')+'" data-h="'+i+'" title="收藏">'+(isFav(r)?'♥':'♡')+'</td>':'<td></td>'}</tr>`).join(''):'<tr><td class="empty" colspan="5">'+emptyText+'</td></tr>';
 document.querySelectorAll('#list tr[data-i]').forEach(tr=>tr.onclick=e=>{if(e.target.closest('[data-switch]')){e.stopPropagation();switchSource();return}play(+tr.dataset.i)});
@@ -252,11 +252,25 @@ async function play(i,queue=rows){
  }
 }
 $('go').onclick=search;$('kw').onkeydown=e=>{if(e.key=='Enter')search()};
-$('play').onclick=()=>{let a=$('audio');if(!a.src){rows.length?play(Math.max(0,cur)):toast('没有可播放的歌曲');return}if(a.paused){a.play().catch(()=>toast('播放失败，请尝试下一首'))}else a.pause()};
-$('prevSong').onclick=()=>{if(!rows.length){toast('列表为空');return}if(cur>0)play(cur-1);else toast('已是第一首')};$('nextSong').onclick=()=>{if(!rows.length){toast('列表为空');return}if(cur>=0&&cur<rows.length-1)play(cur+1);else toast('已到列表末尾')};
-let modes=['顺序播放','列表循环','随机播放','单曲循环'],mi=0;let modeIcons=[ICON.order,ICON.loop,ICON.rand,ICON.single];$('mode').onclick=(e)=>{e.stopPropagation();mi=(mi+1)%modes.length;$('mode').innerHTML=modeIcons[mi];$('mode').classList.toggle('single-mode',mi===3);$('mode').title='播放模式：'+modes[mi];toast(modes[mi])};
-$('pfav').onclick=()=>cur>=0?toggleFav(rows[cur]):toast('先选一首歌');
-$('pdown').onclick=()=>{let a=$('audio');if(!a.src){toast('先播放一首歌再下载');return}let l=document.createElement('a');l.href=a.src;l.download=(rows[cur]?rows[cur].name:'music');l.click()};
+$('play').onclick=()=>{
+ let a=$('audio');
+ if(!a.src){
+  if(playbackState.queue.length&&playbackState.queueIndex>=0)play(playbackState.queueIndex,playbackState.queue);
+  else if(rows.length)play(Math.max(0,cur),rows);
+  else toast('没有可播放的歌曲');
+  return;
+ }
+ if(a.paused)a.play().catch(()=>{PlayerCore.setStatus(playbackState,'error');toast('播放失败，请检查当前音源')});
+ else a.pause();
+};
+$('prevSong').onclick=()=>{let i=PlayerCore.previousIndex(playbackState);if(i>=0)play(i,playbackState.queue);else toast('已是第一首')};
+$('nextSong').onclick=()=>{let i=PlayerCore.nextIndex(playbackState,Math.random(),true);if(i>=0)play(i,playbackState.queue);else toast('已到列表末尾')};
+const modes=['顺序播放','列表循环','随机播放','单曲循环'],modeIcons=[ICON.order,ICON.loop,ICON.rand,ICON.single];
+function renderMode(){const mode=playbackState.mode;$('mode').innerHTML=modeIcons[mode];$('mode').classList.toggle('single-mode',mode===3);$('mode').title='播放模式：'+modes[mode]}
+$('mode').onclick=e=>{e.stopPropagation();playbackState.mode=(playbackState.mode+1)%modes.length;try{localStorage.setItem('dawang-music-mode-v1',String(playbackState.mode))}catch(e){}renderMode();toast(modes[playbackState.mode])};
+renderMode();
+$('pfav').onclick=()=>playbackState.track?toggleFav(playbackState.track):toast('先选一首歌');
+$('pdown').onclick=()=>{let a=$('audio');if(!a.src){toast('先播放一首歌再下载');return}let l=document.createElement('a');l.href=a.src;l.download=(playbackState.track?playbackState.track.name:'music');l.click()};
 function lib(){try{return JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){return{}}}
 function saveLib(d){d.updatedAt=new Date().toISOString();localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d))}
 function backupLocalLibrary(reason,d){try{const key='music-library-backup-'+Date.now()+'-'+reason;localStorage.setItem(key,JSON.stringify({savedAt:new Date().toISOString(),reason,data:d}));const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('music-library-backup-'))keys.push(k)}keys.sort();while(keys.length>5)localStorage.removeItem(keys.shift());return true}catch(e){return false}}
@@ -351,18 +365,33 @@ $('exp').onclick=()=>{let b=new Blob([JSON.stringify(favs(),null,2)],{type:'appl
 $('imp').onclick=()=>{let f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{let arr=JSON.parse(await f.files[0].text());if(!Array.isArray(arr))throw 0;let d;try{d=JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){d={}}d.favorites=arr;d.updatedAt=new Date().toISOString();localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d));toast('已导入'+arr.length+'首')}catch(e){toast('导入失败，文件不对')}};f.click()};
 $('fold').onclick=()=>setPlayerOpen(!$('player').classList.contains('show'));
 function fmtTime(v){if(!isFinite(v)||v<0)v=0;let m=Math.floor(v/60),sec=Math.floor(v%60);return m+':'+String(sec).padStart(2,'0')}
-$('audio').ontimeupdate=e=>{let a=e.target;$('curTime').textContent=fmtTime(a.currentTime);if(a.duration){let p=a.currentTime/a.duration*100;$('seek').value=p;$('seek').style.setProperty('--seek-p',p+'%');$('durTime').textContent=fmtTime(a.duration)}};
-$('audio').onloadedmetadata=e=>{$('durTime').textContent=fmtTime(e.target.duration)};
-$('seek').oninput=e=>{let a=$('audio');e.target.style.setProperty('--seek-p',e.target.value+'%');$('curTime').textContent=fmtTime(e.target.value/100*(a.duration||0));if(a.duration)a.currentTime=e.target.value/100*a.duration};
+$('audio').ontimeupdate=e=>{
+ let a=e.target;PlayerCore.setProgress(playbackState,a.currentTime,a.duration);
+ $('curTime').textContent=fmtTime(a.currentTime);
+ if(a.duration){let p=a.currentTime/a.duration*100;$('seek').value=p;$('seek').style.setProperty('--seek-p',p+'%');$('durTime').textContent=fmtTime(a.duration)}
+};
+$('audio').onloadedmetadata=e=>{
+ let a=e.target;PlayerCore.setProgress(playbackState,a.currentTime,a.duration);$('durTime').textContent=fmtTime(a.duration)
+};
+$('seek').oninput=e=>{
+ let a=$('audio');e.target.style.setProperty('--seek-p',e.target.value+'%');$('curTime').textContent=fmtTime(e.target.value/100*(a.duration||0));
+ if(a.duration){a.currentTime=e.target.value/100*a.duration;PlayerCore.setProgress(playbackState,a.currentTime,a.duration)}
+};
 const audioEl=$('audio');
-audioEl.addEventListener('play',()=>{$('play').innerHTML=ICON.pause});
-audioEl.addEventListener('playing',()=>{$('play').innerHTML=ICON.pause;if(cur>=0&&rows[cur])recordHistory(rows[cur])});
-audioEl.addEventListener('pause',()=>{$('play').innerHTML=ICON.play});
+audioEl.addEventListener('play',()=>{$('play').innerHTML=ICON.pause;if(playbackState.status!=='loading')PlayerCore.setStatus(playbackState,'playing')});
+audioEl.addEventListener('playing',()=>{$('play').innerHTML=ICON.pause;PlayerCore.setStatus(playbackState,'playing');if(playbackState.track)recordHistory(playbackState.track)});
+audioEl.addEventListener('pause',()=>{$('play').innerHTML=ICON.play;if(playbackState.status!=='loading'&&!audioEl.ended)PlayerCore.setStatus(playbackState,'paused')});
 audioEl.addEventListener('error',()=>{
- $('play').innerHTML=ICON.play;
+ $('play').innerHTML=ICON.play;PlayerCore.setStatus(playbackState,'error');
  if(audioEl.currentSrc)toast('当前音源播放失败，未切换其他音源');
 });
-audioEl.addEventListener('ended',()=>{if(Date.now()-(window.__switchAt||0)<3000)return;if(!rows.length||cur<0){$('play').innerHTML=ICON.play;return}if(mi===3){play(cur);return}if(mi===2){if(rows.length===1){play(cur);return}let next=Math.floor(Math.random()*(rows.length-1));if(next>=cur)next++;play(next);return}if(cur+1<rows.length){play(cur+1);return}if(mi===1){play(0);return}$('play').innerHTML=ICON.play});
+audioEl.addEventListener('ended',()=>{
+ if(Date.now()-(window.__switchAt||0)<3000||playbackState.status==='loading')return;
+ PlayerCore.setStatus(playbackState,'ended');
+ let next=PlayerCore.nextIndex(playbackState,Math.random(),false);
+ if(next>=0)play(next,playbackState.queue);
+ else $('play').innerHTML=ICON.play;
+});
 render();
 function foldPos(){var pl=$('player');var show=pl&&pl.classList.contains('show');document.body.classList.toggle('playerOpen',!!show);$('fold').classList.toggle('open',!!show);$('fold').style.bottom=show?(pl.offsetHeight+8)+'px':'calc(12px + env(safe-area-inset-bottom))';var w=$('wrap');if(w)w.style.paddingBottom=((show?pl.offsetHeight:0)+64)+'px';var tb=document.querySelector('table');if(tb)tb.style.marginBottom=((show?pl.offsetHeight:0)+64)+'px'}
 function setPlayerOpen(show){var p=$('player');if(!p)return;p.classList.toggle('show',!!show);requestAnimationFrame(foldPos)}foldPos();addEventListener('resize',()=>requestAnimationFrame(foldPos));addEventListener('orientationchange',()=>setTimeout(foldPos,50));
