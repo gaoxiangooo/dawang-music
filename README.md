@@ -30,7 +30,7 @@
 
 ## 项目结构
 
-- 页面结构与交互逻辑位于 `index.html`；繁简转换与搜索文本规范化位于独立的 `text-utils.js`，同步和播放器状态分别由 `sync-core.js`、`player-core.js` 管理。样式独立维护在 `styles.css`；PWA 文件为 `manifest.webmanifest`、`sw.js` 和 `icon.svg`。
+- 页面结构与交互逻辑位于 `index.html`；繁简转换与搜索文本规范化位于独立的 `text-utils.js`，跨音源搜索结果去重位于 `search-core.js`；同步和播放器状态分别由 `sync-core.js`、`player-core.js` 管理。样式独立维护在 `styles.css`；PWA 文件为 `manifest.webmanifest`、`sw.js` 和 `icon.svg`。
 
 ## 开发检查
 
