@@ -282,3 +282,9 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 /* NAS sync dialog: two actions only */
 #syncBox.nasMode{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 #syncBox button[hidden]{display:none!important}
+
+
+/* Mobile portrait: bring the duration row closer to the seek bar. Toast positioning follows this row dynamically. */
+@media (max-width:760px) and (orientation:portrait){
+  #timeRow{margin-top:2.2vh!important}
+}
