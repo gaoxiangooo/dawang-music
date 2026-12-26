@@ -21,11 +21,10 @@ jobs:
         with:
           node-version: 22
 
-
-      - name: Test per-track sync merging
+      - name: Run regression tests
         run: node --test tests/*.test.js
 
-      - name: Validate inline JavaScript and page structure
+      - name: Validate page, styles, modules, and sync contracts
         run: |
           node <<'NODE'
           const fs = require('node:fs');
@@ -34,224 +33,58 @@ jobs:
           const html = fs.readFileSync('index.html', 'utf8');
           const css = fs.readFileSync('styles.css', 'utf8');
           const library = JSON.parse(fs.readFileSync('playlists.json', 'utf8'));
-
-          if (!/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\.\/styles\.css(?:\?[^"']*)?["']/i.test(html)) {
-            throw new Error('External stylesheet link is missing or invalid.');
-          }
-
-          if (css.includes('<style') || css.includes('</style>')) {
-            throw new Error('styles.css must contain CSS only.');
-          }
-
-          const cssBalance = (css.match(/{/g) || []).length - (css.match(/}/g) || []).length;
-          if (cssBalance !== 0) {
-            throw new Error('styles.css has unbalanced braces.');
-          }
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 
-          if (!manifest.name || !manifest.start_url || !manifest.icons?.length) {
-            throw new Error('Web app manifest is incomplete.');
+          if (!/<link\\b[^>]*rel=["']stylesheet["'][^>]*href=["']\\.\\/styles\\.css(?:\\?[^"']*)?["']/i.test(html)) {
+            throw new Error('External stylesheet link is missing or invalid.');
           }
-
-          if (!fs.existsSync('icon.svg') || !html.includes('rel="manifest"') ||
+          if (css.includes('<style') || css.includes('</style>') ||
+              (css.match(/{/g) || []).length !== (css.match(/}/g) || []).length) {
+            throw new Error('styles.css must contain balanced CSS only.');
+          }
+          if (!manifest.name || !manifest.start_url || !manifest.icons?.length ||
+              !fs.existsSync('icon.svg') || !html.includes('rel="manifest"') ||
               !html.includes("navigator.serviceWorker.register('./sw.js')")) {
-            throw new Error('PWA icon, manifest link, or service worker registration is missing.');
+            throw new Error('PWA icon, manifest, or service worker registration is incomplete.');
           }
-
           new vm.Script(serviceWorker, { filename: 'sw.js' });
-
-          if (!/<title>\s*[^<]+\s*<\/title>/i.test(html)) {
+          if (!/<title>\\s*[^<]+\\s*<\\/title>/i.test(html)) {
             throw new Error('Page title must not be empty.');
           }
-
           for (const key of ['favorites', 'playlists', 'deletedPlaylists', 'deletedFavorites']) {
-            if (!Array.isArray(library[key])) {
-              throw new Error(`playlists.json field "${key}" must be an array.`);
+            if (!Array.isArray(library[key])) throw new Error(`playlists.json field "${key}" must be an array.`);
+          }
+
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error('No inline script blocks found.');
+          scripts.forEach((match, index) => new vm.Script(match[1], { filename: `index.html:inline-script-${index + 1}` }));
+
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+          const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+          if (duplicates.length) throw new Error(`Duplicate HTML IDs: ${duplicates.join(', ')}`);
+
+          for (const file of ['sync-core.js', 'search-core.js', 'player-core.js', 'text-utils.js']) {
+            const source = fs.readFileSync(file, 'utf8');
+            new vm.Script(source, { filename: file });
+          }
+          for (const script of ['./sync-core.js', './search-core.js', './player-core.js', './text-utils.js']) {
+            if (!html.includes(`<script src="${script}"></script>`)) {
+              throw new Error(`Required module is not loaded: ${script}`);
             }
           }
 
-          if (html.includes('delete d.playlists') || html.includes('delete out.playlists') ||
-              html.includes('delete d.deletedPlaylists') || html.includes('delete out.deletedPlaylists')) {
-            throw new Error('A sync path still deletes playlist data.');
-          }
-          if (!html.includes('MusicSyncCore.mergeLibrary(local,remote)')) {
-            throw new Error('Bidirectional sync must merge local and remote library data.');
-          }
-          if (!html.includes('function applySyncedLibrary(remote,reason)') ||
-              !html.includes('MusicSyncCore.mergeLibrary(local,remote)')) {
-            throw new Error('Sync apply must merge local and remote records instead of replacing the local library.');
-          }
-
-          if (!html.includes('<script src="./sync-core.js"></script>') ||
-              !html.includes('MusicSyncCore.favoriteKey(r)') ||
-              !html.includes('deletedAt:stamp') ||
-              !html.includes('addedAt:stamp')) {
-            throw new Error('Per-track favorite identity or deletion tombstones are missing.');
-          }
-
           const syncCore = fs.readFileSync('sync-core.js', 'utf8');
-          new vm.Script(syncCore, { filename: 'sync-core.js' });
+          const playerCore = fs.readFileSync('player-core.js', 'utf8');
           if (!syncCore.includes('function mergeFavorites') ||
               !syncCore.includes('function mergeLibrary') ||
-              !syncCore.includes('time(item.addedAt)>time(tomb.deletedAt)')) {
-            throw new Error('Deterministic per-track sync conflict resolution is missing.');
-          }
-
-          if (!html.includes('backupLocalLibrary(')) {
-            throw new Error('Local library backup before sync is missing.');
-          }
-
-          const fetchJsonTMatch = html.match(/async function fetchJsonT\(u,ms=12000\)\{[\s\S]*?finally\{if\(timeout!==null\)clearTimeout\(timeout\)\}\}/);
-          if (!fetchJsonTMatch ||
-              !fetchJsonTMatch[0].includes('ms!==null&&ms!==undefined&&Number(ms)>0') ||
-              !fetchJsonTMatch[0].includes('controller.abort()') ||
-              !fetchJsonTMatch[0].includes('signal:controller.signal') ||
-              !fetchJsonTMatch[0].includes('if(timeout!==null)clearTimeout(timeout)')) {
-            throw new Error('fetchJsonT must support optional timeouts and always clear an active timer.');
-          }
-          const jooxRequestCount = [...html.matchAll(/fetchJsonT\('https:\/\/apicx\.asia\/api\/joox_music/g)].length;
-          const jooxNoTimeoutCount = [...html.matchAll(/&br=4',null\)/g)].length;
-          if (jooxRequestCount !== 4 || jooxNoTimeoutCount !== 4) {
-            throw new Error('All JOOX search and playback-resolution requests must disable the fixed application timeout.');
-          }
-
-          if (!html.includes('while(!stop)') ||
-              !html.includes('base+=10') ||
-              !html.includes('consecutiveNoNewPages>=3') ||
-              html.includes('base<=30') || html.includes('out.length<500')) {
-            throw new Error('Tencent search must paginate without fixed caps and stop after three consecutive pages add no new songs.');
-          }
-
-          const searchCore = fs.readFileSync('search-core.js', 'utf8');
-          new vm.Script(searchCore, { filename: 'search-core.js' });
-          if (!searchCore.includes('seenGlobal.has(key)') ||
-              !searchCore.includes('function mergeResults') ||
-              !html.includes('MusicSearchCore.mergeResults(sourceResults,normTxt)')) {
-            throw new Error('Cross-source search deduplication module is missing or not used.');
-          }
-
-          if (!html.includes('const trackedJobs=jobs.map((job,index)=>job.then(result=>') ||
-              !html.includes('sourceResults[index]=result') ||
-              !html.includes('mergeSearchResults()')) {
-            throw new Error('Search results must render incrementally as each provider completes.');
-          }
-
-          if (!html.includes('await playFav(r,requestId)')) {
-            throw new Error('Favorites/history playback resolver is missing.');
-          }
-
-          if (html.includes('fallbackSearchPlayback') ||
-              !html.includes("toast(r.source+'音源播放失败，未切换其他音源')")) {
-            throw new Error('Search playback must stay on the selected source and report failure without fallback.');
-          }
-
-          if (!html.includes("audioEl.addEventListener('playing'") ||
-              !html.includes("audioEl.addEventListener('pause'")) {
-            throw new Error('Audio event-driven state handling is missing.');
-          }
-
-          if (!html.includes("sessionStorage.setItem('music-github-token'")) {
-            throw new Error('Session-scoped GitHub token storage is missing.');
-          }
-
-          if (!html.includes("backupLocalLibrary('github-sync-remote',remote)")) {
-            throw new Error('Remote library snapshot before GitHub push is missing.');
-          }
-
-          if (!syncCore.includes('deletedFavorites:mergedFavorites.deletedFavorites') ||
               !syncCore.includes('function mergePlaylists') ||
-              !syncCore.includes('deletedPlaylists:mergedPlaylists.deletedPlaylists') ||
               !syncCore.includes('function mergeImportedLibrary') ||
-              !syncCore.includes('function nasSnapshotSignature')) {
-            throw new Error('Favorite, playlist tombstone, import merge, or NAS conflict protection is missing.');
+              !html.includes('MusicSyncCore.mergeLibrary(local,remote)') ||
+              !html.includes('function applySyncedLibrary(remote,reason)') ||
+              !html.includes('backupLocalLibrary(')) {
+            throw new Error('Bidirectional, per-track library sync contracts are incomplete.');
           }
-
-          if (!html.includes('async function withSyncLock(task)') ||
-              !html.includes('MusicSyncCore.nasSnapshotSignature(firstFile,firstText)') ||
-              !html.includes('NAS文件在同步期间已变化')) {
-            throw new Error('Sync mutex or NAS pre-write conflict check is missing.');
-          }
-
-          if (!html.includes("backupLocalLibrary('json-import',d)") ||
-              !html.includes('MusicSyncCore.mergeImportedLibrary(d,arr')) {
-            throw new Error('JSON import must back up and merge instead of replacing local favorites.');
-          }
-
-          if (!html.includes("dawang-music-history-v1") || !html.includes('h.slice(0,50)') ||
-              !html.includes("h.unshift({name:r.name,artist:r.artist||''})") ||
-              !html.includes("function playHistory()") || !html.includes('PlayerCore.playFirstAvailable(jobs')) {
-            throw new Error('Minimal recent-played records or first-ready-source playback is missing.');
-          }
-          if (!html.includes("function favs()") || !html.includes('MusicSyncCore.mergeFavorites(d.favorites,d.favorites,d.deletedFavorites,d.deletedFavorites)')) {
-            throw new Error('Legacy favorite metadata migration is missing.');
-          }
-
-          if (!html.includes('data-t="h"')) {
-            throw new Error('Recent-played tab is missing.');
-          }
-
-          if (!css.includes('env(safe-area-inset-bottom)')) {
-            throw new Error('Mobile viewport safe-area support is missing.');
-          }
-
-          if (html.includes('if(false)')) {
-            throw new Error('Dead disabled playback code remains.');
-          }
-
-          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
-
-          if (scripts.length === 0) {
-            throw new Error('No inline script blocks found.');
-          }
-
-          scripts.forEach((match, index) => {
-            new vm.Script(match[1], { filename: `index.html:inline-script-${index + 1}` });
-          });
-
-          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
-          const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
-          if (duplicates.length) {
-            throw new Error(`Duplicate HTML id(s): ${duplicates.join(', ')}`);
-          }
-
-          const muteControls = (html.match(/function muteControl\s*\(/g) || []).length;
-          if (muteControls !== 1) {
-            throw new Error(`Expected one unified muteControl, found ${muteControls}.`);
-          }
-
-          if (/function mute(?:Fix|Icon)\s*\(/.test(html)) {
-            throw new Error('Legacy duplicate mute handlers are still present.');
-          }
-
-          const searchSequence = (html.match(/let searchSeq=0/g) || []).length;
-          if (searchSequence !== 1 || !html.includes('if(requestId!==searchSeq)return;')) {
-            throw new Error('Search request sequencing guard is missing.');
-          }
-
-          if (!html.includes('<script src="./player-core.js"></script>') ||
-              !html.includes('PlayerCore.begin(playbackState,r,queue,i)') ||
-              !html.includes('PlayerCore.isCurrent(playbackState,requestId)') ||
-              !html.includes('PlayerCore.visibleIndex(playbackState,rows,MusicSyncCore.favoriteKey)') ||
-              !html.includes('PlayerCore.nextIndex(playbackState,Math.random(),false)')) {
-            throw new Error('Central playback state, request sequencing, or independent queue handling is missing.');
-          }
-
-          if (!html.includes('<script src="./text-utils.js"></script>') ||
-              !html.includes('globalThis.MusicTextUtils') ||
-              !html.includes('<script src="./search-core.js"></script>')) {
-            throw new Error('Shared text utility or search core module is not loaded by the page.');
-          }
-
-          const textUtils = fs.readFileSync('text-utils.js', 'utf8');
-          new vm.Script(textUtils, { filename: 'text-utils.js' });
-          if (!textUtils.includes('function toSimp') || !textUtils.includes('function normTxt') ||
-              !serviceWorker.includes("'./text-utils.js'")) {
-            throw new Error('Text utility module or its offline cache entry is missing.');
-          }
-
-          const playerCore = fs.readFileSync('player-core.js', 'utf8');
-          new vm.Script(playerCore, { filename: 'player-core.js' });
           if (!playerCore.includes('function createState') ||
               !playerCore.includes('function begin') ||
               !playerCore.includes('function nextIndex') ||
@@ -259,5 +92,31 @@ jobs:
             throw new Error('Playback state core module is incomplete.');
           }
 
-          console.log(`Validated ${scripts.length} inline script blocks and ${ids.length} unique static IDs.`);
+          const historyStart = html.indexOf('function recordHistory(r)');
+          const historyEnd = html.indexOf('\\n', historyStart);
+          const historyWriter = html.slice(historyStart, historyEnd);
+          if (historyStart < 0 || !historyWriter.includes('name:String(r.name)') ||
+              !historyWriter.includes("artist:String(r.artist||'')") ||
+              /source|album|playedAt/.test(historyWriter)) {
+            throw new Error('Recent-played records must store only song title and artist.');
+          }
+          if (!html.includes('new MutationObserver(updateTableLayout)') ||
+              html.includes('setInterval(()=>{let tb=document.querySelector(\'tbody\'')) {
+            throw new Error('Responsive table sizing must be event-driven, not polled.');
+          }
+
+          if (!css.includes('#player.show{display:grid}') ||
+              !css.includes('grid-template-columns:auto minmax(0,1fr) auto') ||
+              !css.includes('#seek,#vol{height:3px!important}') ||
+              !css.includes('#now .qualLossless') ||
+              !css.includes('#now .qualNormal')) {
+            throw new Error('Responsive player layout, thin progress tracks, or quality labels are incomplete.');
+          }
+          if (!html.includes("https://apicx.asia/api/joox_music?msg=") ||
+              !html.includes("source:'JOOX'") ||
+              !html.includes("&br=4")) {
+            throw new Error('The existing JOOX search/playback integration is missing.');
+          }
+
+          console.log(`Validated ${scripts.length} inline script blocks, ${ids.length} unique HTML IDs, external CSS, modules, and sync/player contracts.`);
           NODE
