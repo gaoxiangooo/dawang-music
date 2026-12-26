@@ -275,7 +275,9 @@ $('mode').onclick=e=>{e.stopPropagation();playbackState.mode=(playbackState.mode
 renderMode();
 $('pfav').onclick=()=>playbackState.track?toggleFav(playbackState.track):toast('先选一首歌');
 $('pdown').onclick=()=>{let a=$('audio');if(!a.src){toast('先播放一首歌再下载');return}let l=document.createElement('a');l.href=a.src;l.download=(playbackState.track?playbackState.track.name:'music');l.click()};
-let syncInFlight=false;\nfunction lib(){try{return JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){return{}}}\nasync function withSyncLock(task){if(syncInFlight){toast('同步正在进行，请稍后');return}syncInFlight=true;try{return await task()}finally{syncInFlight=false}}
+let syncInFlight=false;
+function lib(){try{return JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){return{}}}
+async function withSyncLock(task){if(syncInFlight){toast('同步正在进行，请稍后');return}syncInFlight=true;try{return await task()}finally{syncInFlight=false}}
 function saveLib(d){d.updatedAt=new Date().toISOString();localStorage.setItem('pikachu-music-library-v1',JSON.stringify(d))}
 function backupLocalLibrary(reason,d){try{const key='music-library-backup-'+Date.now()+'-'+reason;localStorage.setItem(key,JSON.stringify({savedAt:new Date().toISOString(),reason,data:d}));const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('music-library-backup-'))keys.push(k)}keys.sort();while(keys.length>5)localStorage.removeItem(keys.shift());return true}catch(e){return false}}
 function mergeLibraryArray(remoteList,localList){const merged=[],seen=new Set();for(const item of [...(Array.isArray(remoteList)?remoteList:[]),...(Array.isArray(localList)?localList:[])]){const key=item&&(item.uid||item.id)||((item&&(item.name||item.title))?String(item.name||item.title)+'|'+String(item.artist||''):JSON.stringify(item));if(seen.has(key))continue;seen.add(key);merged.push(item)}return merged}
