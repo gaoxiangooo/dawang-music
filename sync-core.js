@@ -3,7 +3,7 @@
   if(typeof module==='object'&&module.exports)module.exports=api;
   else root.MusicSyncCore=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
-  const cleanText=value=>String(value??'').normalize('NFKC').trim().replace(/\\s+/g,' ').toLocaleLowerCase();
+  const cleanText=value=>String(value??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase();
   const time=value=>{
     if(typeof value==='number'&&Number.isFinite(value))return value;
     const parsed=value?Date.parse(value):0;
