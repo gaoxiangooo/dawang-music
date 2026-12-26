@@ -25,8 +25,13 @@ test('a later re-add wins over an older deletion tombstone',()=>{
   assert.equal(result.favorites.length,1);
 });
 
-test('album is part of the stable favorite identity',()=>{
-  assert.notEqual(Sync.favoriteKey({name:'同名歌曲',artist:'同一歌手',album:'专辑 A'}),Sync.favoriteKey({name:'同名歌曲',artist:'同一歌手',album:'专辑 B'}));
+test('favorite identity uses only song title and artist',()=>{
+  assert.equal(Sync.favoriteKey({name:'同名歌曲',artist:'同一歌手',album:'专辑 A'}),Sync.favoriteKey({name:'同名歌曲',artist:'同一歌手',album:'专辑 B'}));
+});
+
+test('favorite records normalize to song title and artist plus sync metadata only',()=>{
+  const result=Sync.mergeFavorites([{name:'只保留歌曲',artist:'歌手',album:'旧专辑',source:'JOOX',addedAt:'2026-12-25T00:00:00Z'}],[]);
+  assert.deepEqual(result.favorites[0],{uid:Sync.favoriteKey({name:'只保留歌曲',artist:'歌手'}),name:'只保留歌曲',artist:'歌手',addedAt:'2026-12-25T00:00:00Z'});
 });
 
 test('library merge preserves independent playlists and deletion markers',()=>{
@@ -89,6 +94,8 @@ test('remote serialization preserves favorites, playlists, and deletion tombston
   assert.equal(remote.favorites.length,1);
   assert.equal(remote.deletedFavorites.length,0);
   assert.equal(remote.favorites[0].title,'保留歌曲');
+  assert.equal(Object.hasOwn(remote.favorites[0],'album'),false);
+  assert.equal(Object.hasOwn(remote.favorites[0],'source'),false);
   assert.equal(remote.playlists[0].uid,'list');
   assert.equal(remote.deletedPlaylists[0].uid,'deleted');
 });
