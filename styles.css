@@ -288,3 +288,9 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 @media (max-width:760px) and (orientation:portrait){
   #timeRow{margin-top:2.2vh!important}
 }
+
+
+/* Mobile portrait: move the duration text toward the seek bar without shifting the seek row. */
+@media (max-width:760px) and (orientation:portrait){
+  #timeRow{margin-top:5px!important;margin-bottom:-5px!important}
+}
