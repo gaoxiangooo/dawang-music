@@ -374,3 +374,20 @@ nav button.on{
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+
+
+/* Desktop search results: center the 收藏 heading on the same axis as each heart control. */
+@media (min-width:761px){
+  #wrap table thead th:last-child,
+  #wrap table tbody td.heart{
+    text-align:center!important;
+    vertical-align:middle!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  #wrap table tbody td.heart .heart-icon{
+    display:inline-block!important;
+    vertical-align:middle!important;
+    margin:0 auto!important;
+  }
+}
