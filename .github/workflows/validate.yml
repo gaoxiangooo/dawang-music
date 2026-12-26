@@ -75,10 +75,8 @@ jobs:
               html.includes('delete d.deletedPlaylists') || html.includes('delete out.deletedPlaylists')) {
             throw new Error('A sync path still deletes playlist data.');
           }
-          if (!html.includes('MusicSyncCore.mergeLibrary(local,remote)') ||
-              !html.includes('playlists:mergeUnique(r.playlists,l.playlists)') ||
-              !html.includes('deletedPlaylists:mergeUnique(r.deletedPlaylists,l.deletedPlaylists)')) {
-            throw new Error('Bidirectional sync must merge playlists and deletion markers from both devices.');
+          if (!html.includes('MusicSyncCore.mergeLibrary(local,remote)')) {
+            throw new Error('Bidirectional sync must merge local and remote library data.');
           }
           if (!html.includes('function applySyncedLibrary(remote,reason)') ||
               !html.includes('MusicSyncCore.mergeLibrary(local,remote)')) {
@@ -150,8 +148,9 @@ jobs:
           }
 
           if (!syncCore.includes('deletedFavorites:mergedFavorites.deletedFavorites') ||
+              !syncCore.includes('playlists:mergeUnique(r.playlists,l.playlists)') ||
               !syncCore.includes('deletedPlaylists:mergeUnique(r.deletedPlaylists,l.deletedPlaylists)')) {
-            throw new Error('Favorite and playlist deletion records must be merged from both devices.');
+            throw new Error('Favorite, playlist, and deletion records must be merged from both devices.');
           }
 
           if (!html.includes("dawang-music-history-v1") || !html.includes('h.slice(0,50)')) {
