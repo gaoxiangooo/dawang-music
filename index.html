@@ -291,7 +291,7 @@ function applySyncedLibrary(remote,reason){
  const merged=MusicSyncCore.mergeLibrary(local,remote);
  saveLib(merged);
  if(tab==='f')rows=favs().map(x=>({name:x.name||x.title||x.song,artist:x.artist||x.singer,album:x.album||'',source:''}));
- render();
+ syncCurrentIndex();render();
  return merged;
 }
 async function syncNasBidirectional(){
