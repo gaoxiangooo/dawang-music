@@ -1,42 +1,46 @@
-# 大王的音乐站
+# Dawang Music
 
-个人自用音乐搜索与播放页面。
+A personal-use web music search and playback application.
 
-## 当前功能
+## Features
 
-- 单页音乐搜索与播放，支持四个音源并行搜索、收藏、最近播放、播放模式和下载入口；搜索结果跨音源去重，腾讯分页无固定页数/结果数量上限。
-- 当前代码接入四个搜索服务：酷我（oiapi.net）、落月/腾讯音乐（vkeys.cn）、QQ（tang.api.s01s.cn）和 JOOX（apicx.asia）。第三方服务由各自提供方维护，可用性、接口格式和访问策略可能变化。
-- 收藏数据可通过 JSON 导出/导入，并可使用 GitHub 或 NAS 文件进行同步。
-- `playlists.json` 使用 `favorites`、`playlists`、`deletedPlaylists`、`deletedFavorites` 等字段保存同步数据。当前页面的主要管理界面仍以收藏列表为主；保留歌单数据不代表页面已经提供完整的歌单编辑功能。
+- Single-page music search and playback with parallel searches across four music sources, favorites, recently played tracks, playback modes, and download links. Search results are deduplicated across sources. Tencent search supports pagination without a fixed page or result-count limit.
+- The current code integrates four search services: Kuwo (oiapi.net), Luoyue/Tencent Music (vkeys.cn), QQ Music (tang.api.s01s.cn), and JOOX (apicx.asia). These third-party services are maintained by their respective providers; availability, API formats, and access policies may change.
+- Favorite data can be exported to or imported from JSON, and synchronized through GitHub or a NAS file.
+- `playlists.json` stores synchronization data in fields such as `favorites`, `playlists`, `deletedPlaylists`, and `deletedFavorites`. The current page's primary management interface is still the favorites list. Retaining playlist data does not mean that the page already provides full playlist-editing functionality.
 
-## 同步与数据安全
+## Synchronization and Data Safety
 
-- GitHub/NAS 同步先备份本机数据；GitHub 同步还会备份远端快照。备份最多保留最近 5 份。清理浏览器站点数据前，请先导出 JSON。
-- GitHub/NAS 同步按歌曲标题和歌手生成稳定标识，合并两端各自新增的收藏；取消收藏会写入带时间戳的删除记录，较新的重新收藏可以覆盖旧删除记录。歌单删除标记会过滤未在删除后更新的旧歌单；明确在删除后更新的歌单可重新出现。JSON 导入会先备份，再与本机收藏合并，不替换现有收藏、歌单或删除记录。GitHub 推送依赖 Contents API 文件 SHA；发生并发修改或权限错误时停止并重新同步。NAS 同步会在写入前重新读取并比对文件版本、写入后读回校验；由于浏览器文件接口没有跨设备原子比较交换，极短的跨设备并发窗口仍无法完全消除，检测到变化时会停止写入而不强行覆盖。当前浏览器标签页内的 NAS/GitHub 同步操作使用互斥锁，防止重复并发启动。
-- GitHub 同步令牌优先保存在当前浏览器会话的 `sessionStorage`；旧版 `localStorage` 令牌会在首次同步时迁移并清除旧存储。建议使用仅授权本仓库、仅授予 `Contents: Read and write` 的 Fine-grained Personal Access Token，并设置有效期。任何能在本网站同源环境执行的脚本都可能读取浏览器会话中的令牌。
-- JOOX 请求参数中包含前端可见的访问 token。该值已在公开仓库历史中出现，必须视为已公开；如果它是私密凭证，应在服务提供方处轮换。静态前端无法保密第三方凭证，彻底整改需要部署带服务端密钥的代理（例如 Cloudflare Worker）并将凭证配置为服务端 Secret。当前仓库尚未绑定该代理，因此本项仍是待部署的安全事项。
-- 仓库为公开仓库，`playlists.json` 的收藏与歌单数据可被任何人读取。不要同步不希望公开的数据。
+- GitHub/NAS synchronization backs up local data first. GitHub synchronization also backs up a remote snapshot. Up to the five most recent backups are retained. Export your JSON data before clearing browser site data.
+- GitHub/NAS synchronization generates stable identifiers from song titles and artist names, then merges favorites independently added on either side. Removing a favorite creates a timestamped deletion record; a more recent re-addition can override an older deletion record. Playlist deletion markers filter out old playlists that have not been updated since deletion; a playlist explicitly updated after deletion can reappear. JSON imports create a backup first, then merge with local favorites rather than replacing existing favorites, playlists, or deletion records. GitHub pushes rely on the file SHA from the Contents API; synchronization stops on concurrent modifications or permission errors and requires a new sync attempt. NAS synchronization rereads and compares the file version before writing, then reads the file back for verification. Because the browser file API does not provide an atomic cross-device compare-and-swap operation, a very small cross-device concurrency window cannot be eliminated completely. If a change is detected, writing is stopped rather than forcibly overwriting the file. Within the current browser tab, NAS/GitHub synchronization operations use a mutex to prevent duplicate concurrent starts.
+- GitHub synchronization tokens are preferentially stored in the current browser session's `sessionStorage`. Tokens stored by older versions in `localStorage` are migrated on the first sync and removed from the old storage. Use a fine-grained Personal Access Token limited to this repository, grant only `Contents: Read and write`, and set an expiration date. Any script that can execute in this website's same-origin context may be able to read the browser session token.
+- The JOOX request parameters include a frontend-visible access token. This value has appeared in the public repository history and must be treated as public. If it is a private credential, rotate it with the service provider. A static frontend cannot keep third-party credentials secret. A complete remediation requires a server-side proxy with server-side secrets (for example, a Cloudflare Worker) and configuring the credential as a server-side Secret. This repository is not yet connected to such a proxy, so this remains an outstanding security task.
+- This is a public repository. Favorites and playlist data in `playlists.json` can be read by anyone. Do not sync data that you do not want to make public.
 
+## Search and Playback Reliability
 
-## 搜索与播放可靠性
+- Search requests use application-level timeouts configured by `fetchJsonT`: ordinary sources default to 12 seconds, while some endpoints use 4–8 seconds. JOOX search and playback URL resolution do not use a fixed application-level timeout. Other sources return and display independently while a JOOX request continues; JOOX results are merged incrementally when available. A slow JOOX response does not block results from other sources or get prematurely marked as failed by an 8-second timeout. The display order remains Kuwo, Luoyue, QQ, and JOOX, and ranking within each source is preserved.
+- Tencent search requests pages continuously in batches of 10, with no fixed page-count or result-count limit. It stops after three consecutive pages without new songs (including empty pages, duplicate pages, or consecutive request failures) to prevent abnormal API behavior from causing an infinite loop. Results are deduplicated across sources using normalized song titles, artist names, and album names.
+- Favorite and recently played records retain only song titles and artist names (apart from internal identifiers and timestamps required for favorite synchronization). They do not store source, album, or playback URL information. Older records are cleaned into the new format when read. Whenever a favorite or recently played track is selected, all sources are resolved in parallel again. Playback starts as soon as the first candidate returns a playable URL. If a lossless candidate becomes available later, playback switches to it automatically when the same track is still playing, while attempting to preserve playback progress. The next candidate is tried only if the first candidate fails to play. Initial playback is never delayed while waiting for lossless audio, and stale requests cannot replace a newly selected track.
+- The play/pause button state is synchronized with the audio element's play, pause, and error events. Recently played tracks are stored only in the current browser and are limited to the latest 50 tracks; they are not automatically uploaded to GitHub or NAS.
+- The layout adapts to dynamic viewport sizes and iPhone safe areas. Touch controls use a basic minimum touch-target size.
+- A Web App Manifest, SVG icon, and Service Worker are provided. The app can be installed in supported HTTPS static-hosting environments and caches the application shell for offline access. Music search, playback URL resolution, and audio playback still require a network connection when offline; audio files are not cached.
+- CI checks responsive-layout contracts across mobile portrait, mobile landscape, small-phone, tablet, and desktop breakpoints. It verifies that the search bar, tabs, and synchronization toolbar have matching heights. These static checks are not a substitute for screenshots on real devices. CI also does not replace actual music-source playback tests or iOS Home Screen installation verification.
 
-- 搜索请求由 `fetchJsonT` 设置应用层超时：普通音源默认 12 秒或按接口单独设置 4–8 秒；JOOX 搜索与播放地址解析不设置应用层固定超时。搜索时其他音源先独立返回并显示，JOOX 继续等待，返回后再增量合并；JOOX 长时间无响应不会阻塞其他音源结果，也不会被 8 秒超时提前判失败。显示顺序仍固定为酷我、落月、QQ、JOOX，各音源内部排名不变。
-- 腾讯搜索按每批 10 页持续请求，不设置固定页数或结果数量上限；遇到连续 3 页没有新增歌曲（包括空页、重复页或连续请求失败）时停止，避免接口异常导致无限循环。跨音源按规范化后的歌曲名、歌手和专辑去重。
-- 收藏与最近播放的歌曲记录只保留歌曲名、歌手名（收藏同步所需的内部标识和时间戳除外），不保存音源、专辑或播放地址；旧记录会在读取时清理为新格式。每次点击收藏/最近播放歌曲时，重新并行解析各音源，哪个候选先取得可播放地址就先启动播放；若后续无损候选返回且当前仍是同一首歌、仍在播放，则自动切换到无损并尽量保持播放进度。首个候选播放失败才尝试下一个；不会为等待无损而延迟首播，也不会让旧请求覆盖新歌曲。
-- 播放按钮状态由 audio 元素的播放、暂停、错误事件同步。最近播放记录仅保存在当前浏览器，最多保留 50 首，不会自动上传到 GitHub/NAS。
-- 页面适配动态视口和 iPhone 安全区域；触控按钮设置了基本触控尺寸。
-- 提供 Web App Manifest、SVG 图标和 Service Worker，可在支持的 HTTPS 静态托管环境安装，并缓存页面外壳供离线打开。离线状态下音乐搜索、播放地址获取和音频播放仍需要网络；本功能不缓存音频文件。
-- CI 会检查响应式布局契约，覆盖手机竖屏、手机横屏、小屏手机、平板/桌面断点，并验证搜索栏、标签页和同步工具栏高度一致；这些静态检查不等于真实设备截图测试。CI 也不代替实际音源播放测试或 iOS 主屏幕安装验证。
+## Project Structure
 
-## 项目结构
+- Page structure and interaction logic are in `index.html`.
+- Traditional/Simplified Chinese conversion and search-text normalization are in `text-utils.js`.
+- Cross-source search-result deduplication is in `search-core.js`.
+- Synchronization and player state are managed by `sync-core.js` and `player-core.js`, respectively.
+- Styles are maintained separately in `styles.css`.
+- PWA files are `manifest.webmanifest`, `sw.js`, and `icon.svg`.
 
-- 页面结构与交互逻辑位于 `index.html`；繁简转换与搜索文本规范化位于独立的 `text-utils.js`，跨音源搜索结果去重位于 `search-core.js`；同步和播放器状态分别由 `sync-core.js`、`player-core.js` 管理。样式独立维护在 `styles.css`；PWA 文件为 `manifest.webmanifest`、`sw.js` 和 `icon.svg`。
+## Development Checks
 
-## 开发检查
+GitHub Actions checks inline JavaScript and synchronization-core module syntax, static HTML IDs, key player/search constraints, and synchronization-merge unit tests. Passing CI means only that these automated checks passed; it does not mean that end-to-end tests have been completed for real music sources, mobile Safari, or background playback.
 
-GitHub Actions 会检查内联 JavaScript 和同步核心模块语法、静态 HTML ID、关键播放器/搜索约束，并运行同步合并单元测试。CI 通过只表示这些自动化检查通过，不等于已完成真实音源、移动端 Safari 或后台播放的端到端测试。
+## Sources and License
 
-## 来源与许可
-
-- 接口逻辑借鉴 [CharlesPikachu/musicsquare](https://github.com/CharlesPikachu/musicsquare)。请同时遵守该项目的 Apache License 2.0；本仓库附带相应 LICENSE 文件。
-- 页面布局与交互为本项目实现。第三方音乐服务及其数据、商标和内容分别受其服务条款及权利人规则约束。
+- The API integration logic is based in part on [CharlesPikachu/musicsquare](https://github.com/CharlesPikachu/musicsquare). Please also comply with that project's Apache License 2.0. The corresponding `LICENSE` file is included in this repository.
+- The page layout and interactions are implemented by this project. Third-party music services, their data, trademarks, and content remain subject to their respective terms of service and rights-holder policies.
