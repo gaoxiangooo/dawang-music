@@ -616,7 +616,7 @@ td:first-child .cell{gap:clamp(4px,.6vw,10px)}
 
 <style id="adaptive-layout-v3">
 /* Adaptive layout v3: keep desktop tables, use readable compact song cards on phones. */
-@media (max-width:760px){
+@media (max-width:760px), (orientation:landscape) and (max-height:600px) and (max-width:1100px){
   #wrap{overflow-x:hidden!important;overflow-y:auto!important}
   #wrap table,#wrap tbody{display:block!important;width:100%!important;max-width:100%!important}
   #wrap thead{display:none!important}
