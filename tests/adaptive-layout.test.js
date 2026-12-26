@@ -6,7 +6,7 @@ const html = fs.readFileSync('index.html', 'utf8');
 const start = html.indexOf('<style id="adaptive-layout-v3">');
 const end = start < 0 ? -1 : html.indexOf('</style>', start);
 const css = start >= 0 && end >= 0 ? html.slice(start, end + 8) : '';
-const styles = [...html.matchAll(/<style([^>]*)>([\\s\\S]*?)<\\/style>/gi)];
+const styles = [...html.matchAll(/<style([^>]*)>([\s\S]*?)<\/style>/gi)];
 
 test('adaptive layout stylesheet exists and has balanced rules', () => {
   assert.ok(css, 'adaptive layout stylesheet is missing');
