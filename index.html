@@ -191,7 +191,7 @@ async function playFav(r,requestId){
 async function play(i,queue=rows){
  let r=queue[i];if(!r){toast('没有可播放的歌曲');return}
  let requestId=PlayerCore.begin(playbackState,r,queue,i),audio=$('audio');
- audio.pause();r.quality='';syncCurrentIndex();setNow(r);render();setPlayerOpen(true);$('now').textContent=r.name+' '+r.artist;
+ audio.pause();audio.removeAttribute('src');audio.load();r.quality='';syncCurrentIndex();setNow(r);render();setPlayerOpen(true);$('now').textContent=r.name+' '+r.artist;
  fetch('https://itunes.apple.com/search?term='+encodeURIComponent(r.name+' '+r.artist)+'&media=music&limit=1').then(x=>x.json()).then(j=>{
   if(!PlayerCore.isCurrent(playbackState,requestId))return;
   let cover=j.results&&j.results[0]&&j.results[0].artworkUrl100;if(cover)$('cover').src=cover.replace('100x100','300x300');
@@ -254,6 +254,7 @@ async function play(i,queue=rows){
 $('go').onclick=search;$('kw').onkeydown=e=>{if(e.key=='Enter')search()};
 $('play').onclick=()=>{
  let a=$('audio');
+ if(playbackState.status==='loading'){toast('正在获取播放地址');return}
  if(!a.src){
   if(playbackState.queue.length&&playbackState.queueIndex>=0)play(playbackState.queueIndex,playbackState.queue);
   else if(rows.length)play(Math.max(0,cur),rows);
