@@ -49,3 +49,10 @@ test('top controls keep equal-height tabs and full-width active fill', () => {
   assert.ok(css.includes('nav button.on{background:rgba(49,194,124,.22)!important'));
   assert.ok(css.includes('#tools button{height:100%!important;min-height:0!important'));
 });
+
+test('search result favorite states use the same heart outline geometry', () => {
+  assert.ok(html.includes('class="heart-icon"'));
+  assert.ok(html.includes("fill=\"'+(isFav(r)?'currentColor':'none')+'\""));
+  assert.ok(html.includes('stroke="currentColor" stroke-width="1.8"'));
+  assert.ok(!html.includes("isFav(r)?'♥':'♡'"));
+});
