@@ -6,6 +6,14 @@ const html = fs.readFileSync('index.html', 'utf8');
 const start = html.indexOf('<style id="adaptive-layout-v3">');
 const end = start < 0 ? -1 : html.indexOf('</style>', start);
 const css = start >= 0 && end >= 0 ? html.slice(start, end + 8) : '';
+const styles = [];
+for (let pos = 0; (pos = html.indexOf('<style', pos)) >= 0;) {
+  const openEnd = html.indexOf('>', pos);
+  const close = html.indexOf('</style>', openEnd);
+  if (openEnd < 0 || close < 0) break;
+  styles.push([null, html.slice(pos + 6, openEnd), html.slice(openEnd + 1, close)]);
+  pos = close + 8;
+}
 
 test('adaptive layout stylesheet exists and has balanced rules', () => {
   assert.ok(css, 'adaptive layout stylesheet is missing');
@@ -28,14 +36,18 @@ test('phone and narrow landscape results use compact cards with all metadata', (
   assert.ok(css.includes('body.historyTab'));
 });
 
-test('mobile player keeps cover, current track, controls, time, and seek visible', () => {
-  assert.ok(css.includes('#cover{display:block!important'));
-  assert.ok(css.includes('#now{display:block!important'));
-  assert.ok(css.includes('grid-column:1/-1;grid-row:2;order:3'));
-  assert.ok(css.includes('#timeRow{position:static!important'));
-  assert.ok(css.includes('#seek{flex:2 1 0!important'));
-  assert.ok(css.includes('width:calc((100% - 9px)*2/3)!important'));
-  assert.ok(css.includes('align-self:flex-start!important'));
+test('QQ-style player keeps track info, transport, timeline, and actions in separate adaptive regions', () => {
+  const player = styles.find(x => x[1].includes('qq-player-layout-v3'))?.[2] || '';
+  assert.ok(player.includes('.qq-player-layout{'));
+  assert.ok(player.includes('.qq-track{'));
+  assert.ok(player.includes('#ctl{'));
+  assert.ok(player.includes('.qq-player-progress{'));
+  assert.ok(player.includes('.qq-player-actions{'));
+  assert.ok(player.includes('#cover{'));
+  assert.ok(player.includes('#now{'));
+  assert.ok(player.includes('#seek{'));
+  assert.ok(player.includes('@media (max-width:760px) and (orientation:portrait)'));
+  assert.ok(player.includes('@media (orientation:landscape) and (max-height:600px) and (max-width:1100px)'));
 });
 
 test('mobile landscape and desktop retain separate sizing rules', () => {
