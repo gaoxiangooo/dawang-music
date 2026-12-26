@@ -4,7 +4,7 @@
   else root.MusicSearchCore=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   function mergeResults(sourceResults,normalizeText){
-    const normalize=typeof normalizeText==='function'?normalizeText:value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\\s\\p{P}\\p{S}]+/gu,'');
+    const normalize=typeof normalizeText==='function'?normalizeText:value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
     const seenGlobal=new Set(),merged=[];
     for(let sourceIndex=0;sourceIndex<sourceResults.length;sourceIndex++){
       for(const item of sourceResults[sourceIndex]||[]){
