@@ -11,6 +11,14 @@ test('table layout updates on row, body-state, and viewport changes without poll
   assert.ok(!html.includes("setInterval(()=>{let tb=document.querySelector('tbody'"));
 });
 
+test('favorite playback starts from first available source and can upgrade later',()=>{
+  assert.ok(html.includes('upgradeFavoriteToLossless'));
+  assert.ok(html.includes('c=>upgradeFavoriteToLossless(c,r,requestId,a)'));
+  assert.ok(html.includes("toast('已自动升级到无损音质')"));
+  assert.ok(html.includes('window.__qualityUpgrade.wantsPlay=!window.__qualityUpgrade.wantsPlay'));
+  assert.ok(html.includes('window.__qualityUpgrade.requestId===playbackState.requestId'));
+});
+
 test('recent-played records persist only song title and artist',()=>{
   const start=html.indexOf('function recordHistory(r)');
   const end=html.indexOf('\n',start);
