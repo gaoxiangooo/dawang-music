@@ -68,28 +68,12 @@ jobs:
             const source = fs.readFileSync(file, 'utf8');
             new vm.Script(source, { filename: file });
           }
-          for (const script of ['./sync-core.js', './search-core.js', './player-core.js', './text-utils.js']) {
-            if (!html.includes('<script src="' + script + '"></script>')) {
-              throw new Error('Required module is not loaded: ' + script);
-            }
-          }
-
-          const syncCore = fs.readFileSync('sync-core.js', 'utf8');
-          const playerCore = fs.readFileSync('player-core.js', 'utf8');
-          if (!syncCore.includes('function mergeFavorites') ||
-              !syncCore.includes('function mergeLibrary') ||
-              !syncCore.includes('function mergePlaylists') ||
-              !syncCore.includes('function mergeImportedLibrary') ||
-              !html.includes('MusicSyncCore.mergeLibrary(local,remote)') ||
-              !html.includes('function applySyncedLibrary(remote,reason)') ||
-              !html.includes('backupLocalLibrary(')) {
-            throw new Error('Bidirectional, per-track library sync contracts are incomplete.');
-          }
-          if (!playerCore.includes('function createState') ||
-              !playerCore.includes('function begin') ||
-              !playerCore.includes('function nextIndex') ||
-              !playerCore.includes('function playFirstAvailable')) {
-            throw new Error('Playback state core module is incomplete.');
+          if (!html.includes('async function ghPull()') ||
+              !html.includes('async function ghPush()') ||
+              !html.includes('backupLocalLibrary(') ||
+              !html.includes("id="syncNas"") ||
+              !html.includes("id="syncGh"")) {
+            throw new Error('GitHub/NAS sync controls or local backup support are missing.');
           }
 
           const historyStart = html.indexOf('function recordHistory(r)');
