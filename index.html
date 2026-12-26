@@ -188,9 +188,69 @@ async function playFav(r,requestId){
  if(PlayerCore.isCurrent(playbackState,requestId)&&!started&&kuwoHold)started=await tryPlay(kuwoHold);
  if(PlayerCore.isCurrent(playbackState,requestId)&&!started){PlayerCore.setStatus(playbackState,'error');toast('没有可用的播放地址，请稍后重试')}
 }
-async function play(i){let requestId=++playSeq;let r=rows[i];if(!r){toast('没有可播放的歌曲');return}cur=i;r.quality='';setNow(r);render();setPlayerOpen(true);$('now').textContent=r.name+' '+r.artist;;fetch('https://itunes.apple.com/search?term='+encodeURIComponent(r.name+' '+r.artist)+'&media=music&limit=1').then(x=>x.json()).then(j=>{if(requestId!==playSeq)return;let a=j.results&&j.results[0]&&j.results[0].artworkUrl100;if(a)$('cover').src=a.replace('100x100','300x300')}).catch(()=>{});
-try{if(tab=='f'||tab=='h'){await playFav(r,requestId);return}
-if(r.joox){let jj=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(r.kw)+'&n='+r.joox+'&token=f84ao9lMF_q7husBWRfgUw&br=4',8000);if(requestId!==playSeq)return;let pl=jj.data&&jj.data['播放链接'];r.quality=pl&&Object.keys(pl)[0]?Object.keys(pl)[0]:'';if(r.quality)setNow(r);let u=typeof pl=='string'?pl:(pl&&Object.values(pl)[0]);if(u){let a=$('audio');a.src=u.replace('http://','https://');await a.play();if(requestId!==playSeq)return;$('play').innerHTML=ICON.pause;return}throw new Error('JOOX无播放链接')}if(r.mid){let lj=await fetchJsonT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(r.mid),8000);if(requestId!==playSeq)return;let u=lj.data&&lj.data.url;r.quality=(lj.data&&lj.data.kbps)?(parseInt(lj.data.kbps)>320?'FLAC':lj.data.kbps+'k'):'';if(r.quality)setNow(r);if(u){let a=$('audio');a.src=u.replace('http://','https://');await a.play();if(requestId!==playSeq)return;$('play').innerHTML=ICON.pause;return}throw new Error('落月无播放链接')}if(r.url){if(r.picture)$('cover').src=r.picture;$('audio').src=r.url;await $('audio').play();if(requestId!==playSeq)return;$('play').innerHTML=ICON.pause;return}if(r.qqmid){let dj=await fetchJsonT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(r.kw||r.name)+'&type=json&mid='+encodeURIComponent(r.qqmid),4000);if(requestId!==playSeq)return;let u=dj.song_play_url_sq||dj.song_play_url_pq||dj.song_play_url_hq||dj.song_play_url_standard||dj.song_play_url;r.quality=(dj.song_play_url_sq||dj.song_play_url_pq)?'FLAC':'';if(r.quality)setNow(r);if(dj.album_pic)$('cover').src=dj.album_pic;if(u){$('audio').src=u;await $('audio').play();if(requestId!==playSeq)return;$('play').innerHTML=ICON.pause;return}throw new Error('QQ无播放链接')}let j=await fetchJsonT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(r.name+' '+r.artist)+'&n=1',8000);if(requestId!==playSeq)return;let url=j.data&&j.data.url;r.quality=url&&url.match(/bitrate\$(\d+)/)?url.match(/bitrate\$(\d+)/)[1]+'k':'';if(r.quality)setNow(r);if(j.data&&j.data.picture)$('cover').src=j.data.picture;if(url){$('audio').src=url.replace('http://','https://');await $('audio').play();if(requestId!==playSeq)return;$('play').innerHTML=ICON.pause;}else throw new Error('酷我无播放链接')}catch(e){if(requestId!==playSeq)return;toast(r.source+'音源播放失败，未切换其他音源')}}
+async function play(i,queue=rows){
+ let r=queue[i];if(!r){toast('没有可播放的歌曲');return}
+ let requestId=PlayerCore.begin(playbackState,r,queue,i),audio=$('audio');
+ audio.pause();r.quality='';syncCurrentIndex();setNow(r);render();setPlayerOpen(true);$('now').textContent=r.name+' '+r.artist;
+ fetch('https://itunes.apple.com/search?term='+encodeURIComponent(r.name+' '+r.artist)+'&media=music&limit=1').then(x=>x.json()).then(j=>{
+  if(!PlayerCore.isCurrent(playbackState,requestId))return;
+  let cover=j.results&&j.results[0]&&j.results[0].artworkUrl100;if(cover)$('cover').src=cover.replace('100x100','300x300');
+ }).catch(()=>{});
+ try{
+  if(tab==='f'||tab==='h'){await playFav(r,requestId);return}
+  if(r.joox){
+   let jj=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(r.kw)+'&n='+r.joox+'&token=f84ao9lMF_q7husBWRfgUw&br=4',8000);
+   if(!PlayerCore.isCurrent(playbackState,requestId))return;
+   let pl=jj.data&&jj.data['播放链接'];r.quality=pl&&Object.keys(pl)[0]?Object.keys(pl)[0]:'';
+   let u=typeof pl==='string'?pl:(pl&&Object.values(pl)[0]);
+   if(!u)throw new Error('JOOX无播放链接');
+   PlayerCore.setSource(playbackState,r.source);if(r.quality)setNow(r);
+   audio.src=u.replace('http://','https://');await audio.play();
+   if(!PlayerCore.isCurrent(playbackState,requestId)){audio.pause();return}
+   return;
+  }
+  if(r.mid){
+   let lj=await fetchJsonT('https://api.vkeys.cn/music/tencent/song/link?mid='+encodeURIComponent(r.mid),8000);
+   if(!PlayerCore.isCurrent(playbackState,requestId))return;
+   let u=lj.data&&lj.data.url;r.quality=lj.data&&lj.data.kbps?(parseInt(lj.data.kbps)>320?'FLAC':lj.data.kbps+'k'):'';
+   if(!u)throw new Error('落月无播放链接');
+   PlayerCore.setSource(playbackState,r.source);if(r.quality)setNow(r);
+   audio.src=u.replace('http://','https://');await audio.play();
+   if(!PlayerCore.isCurrent(playbackState,requestId)){audio.pause();return}
+   return;
+  }
+  if(r.url){
+   if(r.picture)$('cover').src=r.picture;
+   PlayerCore.setSource(playbackState,r.source);audio.src=r.url;await audio.play();
+   if(!PlayerCore.isCurrent(playbackState,requestId)){audio.pause();return}
+   return;
+  }
+  if(r.qqmid){
+   let dj=await fetchJsonT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(r.kw||r.name)+'&type=json&mid='+encodeURIComponent(r.qqmid),4000);
+   if(!PlayerCore.isCurrent(playbackState,requestId))return;
+   let u=dj.song_play_url_sq||dj.song_play_url_pq||dj.song_play_url_hq||dj.song_play_url_standard||dj.song_play_url;
+   r.quality=(dj.song_play_url_sq||dj.song_play_url_pq)?'FLAC':'';
+   if(dj.album_pic)$('cover').src=dj.album_pic;
+   if(!u)throw new Error('QQ无播放链接');
+   PlayerCore.setSource(playbackState,r.source);if(r.quality)setNow(r);
+   audio.src=u;await audio.play();
+   if(!PlayerCore.isCurrent(playbackState,requestId)){audio.pause();return}
+   return;
+  }
+  let j=await fetchJsonT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(r.name+' '+r.artist)+'&n=1',8000);
+  if(!PlayerCore.isCurrent(playbackState,requestId))return;
+  let url=j.data&&j.data.url;r.quality=url&&url.match(/bitrate\$(\d+)/)?url.match(/bitrate\$(\d+)/)[1]+'k':'';
+  if(j.data&&j.data.picture)$('cover').src=j.data.picture;
+  if(!url)throw new Error('酷我无播放链接');
+  PlayerCore.setSource(playbackState,r.source);if(r.quality)setNow(r);
+  audio.src=url.replace('http://','https://');await audio.play();
+  if(!PlayerCore.isCurrent(playbackState,requestId)){audio.pause();return}
+ }catch(e){
+  if(!PlayerCore.isCurrent(playbackState,requestId))return;
+  PlayerCore.setStatus(playbackState,'error');
+  toast(r.source+'音源播放失败，未切换其他音源');
+ }
+}
 $('go').onclick=search;$('kw').onkeydown=e=>{if(e.key=='Enter')search()};
 $('play').onclick=()=>{let a=$('audio');if(!a.src){rows.length?play(Math.max(0,cur)):toast('没有可播放的歌曲');return}if(a.paused){a.play().catch(()=>toast('播放失败，请尝试下一首'))}else a.pause()};
 $('prevSong').onclick=()=>{if(!rows.length){toast('列表为空');return}if(cur>0)play(cur-1);else toast('已是第一首')};$('nextSong').onclick=()=>{if(!rows.length){toast('列表为空');return}if(cur>=0&&cur<rows.length-1)play(cur+1);else toast('已到列表末尾')};
