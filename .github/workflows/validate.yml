@@ -101,6 +101,12 @@ jobs:
             throw new Error('Cross-source search deduplication is missing.');
           }
 
+          if (!html.includes('const trackedJobs=jobs.map((job,index)=>job.then(result=>') ||
+              !html.includes('sourceResults[index]=result') ||
+              !html.includes('mergeSearchResults()')) {
+            throw new Error('Search results must render incrementally as each provider completes.');
+          }
+
           if (!html.includes('await playFav(r,requestId)')) {
             throw new Error('Favorites/history playback resolver is missing.');
           }
