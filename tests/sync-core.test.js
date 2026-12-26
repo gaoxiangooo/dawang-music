@@ -92,3 +92,23 @@ test('remote serialization preserves favorites, playlists, and deletion tombston
   assert.equal(remote.playlists[0].uid,'list');
   assert.equal(remote.deletedPlaylists[0].uid,'deleted');
 });
+
+test('legacy favorite tombstones without timestamps block stale copies',()=>{
+  const item={name:'旧格式删除记录',artist:'歌手',album:'专辑',addedAt:'2026-12-20T00:00:00Z'};
+  const key=Sync.favoriteKey(item);
+  for(const tombstone of [
+    {uid:key,title:item.name,artist:item.artist,album:item.album},
+    key
+  ]){
+    const result=Sync.mergeFavorites([item],[],[],[tombstone]);
+    assert.equal(result.favorites.length,0);
+    assert.equal(result.deletedFavorites.length,1);
+  }
+});
+
+test('a favorite can be re-added after a timestamped deletion',()=>{
+  const item={name:'删除后重新收藏',artist:'歌手',album:'专辑',addedAt:'2026-12-24T00:00:00Z'};
+  const tombstone={uid:Sync.favoriteKey(item),title:item.name,artist:item.artist,album:item.album,deletedAt:'2026-12-22T00:00:00Z'};
+  const result=Sync.mergeFavorites([item],[],[],[tombstone]);
+  assert.equal(result.favorites.length,1);
+});
