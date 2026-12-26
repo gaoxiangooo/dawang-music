@@ -39,9 +39,9 @@ test('legacy history metadata is normalized when old records are read',()=>{
 });
 
 test('responsive table column profiles remain intact',()=>{
-  assert.ok(css.includes('col:nth-child(1){width:38%}'));
-  assert.ok(css.includes('col:nth-child(2){width:20%}'));
-  assert.ok(css.includes('col:nth-child(1){width:36%}'));
-  assert.ok(css.includes('col:nth-child(2){width:18%}'));
-  assert.ok(css.includes('table.emptyHead col{width:20%}'));
+  assert.ok(html.includes('col:nth-child(1){width:38%}'));
+  assert.ok(html.includes('col:nth-child(2){width:20%}'));
+  assert.ok(html.includes('col:nth-child(1){width:36%}'));
+  assert.ok(html.includes('col:nth-child(2){width:18%}'));
+  assert.ok(html.includes('table.emptyHead col{width:20%}'));
 });
