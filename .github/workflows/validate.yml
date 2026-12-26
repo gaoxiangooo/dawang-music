@@ -71,21 +71,23 @@ jobs:
               html.includes('delete d.deletedPlaylists') || html.includes('delete out.deletedPlaylists')) {
             throw new Error('A sync path still deletes playlist data.');
           }
-          if (!html.includes('mergeLibraryArray(remote.playlists,d.playlists)') ||
-              !html.includes('mergeLibraryArray(remote.deletedPlaylists,d.deletedPlaylists)')) {
-            throw new Error('GitHub push must preserve and merge playlist data and deletion markers.');
+          if (!html.includes('playlists:Array.isArray(d.playlists)?d.playlists:(remote.playlists||[])') ||
+              !html.includes('deletedPlaylists:Array.isArray(d.deletedPlaylists)?d.deletedPlaylists:(remote.deletedPlaylists||[])')) {
+            throw new Error('GitHub push must preserve local playlist data and fall back to remote data when absent.');
           }
-          if (!html.includes('if(Array.isArray(j.playlists))d.playlists=j.playlists') ||
-              !html.includes('if(Array.isArray(j.deletedPlaylists))d.deletedPlaylists=j.deletedPlaylists')) {
-            throw new Error('Pull paths must preserve incoming playlists and deletion markers.');
+          if (!html.includes('function applySyncedLibrary(remote,reason)') ||
+              !html.includes('const clean={...remote,favorites:remote.favorites.map')) {
+            throw new Error('Pull paths must preserve remote library fields, including playlists and deletion markers.');
           }
 
           if (!html.includes('backupLocalLibrary(')) {
             throw new Error('Local library backup before sync is missing.');
           }
 
-          if (!html.includes('AbortSignal.timeout(10000)') || !html.includes('AbortSignal.timeout(timeout)')) {
-            throw new Error('Network requests must enforce timeouts.');
+          if (!html.includes('async function fetchJsonT(u,ms)') ||
+              !html.includes('signal:AbortSignal.timeout(timeout)') ||
+              !html.includes('signal:AbortSignal.timeout(12000)')) {
+            throw new Error('Network requests must enforce timeouts through the shared helper and sync requests.');
           }
 
           if (!html.includes('base<=30') || !html.includes('out.length<500')) {
@@ -109,11 +111,12 @@ jobs:
             throw new Error('Session-scoped GitHub token storage is missing.');
           }
 
-          if (!html.includes("backupLocalLibrary('github-push-remote',remote)")) {
+          if (!html.includes("backupLocalLibrary('github-sync-remote',remote)")) {
             throw new Error('Remote library snapshot before GitHub push is missing.');
           }
 
-          if (!html.includes('mergeLibraryArray(remote.deletedPlaylists,d.deletedPlaylists)')) {
+          if (!html.includes('deletedPlaylists:Array.isArray(d.deletedPlaylists)?d.deletedPlaylists:(remote.deletedPlaylists||[])') ||
+              !html.includes('deletedFavorites:Array.isArray(d.deletedFavorites)?d.deletedFavorites:(remote.deletedFavorites||[])')) {
             throw new Error('Playlist deletion marker preservation is missing.');
           }
 
