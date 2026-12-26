@@ -753,6 +753,10 @@ td:first-child .cell{gap:clamp(4px,.6vw,10px)}
   #player .pRow1{min-width:0}
   #now{min-width:0}
 }
+/* Restore compact song-title typography after returning from phone landscape to portrait. */
+@media (max-width:760px) and (orientation:portrait){
+  #wrap tbody tr:not(:has(td[colspan]))>td:first-child .nm{font-size:.85rem!important}
+}
 /* Preserve the full-width active tab fill and equal-height top control rows. */
 nav{overflow:hidden!important}
 nav button{height:100%!important;min-height:0!important;border:0!important;border-radius:0!important}
