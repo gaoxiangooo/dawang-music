@@ -241,7 +241,7 @@ async function syncGithubBidirectional(){
   if(!cr.ok)throw new Error('读取GitHub失败 HTTP '+cr.status);
   const cur=await cr.json();
   let remote;
-  try{remote=JSON.parse(decodeURIComponent(escape(atob(cur.content.replace(/\\s/g,'')))))}catch(e){throw new Error('GitHub同步文件无法解析，已停止覆盖')}
+  try{remote=JSON.parse(decodeURIComponent(escape(atob(cur.content.replace(/\s/g,'')))))}catch(e){throw new Error('GitHub同步文件无法解析，已停止覆盖')}
   if(!remote||!Array.isArray(remote.favorites))throw new Error('GitHub数据格式异常');
   const local=lib();
   if(!backupLocalLibrary('github-sync-local',local))throw new Error('本机备份失败，已停止同步');
