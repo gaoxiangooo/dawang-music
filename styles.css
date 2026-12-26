@@ -324,15 +324,17 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 }
 
 
-/* Enlarge only the play/pause glyph; preserve the native control geometry. */
-#player #play svg{
-  width:1.4em!important;
-  height:1.4em!important;
-}
-
-/* Center the enlarged play/pause glyph inside the unchanged control box. */
+/* Keep the play control's original box; center the enlarged glyph in its full height. */
 #player #play{
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
+  padding:0!important;
+}
+#player #play svg{
+  display:block!important;
+  flex:none!important;
+  width:1.4em!important;
+  height:1.4em!important;
+  margin:0!important;
 }
