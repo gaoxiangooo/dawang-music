@@ -12,23 +12,22 @@
   function favoriteKey(item){
     const title=item&&(item.title||item.name||item.song)||'';
     const artist=item&&(item.artist||item.singer)||'';
-    const album=item&&item.album||'';
-    return 'song-'+JSON.stringify([title,artist,album].map(cleanText));
+    return 'song-'+JSON.stringify([title,artist].map(cleanText));
   }
   function normalizeFavorite(item){
     if(!item||typeof item!=='object')return null;
     const name=String(item.name||item.title||item.song||'').trim();
     if(!name)return null;
-    return {uid:favoriteKey(item),name,artist:String(item.artist||item.singer||'').trim(),album:String(item.album||'').trim(),addedAt:String(item.addedAt||item.createdAt||'')};
+    return {uid:favoriteKey(item),name,artist:String(item.artist||item.singer||'').trim(),addedAt:String(item.addedAt||item.createdAt||'')};
   }
   function normalizeTombstone(item){
     if(!item)return null;
-    if(typeof item==='string')return {uid:item,title:'',artist:'',album:'',deletedAt:''};
+    if(typeof item==='string')return {uid:item,title:'',artist:'',deletedAt:''};
     if(typeof item!=='object')return null;
     const title=String(item.title||item.name||item.song||'').trim();
     const uid=title?favoriteKey(item):String(item.uid||item.id||'');
     if(!uid)return null;
-    return {uid,title,artist:String(item.artist||item.singer||'').trim(),album:String(item.album||'').trim(),deletedAt:String(item.deletedAt||item.deleted_at||'')};
+    return {uid,title,artist:String(item.artist||item.singer||'').trim(),deletedAt:String(item.deletedAt||item.deleted_at||'')};
   }
   function preferNewest(a,b,field){
     const ta=time(a[field]),tb=time(b[field]);
@@ -119,7 +118,7 @@
     const merged=mergeFavorites(library&&library.favorites,library&&library.favorites,library&&library.deletedFavorites,library&&library.deletedFavorites);
     const playlists=mergePlaylists(library&&library.playlists,library&&library.playlists,library&&library.deletedPlaylists,library&&library.deletedPlaylists);
     return {...(library||{}),
-      favorites:merged.favorites.map(item=>({uid:item.uid,title:item.name,artist:item.artist,album:item.album,addedAt:item.addedAt})),
+      favorites:merged.favorites.map(item=>({uid:item.uid,title:item.name,artist:item.artist,addedAt:item.addedAt})),
       deletedFavorites:merged.deletedFavorites,
       playlists:playlists.playlists,
       deletedPlaylists:playlists.deletedPlaylists
