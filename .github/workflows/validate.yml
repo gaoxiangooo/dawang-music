@@ -223,6 +223,18 @@ jobs:
             throw new Error('Central playback state, request sequencing, or independent queue handling is missing.');
           }
 
+          if (!html.includes('<script src="./text-utils.js"></script>') ||
+              !html.includes('globalThis.MusicTextUtils')) {
+            throw new Error('Shared text utility module is not loaded by the page.');
+          }
+
+          const textUtils = fs.readFileSync('text-utils.js', 'utf8');
+          new vm.Script(textUtils, { filename: 'text-utils.js' });
+          if (!textUtils.includes('function toSimp') || !textUtils.includes('function normTxt') ||
+              !serviceWorker.includes("'./text-utils.js'")) {
+            throw new Error('Text utility module or its offline cache entry is missing.');
+          }
+
           const playerCore = fs.readFileSync('player-core.js', 'utf8');
           new vm.Script(playerCore, { filename: 'player-core.js' });
           if (!playerCore.includes('function createState') ||
