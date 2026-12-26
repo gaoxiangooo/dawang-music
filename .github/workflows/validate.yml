@@ -102,7 +102,7 @@ jobs:
             throw new Error('Local library backup before sync is missing.');
           }
 
-          const fetchJsonTMatch = html.match(/async function fetchJsonT\(u,ms=12000\)\{[\s\S]*?\n\}/);
+          const fetchJsonTMatch = html.match(/async function fetchJsonT\(u,ms=12000\)\{[\s\S]*?finally\{clearTimeout\(timeout\)\}\}/);
           if (!fetchJsonTMatch ||
               !fetchJsonTMatch[0].includes('new AbortController()') ||
               !fetchJsonTMatch[0].includes('controller.abort()') ||
