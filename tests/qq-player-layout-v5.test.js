@@ -42,3 +42,33 @@ test('transport buttons stay frameless and progress track remains touchable',()=
   assert.ok(css.includes('touch-action:pan-y!important'));
   assert.ok(css.includes('height:24px!important'));
 });
+
+
+test('mobile seek and volume sliders expose larger touch targets without thickening the visible tracks',()=>{
+  const start=html.indexOf('<style id="qq-player-layout-v7">');
+  const end=start<0?-1:html.indexOf('</style>',start);
+  const touch=start>=0&&end>=0?html.slice(start,end):'';
+  assert.ok(touch.includes('height:32px!important;min-height:32px!important'));
+  assert.ok(touch.includes('height:28px!important;min-height:28px!important'));
+  assert.ok(touch.includes('background-size:100% 2px!important'));
+  assert.ok(touch.includes('touch-action:pan-y!important'));
+});
+
+test('mobile player reserves bottom safe-area space without squeezing the control rows',()=>{
+  const start=html.indexOf('<style id="qq-player-layout-v7">');
+  const end=start<0?-1:html.indexOf('</style>',start);
+  const touch=start>=0&&end>=0?html.slice(start,end):'';
+  assert.ok(touch.includes('min-height:calc(78px + env(safe-area-inset-bottom))!important'));
+  assert.ok(touch.includes('min-height:calc(62px + env(safe-area-inset-bottom))!important'));
+  assert.ok(touch.includes('grid-template-rows:minmax(36px,1fr) 24px!important'));
+  assert.ok(touch.includes('grid-template-rows:minmax(30px,1fr) 24px!important'));
+});
+
+test('stylesheet cache-busting query is normalized for offline cache reads and writes',()=>{
+  const worker=require('node:fs').readFileSync('sw.js','utf8');
+  assert.ok(worker.includes("cacheUrl.search=''"));
+  assert.ok(worker.includes("cacheUrl.hash=''"));
+  assert.ok(worker.includes('cache.put(cacheRequest,copy)'));
+  assert.ok(worker.includes('caches.match(cacheRequest)'));
+  assert.ok(worker.includes("const CACHE_NAME='dawang-music-shell-v22'"));
+});
