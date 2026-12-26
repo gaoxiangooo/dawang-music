@@ -2,39 +2,43 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8');
-const css=html.match(/<style id="qq-player-layout-v5">([\s\S]*?)<\/style>/)?.[1]||'';
+const css=html.match(/<style id="qq-player-layout-v6">([\s\S]*?)<\/style>/)?.[1]||'';
 
-test('QQ web player keeps the cover before title and artist metadata',()=>{
-  const player=html.slice(html.indexOf('id="player"'),html.indexOf('<audio id="audio"'));
-  assert.ok(player.indexOf('id="cover"')<player.indexOf('id="now"'));
-  assert.ok(player.indexOf('id="now"')<player.indexOf('id="playerArtist"'));
-  for(const id of ['prevSong','play','nextSong','mode','pfav','pdown','mute','seek','vol']) assert.ok(player.includes('id="'+id+'"'));
+test('player uses a real three-column, two-row CSS grid',()=>{
+  assert.ok(css.includes('#player .qq-player-layout{'));
+  assert.ok(css.includes('display:grid!important'));
+  assert.ok(css.includes('grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)'));
+  assert.ok(css.includes('grid-template-rows:minmax(0,1fr) 20px'));
 });
 
-test('transport order follows previous, play, next, then playback mode',()=>{
-  assert.ok(css.includes('#player #ctl>#prevSong{order:1'));
-  assert.ok(css.includes('#player #ctl>#play{order:2'));
-  assert.ok(css.includes('#player #ctl>#nextSong{order:3'));
-  assert.ok(css.includes('#player #ctl>#mode{order:4'));
+test('track metadata is restored and laid out horizontally',()=>{
+  assert.ok(css.includes('#player .qq-track{'));
+  assert.ok(css.includes('display:flex!important'));
+  assert.ok(css.includes('#player #cover{'));
+  assert.ok(css.includes('display:block!important;visibility:visible!important'));
+  assert.ok(css.includes('#player #now{'));
+  assert.ok(css.includes('#player #playerArtist{'));
+  assert.ok(css.includes('text-align:left!important'));
 });
 
-test('mobile bar grows for safe-area insets instead of clipping controls',()=>{
+test('transport and action groups occupy separate grid columns',()=>{
+  assert.ok(css.includes('grid-column:2!important;grid-row:1!important'));
+  assert.ok(css.includes('#player .qq-player-actions{'));
+  assert.ok(css.includes('grid-column:3!important;grid-row:1!important'));
+  assert.ok(css.includes('#player .qq-player-progress{'));
+  assert.ok(css.includes('grid-column:1/-1!important;grid-row:2!important'));
+});
+
+test('mobile layout has explicit compact dimensions and landscape overrides',()=>{
   assert.ok(css.includes('@media(max-width:760px)'));
-  assert.ok(css.includes('height:auto!important;min-height:clamp'));
-  assert.ok(css.includes('calc(6px + env(safe-area-inset-bottom))'));
+  assert.ok(css.includes('min-height:70px!important'));
   assert.ok(css.includes('@media(orientation:landscape) and (max-height:600px)'));
+  assert.ok(css.includes('env(safe-area-inset-bottom)'));
 });
 
-test('seek timeline has a full touch target while retaining a thin visual track',()=>{
-  assert.ok(css.includes('#player #seek{'));
-  assert.ok(css.includes('height:24px!important'));
-  assert.ok(css.includes('#player #seek::-webkit-slider-runnable-track{height:3px'));
-  assert.ok(css.includes('touch-action:pan-y'));
-});
-
-test('all player buttons remain frameless and warm white on hover and focus',()=>{
+test('transport buttons stay frameless and progress track remains touchable',()=>{
   assert.ok(css.includes('#player button:hover'));
-  assert.ok(css.includes('color:#f5f1e8!important'));
-  assert.ok(css.includes('background:transparent!important;border:0!important'));
-  assert.ok(css.includes('outline:0!important;border-radius:0!important;box-shadow:none!important'));
+  assert.ok(css.includes('color:#f5f1e8!important;background:transparent!important;border:0!important'));
+  assert.ok(css.includes('touch-action:pan-y!important'));
+  assert.ok(css.includes('height:24px!important'));
 });
