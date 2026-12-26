@@ -84,8 +84,10 @@ jobs:
             throw new Error('Local library backup before sync is missing.');
           }
 
-          if (!html.includes('AbortSignal.timeout(12000)') || !html.includes('AbortSignal.timeout(timeout)')) {
-            throw new Error('Network requests must enforce timeouts.');
+          if (!html.includes('async function fetchJsonT(u,ms)') ||
+              !html.includes('signal:AbortSignal.timeout(timeout)') ||
+              !html.includes('signal:AbortSignal.timeout(12000)')) {
+            throw new Error('Network requests must enforce timeouts through the shared helper and sync requests.');
           }
 
           if (!html.includes('base<=30') || !html.includes('out.length<500')) {
