@@ -48,3 +48,10 @@ test('library merge preserves independent playlists and deletion markers',()=>{
   assert.deepEqual(result.playlists.map(x=>x.uid).sort(),['local-list','remote-list']);
   assert.deepEqual(result.deletedPlaylists.map(x=>x.uid).sort(),['removed-local','removed-remote']);
 });
+
+test('remote serialization does not turn favorites into deletion tombstones',()=>{
+  const remote=Sync.toRemoteLibrary({favorites:[{name:'保留歌曲',artist:'歌手',album:'专辑'}],deletedFavorites:[]});
+  assert.equal(remote.favorites.length,1);
+  assert.equal(remote.deletedFavorites.length,0);
+  assert.equal(remote.favorites[0].title,'保留歌曲');
+});
