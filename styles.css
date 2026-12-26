@@ -291,3 +291,27 @@ thead th:first-child{text-align:left;padding-left:calc(1vw + 2.2em + 1vw)}
     height:clamp(29px,6vh,36px);
   }
 }
+
+
+/* 播放栏音质标识：沿用站内绿色标签体系，普通音质使用中性底色 */
+#now .qual{
+  display:inline-block;
+  margin-left:.45em;
+  padding:.12em .48em;
+  border:1px solid transparent;
+  border-radius:999px;
+  font-size:.72em;
+  line-height:1.35;
+  vertical-align:middle;
+  white-space:nowrap;
+}
+#now .qualLossless{
+  color:#31c27c;
+  background:rgba(49,194,124,.14);
+  border-color:rgba(49,194,124,.32);
+}
+#now .qualNormal{
+  color:#ccc;
+  background:rgba(255,255,255,.10);
+  border-color:rgba(255,255,255,.16);
+}
