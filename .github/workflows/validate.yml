@@ -199,9 +199,20 @@ jobs:
             throw new Error('Search request sequencing guard is missing.');
           }
 
-          const playbackSequence = (html.match(/let searchSeq=0,playSeq=0/g) || []).length;
-          if (playbackSequence !== 1 || !html.includes('if(requestId!==playSeq)return;')) {
-            throw new Error('Playback request sequencing guard is missing.');
+          if (!html.includes('<script src="./player-core.js"></script>') ||
+              !html.includes('PlayerCore.begin(playbackState,r,queue,i)') ||
+              !html.includes('PlayerCore.isCurrent(playbackState,requestId)') ||
+              !html.includes('PlayerCore.visibleIndex(playbackState,rows,MusicSyncCore.favoriteKey)') ||
+              !html.includes('PlayerCore.nextIndex(playbackState,Math.random(),false)')) {
+            throw new Error('Central playback state, request sequencing, or independent queue handling is missing.');
+          }
+
+          const playerCore = fs.readFileSync('player-core.js', 'utf8');
+          new vm.Script(playerCore, { filename: 'player-core.js' });
+          if (!playerCore.includes('function createState') ||
+              !playerCore.includes('function begin') ||
+              !playerCore.includes('function nextIndex')) {
+            throw new Error('Playback state core module is incomplete.');
           }
 
           console.log(`Validated ${scripts.length} inline script blocks and ${ids.length} unique static IDs.`);
