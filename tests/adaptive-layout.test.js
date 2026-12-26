@@ -56,3 +56,8 @@ test('search result favorite states use the same heart outline geometry', () => 
   assert.ok(html.includes('stroke="currentColor" stroke-width="1.8"'));
   assert.ok(!html.includes("isFav(r)?'♥':'♡'"));
 });
+
+test('phone portrait restores the compact song title size after landscape rotation', () => {
+  assert.ok(css.includes('@media (max-width:760px) and (orientation:portrait)'));
+  assert.ok(css.includes('#wrap tbody tr:not(:has(td[colspan]))>td:first-child .nm{font-size:.85rem!important}'));
+});
