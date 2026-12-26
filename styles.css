@@ -374,3 +374,42 @@ nav button.on{
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+
+
+/* Playback-bar controls are icon-only: remove every button frame, including hover/focus/active states. */
+#player #ctl > button,
+#player #ctl > button:hover,
+#player #ctl > button:focus,
+#player #ctl > button:focus-visible,
+#player #ctl > button:active,
+#player #mute,
+#player #mute:hover,
+#player #mute:focus,
+#player #mute:focus-visible,
+#player #mute:active,
+#player #mode.single-mode,
+#player #mode.single-mode:hover,
+#player #mode.single-mode:focus,
+#player #mode.single-mode:focus-visible,
+#player #mode.single-mode:active {
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+#player #ctl > button:hover,
+#player #mute:hover {
+  color:#f5f1e8!important;
+}
+
+
+/* Keep keyboard navigation discoverable without drawing a button frame. */
+#player #ctl > button:focus-visible,
+#player #mute:focus-visible,
+#player #mode.single-mode:focus-visible {
+  outline:0!important;
+  box-shadow:none!important;
+  color:#ffffff!important;
+  filter:drop-shadow(0 0 3px rgba(121,199,155,.98))!important;
+}
