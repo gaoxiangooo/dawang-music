@@ -324,25 +324,8 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 }
 
 
-/* Make the primary play/pause control visibly larger than secondary controls. */
-#player #play{
-  width:2.15em!important;
-  height:4.1vh!important;
-  min-height:30px!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  border-radius:50%!important;
-  color:#31c27c!important;
-  background:rgba(49,194,124,.13)!important;
-  border:1px solid rgba(49,194,124,.42)!important;
-  box-shadow:0 0 10px rgba(49,194,124,.12)!important;
-}
+/* Enlarge only the play/pause glyph; preserve the native control geometry. */
 #player #play svg{
-  width:1.22em!important;
-  height:1.22em!important;
-}
-#player #play:hover{
-  background:rgba(49,194,124,.22)!important;
-  box-shadow:0 0 15px rgba(49,194,124,.24)!important;
+  width:1.4em!important;
+  height:1.4em!important;
 }
