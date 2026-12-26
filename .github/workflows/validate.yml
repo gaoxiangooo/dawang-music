@@ -102,13 +102,18 @@ jobs:
             throw new Error('Local library backup before sync is missing.');
           }
 
-          const fetchJsonTMatch = html.match(/async function fetchJsonT\(u,ms=12000\)\{[\s\S]*?finally\{clearTimeout\(timeout\)\}\}/);
+          const fetchJsonTMatch = html.match(/async function fetchJsonT\(u,ms=12000\)\{[\s\S]*?finally\{if\(timeout!==null\)clearTimeout\(timeout\)\}\}/);
           if (!fetchJsonTMatch ||
-              !fetchJsonTMatch[0].includes('new AbortController()') ||
+              !fetchJsonTMatch[0].includes('ms!==null&&ms!==undefined&&Number(ms)>0') ||
               !fetchJsonTMatch[0].includes('controller.abort()') ||
               !fetchJsonTMatch[0].includes('signal:controller.signal') ||
-              !fetchJsonTMatch[0].includes('clearTimeout(timeout)')) {
-            throw new Error('fetchJsonT must enforce its configured timeout and always clear the timer.');
+              !fetchJsonTMatch[0].includes('if(timeout!==null)clearTimeout(timeout)')) {
+            throw new Error('fetchJsonT must support optional timeouts and always clear an active timer.');
+          }
+          const jooxRequestCount = [...html.matchAll(/fetchJsonT\('https:\/\/apicx\.asia\/api\/joox_music/g)].length;
+          const jooxNoTimeoutCount = [...html.matchAll(/&br=4',null\)/g)].length;
+          if (jooxRequestCount !== 4 || jooxNoTimeoutCount !== 4) {
+            throw new Error('All JOOX search and playback-resolution requests must disable the fixed application timeout.');
           }
 
           if (!html.includes('while(!stop)') ||
