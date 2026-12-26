@@ -62,3 +62,9 @@ test('progress and source state stay explicit',()=>{
   assert.equal(state.duration,180);
   assert.equal(state.status,'playing');
 });
+
+test('random mode repeats when the queue contains only one track',()=>{
+  const state=Player.createState(2);
+  Player.begin(state,{name:'A'},[{name:'A'}],0);
+  assert.equal(Player.nextIndex(state),0);
+});
