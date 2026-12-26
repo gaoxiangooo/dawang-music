@@ -130,6 +130,7 @@ async function favCandidates(r){
 }
 async function switchSource(){
  let r=rows[cur];if(!r||(tab!='f'&&tab!='h'))return;
+ window.__switchAt=Date.now();
  const previousStatus=playbackState.status;
  let a=$('audio'),pos=a.currentTime||0,curSrc=r.source;
  let requestId=PlayerCore.begin(playbackState,r,playbackState.queue,playbackState.queueIndex);
@@ -381,14 +382,16 @@ $('seek').oninput=e=>{
  if(a.duration){a.currentTime=e.target.value/100*a.duration;PlayerCore.setProgress(playbackState,a.currentTime,a.duration)}
 };
 const audioEl=$('audio');
-audioEl.addEventListener('play',()=>{$('play').innerHTML=ICON.pause;if(playbackState.status!=='loading')PlayerCore.setStatus(playbackState,'playing')});
-audioEl.addEventListener('playing',()=>{$('play').innerHTML=ICON.pause;PlayerCore.setStatus(playbackState,'playing');if(playbackState.track)recordHistory(playbackState.track)});
-audioEl.addEventListener('pause',()=>{$('play').innerHTML=ICON.play;if(playbackState.status!=='loading'&&!audioEl.ended)PlayerCore.setStatus(playbackState,'paused')});
+audioEl.addEventListener('play',()=>{if(!playbackState.track||!audioEl.currentSrc)return;$('play').innerHTML=ICON.pause;if(playbackState.status!=='loading')PlayerCore.setStatus(playbackState,'playing')});
+audioEl.addEventListener('playing',()=>{if(!playbackState.track||audioEl.paused||!audioEl.currentSrc)return;$('play').innerHTML=ICON.pause;PlayerCore.setStatus(playbackState,'playing');recordHistory(playbackState.track)});
+audioEl.addEventListener('pause',()=>{if(!playbackState.track||!audioEl.currentSrc)return;$('play').innerHTML=ICON.play;if(playbackState.status!=='loading'&&!audioEl.ended)PlayerCore.setStatus(playbackState,'paused')});
 audioEl.addEventListener('error',()=>{
+ if(!playbackState.track||!audioEl.currentSrc||playbackState.status==='loading')return;
  $('play').innerHTML=ICON.play;PlayerCore.setStatus(playbackState,'error');
- if(audioEl.currentSrc)toast('当前音源播放失败，未切换其他音源');
+ toast('当前音源播放失败，未切换其他音源');
 });
 audioEl.addEventListener('ended',()=>{
+ if(!playbackState.track||!audioEl.currentSrc)return;
  if(Date.now()-(window.__switchAt||0)<3000||playbackState.status==='loading')return;
  PlayerCore.setStatus(playbackState,'ended');
  let next=PlayerCore.nextIndex(playbackState,Math.random(),false);
