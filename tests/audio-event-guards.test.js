@@ -7,11 +7,11 @@ const html=fs.readFileSync('index.html','utf8');
 test('audio unlock and empty media events cannot overwrite player state',()=>{
   assert.match(html,/audioEl\.addEventListener\('play',\(\)=>\{if\(!playbackState\.track\|\|!audioEl\.currentSrc\)return;/);
   assert.match(html,/audioEl\.addEventListener\('playing',\(\)=>\{if\(!playbackState\.track\|\|audioEl\.paused\|\|!audioEl\.currentSrc\)return;/);
-  assert.match(html,/audioEl\.addEventListener\('pause',\(\)=>\{if\(!playbackState\.track\|\|!audioEl\.currentSrc\)return;/);
+  assert.match(html,/audioEl\.addEventListener\('pause',\(\)=>\{if\(window\.__qualityUpgrade&&window\.__qualityUpgrade\.requestId===playbackState\.requestId\)return;if\(!playbackState\.track\|\|!audioEl\.currentSrc\)return;/);
 });
 
 test('media errors during a new loading request are left to the active play resolver',()=>{
-  assert.match(html,/if\(!playbackState\.track\|\|!audioEl\.currentSrc\|\|playbackState\.status==='loading'\)return;/);
+  assert.match(html,/if\(window\.__qualityUpgrade&&window\.__qualityUpgrade\.requestId===playbackState\.requestId\)return;\s*if\(!playbackState\.track\|\|!audioEl\.currentSrc\|\|playbackState\.status==='loading'\)return;/);
   assert.match(html,/audioEl\.addEventListener\('ended',\(\)=>\{\s*if\(!playbackState\.track\|\|!audioEl\.currentSrc\)return;/);
 });
 
