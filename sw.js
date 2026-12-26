@@ -1,5 +1,5 @@
-const CACHE_NAME='dawang-music-shell-v5';
-const CORE_ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./sync-core.js'];
+const CACHE_NAME='dawang-music-shell-v6';
+const CORE_ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./sync-core.js','./player-core.js'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
@@ -36,7 +36,7 @@ self.addEventListener('fetch',event=>{
     return;
   }
 
-  if(['manifest.webmanifest','icon.svg','sync-core.js'].some(name=>url.pathname.endsWith('/'+name))){
+  if(['manifest.webmanifest','icon.svg','sync-core.js','player-core.js'].some(name=>url.pathname.endsWith('/'+name))){
     event.respondWith(caches.match(request).then(cached=>cached||fetch(request)));
   }
 });
