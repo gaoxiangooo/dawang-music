@@ -36,7 +36,7 @@ self.addEventListener('fetch',event=>{
     return;
   }
 
-  if(['manifest.webmanifest','icon.svg'].some(name=>url.pathname.endsWith('/'+name))){
+  if(['manifest.webmanifest','icon.svg','sync-core.js'].some(name=>url.pathname.endsWith('/'+name))){
     event.respondWith(caches.match(request).then(cached=>cached||fetch(request)));
   }
 });
