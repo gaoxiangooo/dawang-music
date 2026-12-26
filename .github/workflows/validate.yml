@@ -90,14 +90,21 @@ jobs:
             throw new Error('Network requests must not be interrupted by application-level timeouts.');
           }
 
-          if (!html.includes('while(true)') ||
+          if (!html.includes('while(!stop)') ||
               !html.includes('base+=10') ||
+              !html.includes('consecutiveNoNewPages>=3') ||
               html.includes('base<=30') || html.includes('out.length<500')) {
-            throw new Error('Tencent search must paginate until the provider returns no further results, without fixed page/result caps.');
+            throw new Error('Tencent search must paginate without fixed caps and stop after three consecutive pages add no new songs.');
           }
 
           if (!html.includes('seenGlobal.has(key)')) {
             throw new Error('Cross-source search deduplication is missing.');
+          }
+
+          if (!html.includes('const trackedJobs=jobs.map((job,index)=>job.then(result=>') ||
+              !html.includes('sourceResults[index]=result') ||
+              !html.includes('mergeSearchResults()')) {
+            throw new Error('Search results must render incrementally as each provider completes.');
           }
 
           if (!html.includes('await playFav(r,requestId)')) {

@@ -30,31 +30,58 @@ async function search(){
  try{
   const jobs=[
    (async()=>{let j=await fetchJsonT('https://oiapi.net/api/Kuwo?msg='+encodeURIComponent(q)+'&page=1&limit=500',8000);let lines=(j.message||'').split('\n').filter(x=>/^\d+\./.test(x));let a=lines.map(x=>{let m=x.replace(/^\d+\.\s*/,'').split('——');return{name:(m[0]||'').trim(),artist:(m[1]||'').trim(),album:'',source:'酷我'}});if(!a.length&&j.data)a=[{name:j.data.song,artist:j.data.singer,album:j.data.album||'',source:'酷我'}];return a})(),
-   (async()=>{let out=[],seen=new Set(),base=1;while(true){let pages=await Promise.allSettled(Array.from({length:10},(_,k)=>fetchJsonT('https://api.vkeys.cn/music/tencent/search/song?keyword='+encodeURIComponent(q)+'&page='+(base+k))));let batchHasItems=false;for(let pr of pages){let lst=(pr.status=='fulfilled'&&pr.value.data&&pr.value.data.list)||[];for(let x of lst){if(!x.songMID)continue;batchHasItems=true;if(seen.has(x.songMID))continue;seen.add(x.songMID);out.push({name:x.title,artist:x.singer,album:x.album||'',source:'落月',mid:x.songMID,picture:x.cover});}}if(!batchHasItems)break;base+=10}return out})(),
+   (async()=>{
+    let out=[],seen=new Set(),base=1,consecutiveNoNewPages=0,stop=false;
+    while(!stop){
+     let pages=await Promise.allSettled(Array.from({length:10},(_,k)=>fetchJsonT('https://api.vkeys.cn/music/tencent/search/song?keyword='+encodeURIComponent(q)+'&page='+(base+k))));
+     for(let pr of pages){
+      if(pr.status!=='fulfilled'){
+       consecutiveNoNewPages++;
+      }else{
+       let lst=(pr.value.data&&pr.value.data.list)||[],added=0,pageSeen=new Set();
+       for(let x of lst){
+        if(!x.songMID)continue;
+        let id=String(x.songMID);
+        if(pageSeen.has(id))continue;
+        pageSeen.add(id);
+        if(seen.has(id))continue;
+        seen.add(id);added++;
+        out.push({name:x.title,artist:x.singer,album:x.album||'',source:'落月',mid:x.songMID,picture:x.cover});
+       }
+       consecutiveNoNewPages=added?0:consecutiveNoNewPages+1;
+      }
+      if(consecutiveNoNewPages>=3){stop=true;break}
+     }
+     base+=10;
+    }
+    return out
+   })(),
    (async()=>{let j=await fetchJsonT('https://tang.api.s01s.cn/music_open_api.php?msg='+encodeURIComponent(q)+'&type=json',5000);let d=Array.isArray(j)?j:(j.data||[]);return d.filter(x=>x.song_mid).map(x=>({name:x.song_title||'',artist:x.singer_name||'',album:'',source:'QQ',qqmid:x.song_mid,kw:q}))})(),
    (async()=>{let j=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+encodeURIComponent(q)+'&token=f84ao9lMF_q7husBWRfgUw&br=4',8000);return((j.data&&j.data.songs)||[]).map((x,i)=>({name:x['歌曲名称'],artist:x['歌手'],album:x['专辑']||'',source:'JOOX',joox:i+1,kw:q}))})()
   ];
-  const settled=await Promise.allSettled(jobs);
-  if(requestId!==searchSeq)return;
-  let ok=0,seenGlobal=new Set(),merged=[];
-  const sourcePriority=['酷我','落月','QQ','JOOX'];
-  // Promise.allSettled preserves job order; flatten in fixed source order,
-  // never in network-completion order.
-  for(let sourceIndex=0;sourceIndex<settled.length;sourceIndex++){
-   const result=settled[sourceIndex];
-   if(result.status!=='fulfilled')continue;
-   ok++;
-   for(const item of result.value){
-    if(!item.name)continue;
-    const key=[item.name,item.artist||'',item.album||''].map(normTxt).join('|');
-    if(seenGlobal.has(key))continue;
-    seenGlobal.add(key);
-    merged.push(item);
+  const sourceResults=Array(4).fill(null);
+  const mergeSearchResults=()=>{
+   let seenGlobal=new Set(),merged=[];
+   for(let sourceIndex=0;sourceIndex<sourceResults.length;sourceIndex++){
+    for(const item of sourceResults[sourceIndex]||[]){
+     if(!item.name)continue;
+     const key=[item.name,item.artist||'',item.album||''].map(normTxt).join('|');
+     if(seenGlobal.has(key))continue;
+     seenGlobal.add(key);merged.push(item);
+    }
    }
-  }
-  // Keep each provider's own ranking while stabilizing cross-provider order.
-  rows=merged.sort((a,b)=>sourcePriority.indexOf(a.source)-sourcePriority.indexOf(b.source));
-  searchRows=rows;page=0;render();
+   rows=merged;searchRows=rows;page=0;render();
+  };
+  const trackedJobs=jobs.map((job,index)=>job.then(result=>{
+   if(requestId===searchSeq&&tab==='s'){
+    sourceResults[index]=result;
+    mergeSearchResults();
+   }
+   return result;
+  }));
+  const settled=await Promise.allSettled(trackedJobs);
+  if(requestId!==searchSeq)return;
+  let ok=settled.filter(result=>result.status==='fulfilled').length;
   if(!rows.length){searchState=ok?'没有搜到，换个词试试':'所有音源均未返回，检查网络或稍后重试';render();toast(searchState)}
   else{searchState='';render();toast(ok<4?'搜索完成，部分音源未响应（'+ok+'/4）':'搜索完成，已合并重复结果')}
  }catch(e){if(requestId===searchSeq){searchState='搜索异常，请稍后重试';render();toast(searchState)}}
