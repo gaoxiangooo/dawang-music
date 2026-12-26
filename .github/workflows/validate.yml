@@ -71,8 +71,8 @@ jobs:
           if (!html.includes('async function ghPull()') ||
               !html.includes('async function ghPush()') ||
               !html.includes('backupLocalLibrary(') ||
-              !html.includes("id="syncNas"") ||
-              !html.includes("id="syncGh"")) {
+              !html.includes('id="syncNas"') ||
+              !html.includes('id="syncGh"')) {
             throw new Error('GitHub/NAS sync controls or local backup support are missing.');
           }
 
