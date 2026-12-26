@@ -1,5 +1,5 @@
-const CACHE_NAME='dawang-music-shell-v4';
-const CORE_ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE_NAME='dawang-music-shell-v5';
+const CORE_ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./sync-core.js'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
