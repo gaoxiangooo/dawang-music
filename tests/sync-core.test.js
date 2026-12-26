@@ -100,6 +100,15 @@ test('remote serialization preserves favorites, playlists, and deletion tombston
   assert.equal(remote.deletedPlaylists[0].uid,'deleted');
 });
 
+test('legacy album-based string tombstones still block old favorite copies during migration',()=>{
+  const item={name:'旧格式删除记录',artist:'歌手',album:'旧专辑',addedAt:'2026-12-20T00:00:00Z'};
+  const clean=value=>String(value??'').normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase();
+  const legacyUid='song-'+JSON.stringify([item.name,item.artist,item.album].map(clean));
+  const result=Sync.mergeFavorites([item],[],[],[legacyUid]);
+  assert.equal(result.favorites.length,0);
+  assert.equal(result.deletedFavorites[0].uid,Sync.favoriteKey(item));
+});
+
 test('legacy favorite tombstones without timestamps block stale copies',()=>{
   const item={name:'旧格式删除记录',artist:'歌手',album:'专辑',addedAt:'2026-12-20T00:00:00Z'};
   const key=Sync.favoriteKey(item);
