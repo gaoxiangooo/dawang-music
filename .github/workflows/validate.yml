@@ -21,6 +21,10 @@ jobs:
         with:
           node-version: 22
 
+
+      - name: Test per-track sync merging
+        run: node --test tests/*.test.js
+
       - name: Validate inline JavaScript and page structure
         run: |
           node <<'NODE'
@@ -71,13 +75,27 @@ jobs:
               html.includes('delete d.deletedPlaylists') || html.includes('delete out.deletedPlaylists')) {
             throw new Error('A sync path still deletes playlist data.');
           }
-          if (!html.includes('playlists:Array.isArray(d.playlists)?d.playlists:(remote.playlists||[])') ||
-              !html.includes('deletedPlaylists:Array.isArray(d.deletedPlaylists)?d.deletedPlaylists:(remote.deletedPlaylists||[])')) {
-            throw new Error('GitHub push must preserve local playlist data and fall back to remote data when absent.');
+          if (!html.includes('MusicSyncCore.mergeLibrary(local,remote)')) {
+            throw new Error('Bidirectional sync must merge local and remote library data.');
           }
           if (!html.includes('function applySyncedLibrary(remote,reason)') ||
-              !html.includes('const clean={...remote,favorites:remote.favorites.map')) {
-            throw new Error('Pull paths must preserve remote library fields, including playlists and deletion markers.');
+              !html.includes('MusicSyncCore.mergeLibrary(local,remote)')) {
+            throw new Error('Sync apply must merge local and remote records instead of replacing the local library.');
+          }
+
+          if (!html.includes('<script src="./sync-core.js"></script>') ||
+              !html.includes('MusicSyncCore.favoriteKey(r)') ||
+              !html.includes('deletedAt:stamp') ||
+              !html.includes('addedAt:stamp')) {
+            throw new Error('Per-track favorite identity or deletion tombstones are missing.');
+          }
+
+          const syncCore = fs.readFileSync('sync-core.js', 'utf8');
+          new vm.Script(syncCore, { filename: 'sync-core.js' });
+          if (!syncCore.includes('function mergeFavorites') ||
+              !syncCore.includes('function mergeLibrary') ||
+              !syncCore.includes('time(item.addedAt)>time(tomb.deletedAt)')) {
+            throw new Error('Deterministic per-track sync conflict resolution is missing.');
           }
 
           if (!html.includes('backupLocalLibrary(')) {
@@ -129,9 +147,10 @@ jobs:
             throw new Error('Remote library snapshot before GitHub push is missing.');
           }
 
-          if (!html.includes('deletedPlaylists:Array.isArray(d.deletedPlaylists)?d.deletedPlaylists:(remote.deletedPlaylists||[])') ||
-              !html.includes('deletedFavorites:Array.isArray(d.deletedFavorites)?d.deletedFavorites:(remote.deletedFavorites||[])')) {
-            throw new Error('Playlist deletion marker preservation is missing.');
+          if (!syncCore.includes('deletedFavorites:mergedFavorites.deletedFavorites') ||
+              !syncCore.includes('playlists:mergeUnique(r.playlists,l.playlists)') ||
+              !syncCore.includes('deletedPlaylists:mergeUnique(r.deletedPlaylists,l.deletedPlaylists)')) {
+            throw new Error('Favorite, playlist, and deletion records must be merged from both devices.');
           }
 
           if (!html.includes("dawang-music-history-v1") || !html.includes('h.slice(0,50)')) {
