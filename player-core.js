@@ -46,22 +46,29 @@
     if(index+1<length)return index+1;
     return state.mode===1?0:-1;
   }
-  function playFirstAvailable(jobs,attempt,isCurrent){
+  function playFirstAvailable(jobs,attempt,isCurrent,onLateCandidate){
     const list=Array.isArray(jobs)?jobs:[];
     if(!list.length)return Promise.resolve(false);
     const current=typeof isCurrent==='function'?isCurrent:()=>true;
     return new Promise(resolve=>{
-      let pending=list.length,settled=false,chain=Promise.resolve();
+      let pending=list.length,started=false,finished=false,chain=Promise.resolve();
       list.forEach(job=>{
         Promise.resolve(job).then(candidate=>{
           chain=chain.then(async()=>{
-            if(settled||!current())return;
-            let ok=false;
-            try{ok=!!(await attempt(candidate))}catch(e){}
-            if(ok&&!settled){settled=true;resolve(true)}
+            if(finished||!current())return;
+            if(!started){
+              let ok=false;
+              try{ok=!!(await attempt(candidate))}catch(e){}
+              if(ok&&!started){started=true;resolve(true)}
+            }else if(typeof onLateCandidate==='function'){
+              try{await onLateCandidate(candidate)}catch(e){}
+            }
           });
           return chain;
-        }).catch(()=>{}).finally(()=>{pending--;if(pending===0&&!settled)resolve(false)});
+        }).catch(()=>{}).finally(()=>{
+          pending--;
+          if(pending===0&&!started&&!finished){finished=true;resolve(false)}
+        });
       });
     });
   }

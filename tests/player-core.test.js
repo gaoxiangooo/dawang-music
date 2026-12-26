@@ -92,6 +92,29 @@ test('a stale playback request does not attempt any candidate',async()=>{
   assert.equal(attempts,0);
 });
 
+test('a late candidate is delivered to the upgrade handler after first playback starts',async()=>{
+  let resolveLate;
+  const late=new Promise(resolve=>{resolveLate=resolve});
+  const attempted=[],upgraded=[];
+  const started=await Player.playFirstAvailable([Promise.resolve({source:'fast'}),late],async c=>{attempted.push(c.source);return true},()=>true,async c=>{upgraded.push(c.source)});
+  assert.equal(started,true);
+  assert.deepEqual(attempted,['fast']);
+  resolveLate({source:'lossless',flac:true});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(upgraded,['lossless']);
+});
+
+test('late candidate is ignored when playback request is no longer current',async()=>{
+  let resolveLate;
+  const late=new Promise(resolve=>{resolveLate=resolve});
+  const state=Player.createState();
+  const id=Player.begin(state,{name:'A'},[],0);
+  await Player.playFirstAvailable([Promise.resolve({source:'fast'}),late],async()=>true,()=>Player.isCurrent(state,id),async c=>{throw new Error('must not upgrade stale track')});
+  Player.begin(state,{name:'B'},[],0);
+  resolveLate({source:'lossless',flac:true});
+  await new Promise(resolve=>setImmediate(resolve));
+});
+
 test('random mode repeats when the queue contains only one track',()=>{
   const state=Player.createState(2);
   Player.begin(state,{name:'A'},[{name:'A'}],0);
