@@ -149,9 +149,9 @@ jobs:
             throw new Error('Remote library snapshot before GitHub push is missing.');
           }
 
-          if (!html.includes('deletedPlaylists:Array.isArray(d.deletedPlaylists)?d.deletedPlaylists:(remote.deletedPlaylists||[])') ||
-              !html.includes('deletedFavorites:Array.isArray(d.deletedFavorites)?d.deletedFavorites:(remote.deletedFavorites||[])')) {
-            throw new Error('Playlist deletion marker preservation is missing.');
+          if (!syncCore.includes('deletedFavorites:mergedFavorites.deletedFavorites') ||
+              !syncCore.includes('deletedPlaylists:mergeUnique(r.deletedPlaylists,l.deletedPlaylists)')) {
+            throw new Error('Favorite and playlist deletion records must be merged from both devices.');
           }
 
           if (!html.includes("dawang-music-history-v1") || !html.includes('h.slice(0,50)')) {
