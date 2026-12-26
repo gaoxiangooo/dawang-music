@@ -27,10 +27,7 @@ tbody tr{height:5vh;cursor:pointer}
 tbody tr.cur{color:#31c27c}
 td.heart{cursor:pointer;text-align:center!important}
 td.heart.on{color:#e5484d}
-.heartBtn{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#f5efe4;box-shadow:none;line-height:1;vertical-align:middle;cursor:pointer}
-.heartBtn svg{display:block;width:1.55em;height:1.55em;fill:none;stroke:currentColor;stroke-width:1.8}
 td.heart.on .heartBtn{color:#e5484d}
-.heartBtn:hover,.heartBtn:focus-visible,.heartBtn:active{background:transparent;border:0;box-shadow:none;filter:none}
 .tag{border:1px solid #31c27c;color:#31c27c}
 .empty{text-align:center!important;color:#888;padding:8vh 0!important}
 
@@ -74,7 +71,6 @@ button{font-family:inherit}
 #tools button{padding:1.2vh 2vw!important;font-size:1em}
 #syncBox button{padding:1.2vh 2vw!important;font-size:1em}
 #syncBox button.ghost{background:#31c27c!important;color:#fff!important;border-color:#31c27c!important}
-@media(max-aspect-ratio:1/1){#fold{display:flex!important;width:22vw;height:4.5vh;margin:0 auto;flex:0 0 auto;align-items:center;justify-content:center;gap:2vw;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:3vh;color:#31c27c;backdrop-filter:none}}
 @media(max-aspect-ratio:1/1){#fold .bar{width:12vw;height:.55vh;border-radius:1vh;background:rgba(255,255,255,.55)}}
 @media(max-aspect-ratio:1/1){#fold svg{transition:transform .25s}}
 @media(max-aspect-ratio:1/1){#fold.open svg{transform:rotate(180deg)}}
@@ -90,8 +86,6 @@ button{font-family:inherit}
 #tools button{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
 .idx{display:inline-block;width:2.2em;text-align:right}
 .tag{display:inline-block;text-align:center;box-sizing:border-box}
-@media(max-aspect-ratio:1/1){#tools{flex-wrap:wrap}}
-@media(max-aspect-ratio:1/1){#tools button{flex:1 1 22%}}
 td:first-child .cell{display:flex;align-items:baseline;gap:1vw}
 td:first-child .nm{flex:1;min-width:0}
 .idx{flex:0 0 2.2em}
@@ -100,13 +94,11 @@ td:first-child .nm{flex:1;min-width:0}
 
 
 .tag{width:3.6em!important;flex:0 0 3.6em!important}
-@media(max-aspect-ratio:1/1){#tools{display:grid}}
 @media(max-aspect-ratio:1/1){#tools button{padding:1.2vh 0!important}}
 #syncBox{display:grid;grid-template-columns:repeat(3,1fr)}
 #syncBox h3{grid-column:1/-1}
 #fold{margin-top:1vh}
 td:nth-child(2){overflow:hidden}
-@media(max-aspect-ratio:1/1){#tools{grid-template-columns:repeat(7,1fr)}}
 thead{top:0;z-index:5}
 thead th{box-shadow:0 1px 0 #141817}
 td:nth-child(2){white-space:nowrap;text-overflow:ellipsis;font-size:1em;color:#ccc}
@@ -167,7 +159,6 @@ body.playerOpen main{padding-bottom:2vh!important}
 #toast{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 .tag{font-size:1em!important}
 main{overflow:hidden}
-#fold::after{content:'';display:block;width:60%;height:.45vh;margin:0 auto;background:rgba(255,255,255,.75);border-radius:999px}
 tbody td[colspan]{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;text-align:center}
 tbody tr:has(td[colspan]){background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
 tbody tr:has(td[colspan]) td{background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
@@ -351,59 +342,10 @@ header input{min-width:0}
 nav button{display:flex;align-items:center;justify-content:center;line-height:1}
 
 
-/* 搜索结果收藏按钮：确保图标在各屏幕尺寸下可见 */
-td.heart{
-  width:auto;
-  min-width:2.8em;
-  padding-left:0!important;
-  padding-right:0!important;
-  text-align:center!important;
-  vertical-align:middle!important;
-}
-td.heart .heartBtn{
-  display:inline-flex!important;
-  visibility:visible!important;
-  opacity:1!important;
-  width:2em!important;
-  min-width:2em!important;
-  height:2em!important;
-  min-height:2em!important;
-  align-items:center!important;
-  justify-content:center!important;
-  padding:0!important;
-  margin:0 auto!important;
-  color:#f5efe4!important;
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  line-height:1!important;
-  position:relative;
-  z-index:1;
-}
-td.heart.on .heartBtn{color:#e5484d!important}
-td.heart .heartBtn svg{
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  width:1.55em!important;
-  height:1.55em!important;
-  overflow:visible!important;
-}
-td.heart:not(.on) .heartBtn svg{
-  fill:none!important;
-  stroke:#f5efe4!important;
-  stroke-width:1.8!important;
-}
-td.heart.on .heartBtn svg{
-  fill:#e5484d!important;
-  stroke:#e5484d!important;
-}
-
-
-/* 收藏爱心图标可见性兜底：使用固定像素尺寸，避免 em 继承和窄列布局造成图标缩小或裁切 */
+/* 搜索结果收藏按钮：统一固定尺寸与状态样式；仅搜索结果页渲染 */
 td.heart{overflow:visible!important;min-width:34px!important;padding:0!important;text-align:center!important;vertical-align:middle!important}
-td.heart .heartBtn{appearance:none!important;-webkit-appearance:none!important;display:inline-flex!important;flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0 auto!important;overflow:visible!important;opacity:1!important;visibility:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#f5efe4!important;cursor:pointer!important}
+td.heart .heartBtn{appearance:none!important;-webkit-appearance:none!important;display:inline-flex!important;flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0 auto!important;overflow:visible!important;opacity:1!important;visibility:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#f5efe4!important;cursor:pointer!important;line-height:1!important}
+td.heart .heartBtn:hover,td.heart .heartBtn:focus-visible,td.heart .heartBtn:active{background:transparent!important;border:0!important;box-shadow:none!important;filter:none!important}
 td.heart .heartBtn svg{display:block!important;flex:none!important;width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;opacity:1!important;visibility:visible!important;overflow:visible!important;pointer-events:none!important}
 td.heart:not(.on) .heartBtn svg{fill:none!important;stroke:#f5efe4!important;stroke-width:1.9!important}
-td.heart.on .heartBtn{color:#e5484d!important}
-td.heart.on .heartBtn svg{fill:#e5484d!important;stroke:#e5484d!important}
+td.heart.on .heartBtn,td.heart.on .heartBtn svg{color:#e5484d!important;fill:#e5484d!important;stroke:#e5484d!important}
