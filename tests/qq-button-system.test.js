@@ -41,6 +41,15 @@ test('player hover and focus remain warm white without a frame or background',()
   assert.match(playerHover,/color:#f5f1e8!important/);
   assert.match(playerHover,/background:transparent!important/);
   assert.match(playerHover,/border:0!important/);
-  assert.match(playerHover,/#player #ctl>#play:hover[\s\S]*?color:#fff!important/);
+  assert.match(playerHover,/#player #ctl>#play:hover[\s\S]*?color:#f5f1e8!important/);
   assert.match(playerHover,/#player #pfav[\s\S]*?color:#e5484d!important/);
+});
+
+test('primary play control stays warm white and has no frame or colored background',()=>{
+  const playerHover=html.match(/<style id="qq-player-hover-neutral-v1">([\s\S]*?)<\/style>/)?.[1]||'';
+  assert.match(playerHover,/#player #ctl>#play\{[\s\S]*?color:#f5f1e8!important/);
+  assert.match(playerHover,/#player #ctl>#play\{[\s\S]*?background:transparent!important/);
+  assert.match(playerHover,/#player #ctl>#play\{[\s\S]*?border:0!important/);
+  assert.match(playerHover,/#player #ctl>#play\{[\s\S]*?border-radius:0!important/);
+  assert.match(playerHover,/#player #ctl>#play:hover[\s\S]*?background:transparent!important/);
 });
