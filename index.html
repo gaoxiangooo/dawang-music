@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon.svg"><title>大王的音乐站</title>
-<link rel="stylesheet" href="./styles.css?v=202612270129">
+<link rel="stylesheet" href="./styles.css?v=202612270130">
 <style id="qq-button-system-v1">
 /* QQ Music-inspired button system; original CSS, icons, and interactions remain local. */
 :root{
@@ -1192,42 +1192,103 @@ header,#tools{align-items:stretch!important}
 }
 </style>
 
-<style id="qq-player-layout-v5">
-/* Final responsive corrections: preserve QQ web-player hierarchy and touch-safe timeline. */
+<style id="qq-player-layout-v6">
+/* Complete layout reset. Earlier CSS never enabled grid/flex on these new wrapper classes. */
 #player.qq-player{
-  height:78px!important;min-height:78px!important;
-  padding:6px clamp(14px,2vw,28px) 5px!important;
-  box-sizing:border-box!important;align-items:stretch!important;
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:900;
+  height:78px!important;min-height:78px!important;max-height:none!important;
+  padding:6px clamp(10px,2vw,24px) 5px!important;box-sizing:border-box!important;
+  flex-direction:column!important;gap:0!important;overflow:visible!important;
 }
+#player.qq-player.show{display:flex!important}
 #player .qq-player-layout{
-  height:100%!important;min-height:0!important;
+  display:grid!important;flex:1 1 auto!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
   grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
-  grid-template-rows:minmax(0,1fr) 18px!important;
-  column-gap:clamp(14px,2vw,28px)!important;row-gap:2px!important;
+  grid-template-rows:minmax(0,1fr) 20px!important;
+  column-gap:clamp(10px,1.5vw,22px)!important;row-gap:2px!important;
+  align-items:center!important;box-sizing:border-box!important;
 }
-#player .qq-track{min-width:0!important;grid-column:1!important;grid-row:1!important}
-#player #ctl{grid-column:2!important;grid-row:1!important;gap:clamp(10px,1.25vw,19px)!important}
-#player #ctl>#prevSong{order:1!important}
-#player #ctl>#play{order:2!important}
-#player #ctl>#nextSong{order:3!important}
-#player #ctl>#mode{order:4!important}
+#player .qq-track{
+  display:flex!important;grid-column:1!important;grid-row:1!important;
+  order:0!important;align-items:center!important;justify-content:flex-start!important;
+  gap:10px!important;width:100%!important;min-width:0!important;overflow:hidden!important;
+}
+#player #cover{
+  display:block!important;visibility:visible!important;order:0!important;
+  flex:0 0 clamp(36px,5vh,50px)!important;
+  width:clamp(36px,5vh,50px)!important;height:clamp(36px,5vh,50px)!important;
+  max-width:none!important;max-height:none!important;object-fit:cover!important;
+  border-radius:5px!important;
+}
+#player .qq-track-copy{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  justify-content:center!important;align-items:flex-start!important;
+  gap:4px!important;min-width:0!important;overflow:hidden!important;
+}
+#player #now{
+  display:block!important;visibility:visible!important;order:0!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  text-align:left!important;font-size:13px!important;line-height:1.25!important;
+}
+#player #playerArtist{
+  display:block!important;order:0!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  white-space:nowrap!important;text-align:left!important;
+  color:rgba(245,241,232,.66)!important;font-size:11px!important;line-height:1.2!important;
+}
+#player #ctl{
+  display:flex!important;grid-column:2!important;grid-row:1!important;order:0!important;
+  position:static!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  height:auto!important;margin:0!important;padding:0!important;
+  align-items:center!important;justify-content:center!important;
+  gap:clamp(8px,1.2vw,17px)!important;
+}
+#player #ctl>button{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+  width:34px!important;height:38px!important;min-width:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;font-size:20px!important;line-height:1!important;
+}
+#player #ctl>#play{width:40px!important;height:40px!important}
+#player #ctl>#play svg{width:25px!important;height:25px!important}
 #player .qq-player-actions{
-  grid-column:3!important;grid-row:1!important;min-width:0!important;
-  justify-content:flex-end!important;gap:clamp(7px,1vw,13px)!important;
+  display:flex!important;grid-column:3!important;grid-row:1!important;order:0!important;
+  position:static!important;align-items:center!important;justify-content:flex-end!important;
+  gap:clamp(6px,1vw,12px)!important;width:100%!important;min-width:0!important;
 }
-#player #volWrap{flex:0 1 clamp(72px,8vw,104px)!important;width:clamp(72px,8vw,104px)!important;min-width:62px!important}
+#player .qq-player-actions>button{
+  display:flex!important;flex:0 0 32px!important;align-items:center!important;justify-content:center!important;
+  width:32px!important;height:36px!important;min-width:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;font-size:18px!important;
+}
+#player #volWrap{
+  position:relative!important;display:flex!important;flex:0 1 104px!important;
+  align-items:center!important;gap:5px!important;width:104px!important;min-width:72px!important;
+}
+#player #volVal{display:none!important}
+#player #mute{display:flex!important;flex:0 0 28px!important;width:28px!important;height:32px!important}
+#player #vol{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:30px!important;height:3px!important}
 #player .qq-player-progress{
-  grid-column:1/-1!important;grid-row:2!important;height:18px!important;
-  min-height:18px!important;overflow:visible!important;align-items:center!important;
+  display:flex!important;grid-column:1/-1!important;grid-row:2!important;
+  align-items:center!important;gap:8px!important;width:100%!important;height:20px!important;
+  min-width:0!important;min-height:20px!important;margin:0!important;padding:0!important;
+  overflow:visible!important;
+}
+#player #curTime,#player #durTime{
+  display:block!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;
+  margin:0!important;padding:0!important;text-align:center!important;
+  color:rgba(245,241,232,.72)!important;font-size:10px!important;line-height:1!important;
 }
 #player #seek{
-  height:24px!important;min-height:24px!important;padding:0!important;margin:0!important;
-  background:linear-gradient(to right,#31c27c 0%,#31c27c var(--seek-p,0%),#555 var(--seek-p,0%),#555 100%) center/100% 3px no-repeat!important;
+  display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;
+  height:24px!important;min-height:24px!important;margin:0!important;padding:0!important;
+  background:linear-gradient(to right,#31c27c 0%,#31c27c var(--seek-p,0%),rgba(255,255,255,.25) var(--seek-p,0%),rgba(255,255,255,.25) 100%) center/100% 3px no-repeat!important;
   touch-action:pan-y!important;
 }
 #player #seek::-webkit-slider-runnable-track{height:3px!important;background:transparent!important}
 #player #seek::-moz-range-track{height:3px!important;background:transparent!important}
-#player #seek::-webkit-slider-thumb{width:8px!important;height:8px!important}
+#player #seek::-webkit-slider-thumb{-webkit-appearance:none!important;width:8px!important;height:8px!important}
 #player #seek::-moz-range-thumb{width:8px!important;height:8px!important}
 #player button,#player button:hover,#player button:focus,#player button:focus-visible,#player button:active{
   color:#f5f1e8!important;background:transparent!important;border:0!important;
@@ -1237,55 +1298,48 @@ header,#tools{align-items:stretch!important}
 #player #pfav[style*="rgb(229, 72, 77)"]:hover,#player #pfav[style*="#e5484d"]:hover{color:#e5484d!important}
 @media(max-width:760px){
   #player.qq-player{
-    height:auto!important;min-height:clamp(62px,17vw,74px)!important;
-    padding:6px clamp(7px,2vw,12px) calc(6px + env(safe-area-inset-bottom))!important;
+    height:auto!important;min-height:70px!important;max-height:none!important;
+    padding:5px 8px calc(5px + env(safe-area-inset-bottom))!important;
   }
   #player .qq-player-layout{
     height:auto!important;min-height:0!important;
     grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
-    grid-template-rows:minmax(0,1fr) 18px!important;
-    column-gap:clamp(2px,1vw,7px)!important;row-gap:3px!important;
+    grid-template-rows:minmax(36px,1fr) 19px!important;
+    column-gap:4px!important;row-gap:2px!important;
   }
-  #player .qq-track{gap:clamp(4px,1.2vw,7px)!important}
-  #player #cover{flex-basis:clamp(27px,8vw,36px)!important;width:clamp(27px,8vw,36px)!important;height:clamp(27px,8vw,36px)!important}
+  #player .qq-track{gap:5px!important}
+  #player #cover{flex-basis:clamp(28px,8vw,36px)!important;width:clamp(28px,8vw,36px)!important;height:clamp(28px,8vw,36px)!important}
   #player .qq-track-copy{gap:2px!important}
-  #player #now{font-size:clamp(9px,2.7vw,11px)!important;line-height:1.15!important}
-  #player #playerArtist{font-size:clamp(8px,2.3vw,9px)!important;line-height:1.1!important}
-  #player #ctl{gap:clamp(0px,.65vw,5px)!important}
-  #player #ctl>button{width:clamp(20px,6vw,28px)!important;height:28px!important;min-height:28px!important;font-size:clamp(13px,4vw,16px)!important}
-  #player #ctl>#mode{width:clamp(18px,5vw,23px)!important;font-size:clamp(12px,3.5vw,14px)!important}
-  #player #ctl>#play{width:clamp(25px,7.5vw,32px)!important;height:32px!important;min-height:32px!important}
-  #player #ctl>#play svg{width:clamp(13px,4vw,16px)!important;height:clamp(13px,4vw,16px)!important}
-  #player .qq-player-actions{gap:clamp(0px,.7vw,4px)!important}
-  #player .qq-player-actions>button{width:clamp(20px,5.8vw,25px)!important;height:27px!important;font-size:clamp(12px,3.7vw,15px)!important}
-  #player #volWrap{flex:0 1 clamp(30px,9.5vw,52px)!important;width:clamp(30px,9.5vw,52px)!important;min-width:28px!important;gap:2px!important}
-  #player #mute{width:clamp(18px,5vw,22px)!important;height:26px!important;font-size:clamp(12px,3.5vw,14px)!important}
-  #player #vol{min-width:12px!important;height:2px!important}
-  #player #curTime,#player #durTime{flex-basis:26px!important;min-width:26px!important;font-size:8px!important}
-  #player .qq-player-progress{gap:5px!important}
+  #player #now{font-size:clamp(9px,2.8vw,11px)!important;line-height:1.15!important}
+  #player #playerArtist{font-size:clamp(8px,2.35vw,9px)!important;line-height:1.1!important}
+  #player #ctl{gap:clamp(0px,.5vw,3px)!important}
+  #player #ctl>button{width:clamp(20px,6.4vw,26px)!important;height:30px!important;font-size:clamp(13px,4vw,16px)!important}
+  #player #ctl>#play{width:clamp(25px,7.8vw,31px)!important;height:32px!important}
+  #player #ctl>#play svg{width:clamp(15px,4.6vw,19px)!important;height:clamp(15px,4.6vw,19px)!important}
+  #player .qq-player-actions{gap:1px!important}
+  #player .qq-player-actions>button{flex-basis:clamp(19px,5.8vw,24px)!important;width:clamp(19px,5.8vw,24px)!important;height:28px!important;font-size:clamp(12px,3.6vw,15px)!important}
+  #player #volWrap{flex:0 1 clamp(34px,11vw,50px)!important;width:clamp(34px,11vw,50px)!important;min-width:30px!important;gap:1px!important}
+  #player #mute{flex-basis:19px!important;width:19px!important;height:25px!important;font-size:12px!important}
+  #player #vol{min-width:10px!important;height:2px!important}
+  #player .qq-player-progress{gap:5px!important;height:19px!important;min-height:19px!important}
+  #player #curTime,#player #durTime{flex-basis:28px!important;width:28px!important;min-width:28px!important;font-size:8px!important}
   #player #seek{height:24px!important;min-height:24px!important}
 }
 @media(orientation:landscape) and (max-height:600px) and (max-width:1100px){
-  #player.qq-player{
-    height:auto!important;min-height:52px!important;
-    padding:3px 9px calc(3px + env(safe-area-inset-bottom))!important;
-  }
-  #player .qq-player-layout{
-    height:auto!important;grid-template-rows:minmax(0,1fr) 16px!important;
-    column-gap:9px!important;row-gap:1px!important;
-  }
+  #player.qq-player{height:auto!important;min-height:54px!important;padding:3px 9px calc(3px + env(safe-area-inset-bottom))!important}
+  #player .qq-player-layout{grid-template-rows:minmax(30px,1fr) 16px!important;column-gap:8px!important;row-gap:1px!important}
   #player #cover{flex-basis:27px!important;width:27px!important;height:27px!important}
   #player #now{font-size:9px!important}
   #player #playerArtist{font-size:8px!important}
-  #player #ctl{gap:3px!important}
-  #player #ctl>button{width:23px!important;height:25px!important;min-height:25px!important;font-size:14px!important}
-  #player #ctl>#mode{width:19px!important;font-size:12px!important}
-  #player #ctl>#play{width:27px!important;height:27px!important;min-height:27px!important}
+  #player #ctl{gap:2px!important}
+  #player #ctl>button{width:23px!important;height:25px!important;font-size:14px!important}
+  #player #ctl>#play{width:27px!important;height:27px!important}
+  #player #ctl>#play svg{width:16px!important;height:16px!important}
   #player .qq-player-actions{gap:2px!important}
-  #player .qq-player-actions>button{width:21px!important;height:24px!important;font-size:13px!important}
+  #player .qq-player-actions>button{flex-basis:21px!important;width:21px!important;height:24px!important;font-size:13px!important}
   #player #volWrap{flex-basis:48px!important;width:48px!important;min-width:34px!important}
-  #player #mute{width:18px!important;height:23px!important;font-size:12px!important}
-  #player #curTime,#player #durTime{flex-basis:28px!important;min-width:28px!important}
+  #player #mute{flex-basis:18px!important;width:18px!important;height:23px!important;font-size:12px!important}
+  #player #curTime,#player #durTime{flex-basis:28px!important;width:28px!important;min-width:28px!important}
   #player .qq-player-progress{height:16px!important;min-height:16px!important}
 }
 @media(prefers-reduced-motion:reduce){#player button{transition:none!important}}
