@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const Search=require('../search-core.js');
 
-const normalize=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\\s\\p{P}\\p{S}]+/gu,'');
+const normalize=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
 
 test('merges provider results in the established provider priority order',()=>{
   const kuwo={name:'歌曲 A',artist:'歌手',source:'酷我'};
