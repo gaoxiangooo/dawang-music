@@ -31,6 +31,8 @@ test('mobile player keeps cover, current track, controls, time, and seek visible
   assert.ok(css.includes('grid-column:1/-1;grid-row:2;order:3'));
   assert.ok(css.includes('#timeRow{position:static!important'));
   assert.ok(css.includes('#seek{flex:2 1 0!important'));
+  assert.ok(css.includes('width:calc((100% - 9px)*2/3)!important'));
+  assert.ok(css.includes('align-self:flex-start!important'));
 });
 
 test('mobile landscape and desktop retain separate sizing rules', () => {
