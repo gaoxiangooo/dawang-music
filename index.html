@@ -1,5 +1,205 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon.svg"><title>大王的音乐站</title>
-<link rel="stylesheet" href="./styles.css?v=202612262100"></head><body><main>
+<link rel="stylesheet" href="./styles.css?v=202612262100">
+<style id="qq-button-system-v1">
+/* QQ Music-inspired button system; original CSS, icons, and interactions remain local. */
+:root{
+  --qq-green:#31c27c;
+  --qq-green-hover:#43d891;
+  --qq-button-text:#f5f1e8;
+  --qq-button-muted:rgba(245,241,232,.76);
+  --qq-button-bg:rgba(255,255,255,.075);
+  --qq-button-bg-hover:rgba(255,255,255,.13);
+  --qq-button-border:rgba(255,255,255,.12);
+  --qq-button-radius:clamp(8px,1.1vmin,14px);
+  --qq-button-height:clamp(36px,5.2vmin,52px);
+  --qq-button-font:clamp(11px,1vw,15px);
+  --qq-icon-size:clamp(17px,2.1vmin,25px);
+}
+button{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  user-select:none;
+  -webkit-user-select:none;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .12s ease,opacity .16s ease;
+}
+header button,nav button,#tools button,#syncBox button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  min-width:0!important;
+  font-size:var(--qq-button-font)!important;
+  font-weight:600!important;
+  letter-spacing:.01em;
+  line-height:1.15!important;
+  border:1px solid var(--qq-button-border)!important;
+  border-radius:var(--qq-button-radius)!important;
+  color:var(--qq-button-muted)!important;
+  background:var(--qq-button-bg)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+header button,#syncBox button{
+  padding-inline:clamp(10px,1.4vw,20px)!important;
+}
+header button#go{
+  color:#fff!important;
+  border-color:rgba(83,211,147,.65)!important;
+  background:linear-gradient(135deg,#31c27c 0%,#20a968 100%)!important;
+  box-shadow:0 4px 14px rgba(49,194,124,.16),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+nav button{
+  border-color:transparent!important;
+  border-radius:clamp(7px,.9vmin,12px)!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  color:rgba(245,241,232,.68)!important;
+}
+nav button.on{
+  color:#fff!important;
+  background:rgba(49,194,124,.2)!important;
+  box-shadow:inset 0 0 0 1px rgba(49,194,124,.16)!important;
+}
+#tools button{
+  border-radius:999px!important;
+  background:rgba(255,255,255,.065)!important;
+  color:rgba(245,241,232,.82)!important;
+  box-shadow:none!important;
+}
+#player #ctl>button,#player #mute{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:var(--qq-button-text)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:50%!important;
+  box-shadow:none!important;
+  font-size:clamp(19px,2.1vw,30px)!important;
+  line-height:1!important;
+  padding:0!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#player #ctl>button svg,#player #mute svg{
+  display:block!important;
+  flex:none!important;
+  width:1em!important;
+  height:1em!important;
+  margin:0!important;
+}
+#player #ctl>#play{
+  color:#fff!important;
+}
+#player #ctl>#play svg{
+  width:1.38em!important;
+  height:1.38em!important;
+}
+#player #ctl>#pfav{
+  color:var(--qq-button-text)!important;
+}
+#player #ctl>#pfav[style*="rgb(229, 72, 77)"],
+#player #ctl>#pfav[style*="#e5484d"]{
+  color:#e5484d!important;
+}
+#fold{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:999px!important;
+  background:rgba(24,29,27,.78)!important;
+  box-shadow:0 5px 20px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.1)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  backdrop-filter:blur(16px)!important;
+}
+#syncBox button{
+  min-height:clamp(38px,5vh,46px)!important;
+  border-radius:999px!important;
+}
+#syncBox button:not(.ghost){
+  color:#fff!important;
+  border-color:rgba(49,194,124,.58)!important;
+  background:linear-gradient(135deg,#31c27c,#20a968)!important;
+}
+#syncBox button.ghost{
+  color:var(--qq-button-muted)!important;
+  border-color:var(--qq-button-border)!important;
+  background:rgba(255,255,255,.07)!important;
+}
+button:focus-visible{
+  outline:2px solid rgba(49,194,124,.9)!important;
+  outline-offset:3px!important;
+}
+button:disabled{
+  cursor:not-allowed!important;
+  opacity:.45!important;
+  transform:none!important;
+  box-shadow:none!important;
+}
+@media(hover:hover) and (pointer:fine){
+  header button:hover,#tools button:hover,#syncBox button:hover{
+    color:#fff!important;
+    border-color:rgba(49,194,124,.38)!important;
+    background:rgba(255,255,255,.12)!important;
+  }
+  header button#go:hover{
+    background:linear-gradient(135deg,#43d891 0%,#2fbd79 100%)!important;
+    box-shadow:0 5px 18px rgba(49,194,124,.25)!important;
+  }
+  nav button:not(.on):hover{
+    color:#fff!important;
+    background:rgba(255,255,255,.075)!important;
+  }
+  #player #ctl>button:hover,#player #mute:hover{
+    color:var(--qq-green-hover)!important;
+    background:rgba(255,255,255,.075)!important;
+  }
+  #fold:hover{
+    border-color:rgba(49,194,124,.5)!important;
+    background:rgba(49,194,124,.16)!important;
+  }
+}
+button:active:not(:disabled){
+  transform:scale(.965);
+}
+#player #ctl>button:active:not(:disabled),#player #mute:active:not(:disabled){
+  transform:scale(.9);
+  background:rgba(255,255,255,.1)!important;
+}
+@media(max-width:760px){
+  :root{
+    --qq-button-height:clamp(34px,5.2vh,44px);
+    --qq-button-font:clamp(11px,2.9vw,14px);
+    --qq-icon-size:clamp(17px,4.8vw,23px);
+    --qq-button-radius:clamp(7px,1.8vw,11px);
+  }
+  header button,nav button,#tools button{
+    min-height:0!important;
+    font-size:var(--qq-button-font)!important;
+  }
+  #player #ctl>button,#player #mute{
+    font-size:clamp(18px,5vw,24px)!important;
+  }
+  #syncBox button{min-height:clamp(36px,5vh,42px)!important}
+}
+@media(orientation:landscape) and (max-height:600px) and (max-width:1100px){
+  :root{
+    --qq-button-height:clamp(30px,7vh,40px);
+    --qq-button-font:clamp(10px,2.2vh,13px);
+    --qq-icon-size:clamp(16px,3.8vh,21px);
+  }
+  header button,nav button,#tools button{font-size:var(--qq-button-font)!important}
+  #player #ctl>button,#player #mute{font-size:clamp(17px,4.4vh,22px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  button{transition:none!important}
+}
+</style>
+</head><body><main>
 <header><input id="kw" placeholder="搜索歌曲"><button id="go">搜索</button></header>
 <nav><button data-t="s" class="on">搜索结果</button><button data-t="f">我的收藏</button><button data-t="h">最近播放</button></nav>
 <div id="tools"><button id="syncNas">同步NAS</button><button id="syncGh">同步GitHub</button><button id="exp">导出收藏</button><button id="imp">导入收藏</button></div>
