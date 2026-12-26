@@ -54,7 +54,6 @@ nav button{backdrop-filter:none!important}
 nav button.on{color:#79c79b!important;border-bottom-color:#79c79b!important}
 #tools button{backdrop-filter:none!important}
 
-#play:hover{color:#2fd08c!important}
 
 
 
@@ -151,8 +150,6 @@ header{display:flex;gap:0}
 .tag{padding:.35em 0!important;line-height:1.2}
 nav button{border-bottom:none!important;box-shadow:none!important}
 th:first-child{padding-left:calc(1vw + 2.2em + 1vw + 3.6em + 1vw + 2.2em)}
-#prow{display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
-#controls{display:flex;justify-content:center;gap:6vw}
 td:first-child .nm{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:break-word}
 @media(max-aspect-ratio:1/1){th:first-child{padding-left:calc(1vw + 2.2em + 1vw)}}
 td{vertical-align:top!important}
