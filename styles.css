@@ -402,3 +402,14 @@ nav button.on{
 #player #mute:hover {
   color:#f5f1e8!important;
 }
+
+
+/* Keep keyboard navigation discoverable without drawing a button frame. */
+#player #ctl > button:focus-visible,
+#player #mute:focus-visible,
+#player #mode.single-mode:focus-visible {
+  outline:0!important;
+  box-shadow:none!important;
+  color:#ffffff!important;
+  filter:drop-shadow(0 0 3px rgba(121,199,155,.98))!important;
+}
