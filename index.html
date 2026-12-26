@@ -94,21 +94,26 @@ async function search(){
    }
    return result;
   }));
-  const otherSettled=await Promise.allSettled(trackedJobs.slice(0,3));
-  if(requestId!==searchSeq)return;
-  const otherOk=otherSettled.filter(result=>result.status==='fulfilled').length;
-  searchState=rows.length?'其他音源已返回，正在等待 JOOX…':(otherOk?'正在等待 JOOX 搜索结果…':'其他音源未返回，正在等待 JOOX…');
-  render();
+  let jooxFinished=false;
   trackedJobs[3].then(()=>{
+   jooxFinished=true;
    if(requestId!==searchSeq||tab!=='s')return;
    searchState='';
    render();
    toast(rows.length?'JOOX搜索完成，结果已更新':'JOOX没有返回匹配歌曲');
   }).catch(()=>{
+   jooxFinished=true;
    if(requestId!==searchSeq||tab!=='s')return;
    searchState=rows.length?'JOOX请求失败，其他音源结果仍可用':'JOOX请求失败，其他音源也未返回结果';
    render();toast(searchState);
   });
+  const otherSettled=await Promise.allSettled(trackedJobs.slice(0,3));
+  if(requestId!==searchSeq)return;
+  const otherOk=otherSettled.filter(result=>result.status==='fulfilled').length;
+  if(!jooxFinished){
+   searchState=rows.length?'其他音源已返回，正在等待 JOOX…':(otherOk?'正在等待 JOOX 搜索结果…':'其他音源未返回，正在等待 JOOX…');
+   render();
+  }
  }catch(e){if(requestId===searchSeq){searchState='搜索异常，请稍后重试';render();toast(searchState)}}
  finally{if(requestId===searchSeq){$('go').disabled=false;$('go').textContent='搜索'}}
 }
