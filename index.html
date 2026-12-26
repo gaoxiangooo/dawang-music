@@ -140,6 +140,7 @@ async function switchSource(){
  window.__switchAt=Date.now();
  const previousStatus=playbackState.status;
  let a=$('audio'),pos=a.currentTime||0,curSrc=r.source;
+ const originalSrc=a.currentSrc||a.src,wasPaused=a.paused,originalQuality=r.quality||'',originalLossless=!!playbackState.lossless;
  let requestId=PlayerCore.begin(playbackState,r,playbackState.queue,playbackState.queueIndex);
  PlayerCore.setProgress(playbackState,pos,a.duration);
  PlayerCore.setStatus(playbackState,'loading');
@@ -149,7 +150,7 @@ async function switchSource(){
  let cands=settled.filter(x=>x.status==='fulfilled').map(x=>x.value);
  let order=['酷我','落月','QQ','JOOX'],start=order.indexOf(curSrc);
  let sorted=cands.sort((x,y)=>((order.indexOf(x.source)-start+4)%4)-((order.indexOf(y.source)-start+4)%4)).filter(c=>c.source!==curSrc);
- if(!sorted.length){PlayerCore.setStatus(playbackState,previousStatus);toast('没有其他可用音源');return}
+ if(!sorted.length){PlayerCore.setStatus(playbackState,previousStatus);toast('没有其他可用音源，继续使用当前音源');return}
  for(let c of sorted){
   try{
    a.pause();a.src=c.url;a.load();if(c.picture)$('cover').src=c.picture;if(pos>0)a.currentTime=pos;await a.play();
@@ -160,7 +161,28 @@ async function switchSource(){
    setNow(r);$('play').innerHTML=ICON.pause;render();toast('已切换到'+c.source);return;
   }catch(e){}
  }
- PlayerCore.setStatus(playbackState,'error');toast('其他音源也无法播放');
+ if(!PlayerCore.isCurrent(playbackState,requestId))return;
+ try{
+  a.pause();
+  if(originalSrc){
+   a.src=originalSrc;a.load();
+   await waitForAudioMetadata(a);
+   if(!PlayerCore.isCurrent(playbackState,requestId))return;
+   if(Number.isFinite(pos)&&a.duration)a.currentTime=Math.min(pos,Math.max(0,a.duration-.25));
+   if(!wasPaused)await a.play();
+  }
+  r.source=curSrc;r.quality=originalQuality;playbackState.lossless=originalLossless;
+  PlayerCore.setSource(playbackState,curSrc);
+  PlayerCore.setStatus(playbackState,wasPaused?'paused':(previousStatus==='playing'?'playing':previousStatus));
+  if(wasPaused)$('play').innerHTML=ICON.play;else $('play').innerHTML=ICON.pause;
+  setNow(r);render();
+  toast('没有可用的替换音源，已恢复原音源继续播放');
+ }catch(e){
+  if(!PlayerCore.isCurrent(playbackState,requestId))return;
+  r.source=curSrc;r.quality=originalQuality;playbackState.lossless=originalLossless;
+  PlayerCore.setSource(playbackState,curSrc);PlayerCore.setStatus(playbackState,'error');
+  toast('替换音源失败，原音源恢复失败，请手动继续播放');
+ }
 }
 async function setNow(r){if(playbackState.track===r)PlayerCore.setSource(playbackState,r.source);$('pfav').style.color=isFav(r)?'#e5484d':'#fff';$('pfav').querySelector('svg').setAttribute('fill',isFav(r)?'currentColor':'none');$('pfav').querySelector('path').setAttribute('stroke','currentColor');$('pfav').querySelector('path').setAttribute('stroke-width','1.8');var loss=/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||"");$("now").innerHTML=esc(r.name+" "+r.artist)+(r.quality?' <span class="qual '+(loss?"qualLossless":"qualNormal")+'">'+esc(r.quality)+"</span>":"")}
 function waitForAudioMetadata(audio){
