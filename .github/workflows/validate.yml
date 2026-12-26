@@ -111,11 +111,12 @@ jobs:
             throw new Error('Session-scoped GitHub token storage is missing.');
           }
 
-          if (!html.includes("backupLocalLibrary('github-push-remote',remote)")) {
+          if (!html.includes("backupLocalLibrary('github-sync-remote',remote)")) {
             throw new Error('Remote library snapshot before GitHub push is missing.');
           }
 
-          if (!html.includes('mergeLibraryArray(remote.deletedPlaylists,d.deletedPlaylists)')) {
+          if (!html.includes('deletedPlaylists:Array.isArray(d.deletedPlaylists)?d.deletedPlaylists:(remote.deletedPlaylists||[])') ||
+              !html.includes('deletedFavorites:Array.isArray(d.deletedFavorites)?d.deletedFavorites:(remote.deletedFavorites||[])')) {
             throw new Error('Playlist deletion marker preservation is missing.');
           }
 
