@@ -110,8 +110,8 @@ jobs:
               !fetchJsonTMatch[0].includes('if(timeout!==null)clearTimeout(timeout)')) {
             throw new Error('fetchJsonT must support optional timeouts and always clear an active timer.');
           }
-          const jooxRequestCount = [...html.matchAll(/fetchJsonT\\('https:\\/\\/apicx\\.asia\\/api\\/joox_music/g)].length;
-          const jooxNoTimeoutCount = [...html.matchAll(/&br=4',null\\)/g)].length;
+          const jooxRequestCount = [...html.matchAll(/fetchJsonT\('https:\/\/apicx\.asia\/api\/joox_music/g)].length;
+          const jooxNoTimeoutCount = [...html.matchAll(/&br=4',null\)/g)].length;
           if (jooxRequestCount !== 4 || jooxNoTimeoutCount !== 4) {
             throw new Error('All JOOX search and playback-resolution requests must disable the fixed application timeout.');
           }
