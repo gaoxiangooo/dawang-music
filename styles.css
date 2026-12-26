@@ -317,19 +317,27 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 }
 
 
-/* Keep the play control's original box; center the enlarged glyph in its full height. */
-#player #play{
+/* Give every desktop/mobile transport control the same centered hit area. */
+#player #ctl > button{
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
+  box-sizing:border-box!important;
+  height:2.2em!important;
   padding:0!important;
+  line-height:1!important;
 }
-#player #play svg{
+#player #ctl > button svg{
   display:block!important;
   flex:none!important;
+  width:1em!important;
+  height:1em!important;
+  margin:0!important;
+}
+/* Keep play/pause glyph larger without changing its button box. */
+#player #ctl > #play svg{
   width:1.4em!important;
   height:1.4em!important;
-  margin:0!important;
 }
 
 
