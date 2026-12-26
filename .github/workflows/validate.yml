@@ -118,8 +118,12 @@ jobs:
             throw new Error('Tencent search must paginate without fixed caps and stop after three consecutive pages add no new songs.');
           }
 
-          if (!html.includes('seenGlobal.has(key)')) {
-            throw new Error('Cross-source search deduplication is missing.');
+          const searchCore = fs.readFileSync('search-core.js', 'utf8');
+          new vm.Script(searchCore, { filename: 'search-core.js' });
+          if (!searchCore.includes('seenGlobal.has(key)') ||
+              !searchCore.includes('function mergeResults') ||
+              !html.includes('MusicSearchCore.mergeResults(sourceResults,normTxt)')) {
+            throw new Error('Cross-source search deduplication module is missing or not used.');
           }
 
           if (!html.includes('const trackedJobs=jobs.map((job,index)=>job.then(result=>') ||
@@ -224,8 +228,9 @@ jobs:
           }
 
           if (!html.includes('<script src="./text-utils.js"></script>') ||
-              !html.includes('globalThis.MusicTextUtils')) {
-            throw new Error('Shared text utility module is not loaded by the page.');
+              !html.includes('globalThis.MusicTextUtils') ||
+              !html.includes('<script src="./search-core.js"></script>')) {
+            throw new Error('Shared text utility or search core module is not loaded by the page.');
           }
 
           const textUtils = fs.readFileSync('text-utils.js', 'utf8');
