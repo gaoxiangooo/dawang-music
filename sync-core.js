@@ -51,7 +51,7 @@
     const deletedFavorites=[...tombstones.values()];
     const kept=[...favorites.values()].filter(item=>{
       const tomb=tombstones.get(item.uid);
-      return !tomb||!time(tomb.deletedAt)||time(item.addedAt)>time(tomb.deletedAt);
+      return !tomb||(time(tomb.deletedAt)>0&&time(item.addedAt)>time(tomb.deletedAt));
     });
     return {favorites:kept,deletedFavorites};
   }
