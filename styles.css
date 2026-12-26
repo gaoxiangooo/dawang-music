@@ -338,3 +338,52 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
   height:1.4em!important;
   margin:0!important;
 }
+
+
+/* Align the search, tab, and utility rows to one responsive height. */
+:root{--top-controls-height:clamp(36px,5.2vmin,52px)}
+header,nav,#tools{
+  height:var(--top-controls-height)!important;
+  min-height:var(--top-controls-height)!important;
+  flex:0 0 var(--top-controls-height)!important;
+  box-sizing:border-box!important;
+}
+header{
+  display:flex!important;
+  align-items:stretch!important;
+  gap:0!important;
+}
+nav{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:0!important;
+  overflow:hidden!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.07)!important;
+}
+#tools{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:1vw!important;
+}
+header input,header button,nav button,#tools button{
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+nav button{
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+nav button.on{
+  background:rgba(49,194,124,.22)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
