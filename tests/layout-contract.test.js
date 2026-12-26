@@ -13,12 +13,12 @@ test('table layout updates on row, body-state, and viewport changes without poll
 
 test('recent-played records persist only song title and artist',()=>{
   const start=html.indexOf('function recordHistory(r)');
-  const end=html.indexOf('\\n',start);
+  const end=html.indexOf('\n',start);
   const recorder=html.slice(start,end);
   assert.ok(recorder.includes("h.unshift({name:r.name,artist:r.artist||''})"));
   assert.doesNotMatch(recorder,/source|album|playedAt/);
   const readerStart=html.indexOf('function playHistory()');
-  const readerEnd=html.indexOf('\\n',readerStart);
+  const readerEnd=html.indexOf('\n',readerStart);
   const reader=html.slice(readerStart,readerEnd);
   assert.ok(reader.includes("({name:String(x.name),artist:String(x.artist||'')})"));
   assert.doesNotMatch(reader,/source|album|playedAt/);
