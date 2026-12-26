@@ -296,3 +296,5 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 .qqCtl button svg{width:2.2em;height:2.2em}#play svg{width:2.8em;height:2.8em}
 
 #player button{color:#f5efe4}#player button:hover{color:#fff;filter:drop-shadow(0 0 6px rgba(255,244,214,.85))}
+
+.qqCtl button svg{width:4.2vh;height:4.2vh}#play svg{width:5.2vh;height:5.2vh}
