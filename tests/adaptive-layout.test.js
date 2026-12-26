@@ -21,9 +21,9 @@ test('portrait, desktop, and narrow-landscape layouts have separate responsive r
 test('song table retains all metadata columns and responsive width profiles',()=>{
   assert.match(html,/<colgroup><col><col><col><col><col><\/colgroup>/);
   assert.match(html,/<th>歌曲<\/th><th>歌手<\/th><th>专辑<\/th><th>音源<\/th><th>收藏<\/th>/);
-  assert.ok(css.includes('col:nth-child(1){width:38%}'));
-  assert.ok(css.includes('col:nth-child(1){width:36%}'));
-  assert.ok(css.includes('table.emptyHead col{width:20%}'));
+  assert.ok(html.includes('col:nth-child(1){width:38%}'));
+  assert.ok(html.includes('col:nth-child(1){width:36%}'));
+  assert.ok(html.includes('table.emptyHead col{width:20%}'));
 });
 
 test('search, favorites, and history tabs remain functional without legacy inline styles',()=>{
