@@ -41,7 +41,7 @@ test('player hover and focus remain warm white without a frame or background',()
   assert.match(playerHover,/color:#f5f1e8!important/);
   assert.match(playerHover,/background:transparent!important/);
   assert.match(playerHover,/border:0!important/);
-  assert.match(playerHover,/#player #ctl>#play:hover[\s\S]*?color:#fff!important/);
+  assert.match(playerHover,/#player #ctl>#play:hover[\s\S]*?color:#f5f1e8!important/);
   assert.match(playerHover,/#player #pfav[\s\S]*?color:#e5484d!important/);
 });
 
