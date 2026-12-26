@@ -71,7 +71,7 @@ button{font-family:inherit}
 #tools button{padding:1.2vh 2vw!important;font-size:1em}
 #syncBox button{padding:1.2vh 2vw!important;font-size:1em}
 #syncBox button.ghost{background:#31c27c!important;color:#fff!important;border-color:#31c27c!important}
-@media(max-aspect-ratio:1/1){#fold{display:flex!important;width:22vw;height:4.5vh;margin:0 auto;flex:0 0 auto;align-items:center;justify-content:center;gap:2vw;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:3vh;color:#31c27c;backdrop-filter:blur(20px)}}
+@media(max-aspect-ratio:1/1){#fold{display:flex!important;width:22vw;height:4.5vh;margin:0 auto;flex:0 0 auto;align-items:center;justify-content:center;gap:2vw;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:3vh;color:#31c27c;backdrop-filter:none}}
 @media(max-aspect-ratio:1/1){#fold .bar{width:12vw;height:.55vh;border-radius:1vh;background:rgba(255,255,255,.55)}}
 @media(max-aspect-ratio:1/1){#fold svg{transition:transform .25s}}
 @media(max-aspect-ratio:1/1){#fold.open svg{transform:rotate(180deg)}}
@@ -115,11 +115,11 @@ td:nth-child(2){word-break:keep-all;overflow-wrap:normal}
 td:nth-child(3){overflow-wrap:normal}
 #listWrap{padding-bottom:2vh}
 body{background:#000!important}
-header input{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-#tools button{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(20px)}
-nav button{border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(20px)}
-#syncBox{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-thead th{-webkit-backdrop-filter:blur(20px)}
+header input{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+#tools button{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:none}
+nav button{border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:none}
+#syncBox{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+thead th{-webkit-backdrop-filter:none}
 nav button{border-color:transparent!important;background:transparent!important}
 .tag{background:rgba(49,194,124,.10);backdrop-filter:blur(8px)}
 #tools button{border-radius:999px!important}
@@ -133,7 +133,7 @@ thead th:first-child{border-radius:2vh 0 0 2vh}
 thead th:last-child{border-radius:0 2vh 2vh 0}
 tbody tr{border-radius:2vh}
 thead th{border:none!important}
-nav button.on{background:rgba(49,194,124,.18)!important;backdrop-filter:blur(20px)}
+nav button.on{background:rgba(49,194,124,.18)!important;backdrop-filter:none}
 tbody tr:hover{background:rgba(255,255,255,.06)!important}
 td:nth-child(3){overflow:hidden;text-overflow:ellipsis}
 #prow button svg{width:1.15em;height:1.15em}
@@ -158,7 +158,7 @@ td:first-child .nm{white-space:normal;overflow:visible;text-overflow:clip;word-b
 td{vertical-align:top!important}
 #syncBox button{width:100%}
 #syncBox{padding:3vh 3vw}
-#fold{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;z-index:9999!important;display:block!important;width:min(14vw,200px);min-width:96px;min-height:3vh;background:rgba(255,255,255,.14)!important;backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25)!important;border-radius:999px!important}
+#fold{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;z-index:9999!important;display:block!important;width:min(14vw,200px);min-width:96px;min-height:3vh;background:rgba(255,255,255,.14)!important;backdrop-filter:none;border:1px solid rgba(255,255,255,.25)!important;border-radius:999px!important}
 table{font-size:1em!important}
 tbody td{font-size:1em!important}
 main{padding-bottom:2vh!important}
@@ -273,7 +273,7 @@ thead th{position:sticky;top:0;background:#000;z-index:5}table.emptyHead thead t
 nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop-filter:blur(14px)!important}
 #cover{width:4.5vh!important;height:4.5vh!important}
 
-#player{display:none;position:fixed;left:0;right:0;bottom:0;z-index:900;align-items:center;gap:2vw;padding:1.6vh 3vw calc(1.6vh + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(18,22,21,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.14);color:#fff}
+#player{display:none;position:fixed;left:0;right:0;bottom:0;z-index:900;align-items:center;gap:2vw;padding:1.6vh 3vw calc(1.6vh + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(18,22,21,.94);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid rgba(255,255,255,.14);color:#fff}
 #player.show{display:flex}
 #player button{flex:0 0 auto;background:none;border:0;box-shadow:none;color:#fff;cursor:pointer;padding:.4vh .3vw;line-height:1}
 #player button svg{width:1.5em;height:1.5em;display:block}
@@ -290,3 +290,5 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 #volWrap{display:flex;align-items:center;gap:.4vw}
 #vol{width:6em;cursor:pointer}
 @media (orientation:portrait){.qqBlank{display:none}#vol{width:4em}.qqInfo{font-size:.95em}}
+
+#kw,#go,nav button{background:#161a18!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}nav button.on{background:#123524!important}
