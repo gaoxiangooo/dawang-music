@@ -84,7 +84,7 @@ jobs:
             throw new Error('Local library backup before sync is missing.');
           }
 
-          if (!html.includes('AbortSignal.timeout(10000)') || !html.includes('AbortSignal.timeout(timeout)')) {
+          if (!html.includes('AbortSignal.timeout(12000)') || !html.includes('AbortSignal.timeout(timeout)')) {
             throw new Error('Network requests must enforce timeouts.');
           }
 
