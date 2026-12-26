@@ -296,30 +296,23 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 }
 
 
-/* Single-track repeat: keep the control footprint identical to other mode buttons. */
-#player #mode.single-mode{
-  position:relative!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  color:#70e3a8!important;
-  background:linear-gradient(145deg,rgba(49,194,124,.24),rgba(49,194,124,.09))!important;
-  border:1px solid rgba(112,227,168,.58)!important;
-  border-radius:9px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 9px rgba(49,194,124,.14)!important;
+/* Player controls use one consistent warm-white glyph style in every playback mode. */
+#player button,
+#player button:hover,
+#player #mode.single-mode,
+#player #mode.single-mode:hover{
+  color:#f5f1e8!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
 }
 #player #mode.single-mode svg{
   width:1em!important;
   height:1em!important;
 }
-#player #mode.single-mode:hover{
-  color:#a0f2c7!important;
-  background:linear-gradient(145deg,rgba(49,194,124,.32),rgba(49,194,124,.14))!important;
-  border-color:rgba(160,242,199,.78)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 12px rgba(49,194,124,.22)!important;
-}
 #player #mode:focus-visible{
-  outline:2px solid rgba(112,227,168,.8)!important;
+  outline:2px solid rgba(245,241,232,.72)!important;
   outline-offset:3px!important;
 }
 
@@ -340,7 +333,7 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 }
 
 
-/* Align the search, tab, and utility rows to one responsive height. */
+//* Align the search, tab, and utility rows to one responsive height. */
 :root{--top-controls-height:clamp(36px,5.2vmin,52px)}
 header,nav,#tools{
   height:var(--top-controls-height)!important;
