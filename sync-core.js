@@ -14,6 +14,12 @@
     const artist=item&&(item.artist||item.singer)||'';
     return 'song-'+JSON.stringify([title,artist].map(cleanText));
   }
+  function legacyFavoriteKey(item){
+    const title=item&&(item.title||item.name||item.song)||'';
+    const artist=item&&(item.artist||item.singer)||'';
+    const album=item&&item.album||'';
+    return 'song-'+JSON.stringify([title,artist,album].map(cleanText));
+  }
   function normalizeFavorite(item){
     if(!item||typeof item!=='object')return null;
     const name=String(item.name||item.title||item.song||'').trim();
@@ -46,6 +52,15 @@
       const item=normalizeTombstone(raw);
       if(!item)continue;
       tombstones.set(item.uid,tombstones.has(item.uid)?preferNewest(tombstones.get(item.uid),item,'deletedAt'):item);
+    }
+    for(const raw of [...(Array.isArray(remoteList)?remoteList:[]),...(Array.isArray(localList)?localList:[])]){
+      const item=normalizeFavorite(raw);
+      if(!item)continue;
+      const legacyUid=legacyFavoriteKey(raw);
+      if(legacyUid!==item.uid&&tombstones.has(legacyUid)){
+        const legacy=tombstones.get(legacyUid);
+        tombstones.set(item.uid,{...legacy,uid:item.uid,title:item.name,artist:item.artist});
+      }
     }
     const deletedFavorites=[...tombstones.values()];
     const kept=[...favorites.values()].filter(item=>{
