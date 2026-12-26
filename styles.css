@@ -341,7 +341,7 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
 }
 
 
-//* Align the search, tab, and utility rows to one responsive height. */
+/* Align the search, tab, and utility rows to one responsive height. */
 :root{--top-controls-height:clamp(36px,5.2vmin,52px)}
 header,nav,#tools{
   height:var(--top-controls-height)!important;
