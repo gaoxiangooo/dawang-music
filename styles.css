@@ -25,8 +25,12 @@ th:nth-child(5){text-align:center}
 td:nth-child(5){text-align:center}
 tbody tr{height:5vh;cursor:pointer}
 tbody tr.cur{color:#31c27c}
-td.heart{cursor:pointer;font-size:1.2em}
+td.heart{cursor:pointer;text-align:center!important}
 td.heart.on{color:#e5484d}
+.heartBtn{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#f5efe4;box-shadow:none;line-height:1;vertical-align:middle;cursor:pointer}
+.heartBtn svg{display:block;width:1.55em;height:1.55em;fill:none;stroke:currentColor;stroke-width:1.8}
+td.heart.on .heartBtn{color:#e5484d}
+.heartBtn:hover,.heartBtn:focus-visible,.heartBtn:active{background:transparent;border:0;box-shadow:none;filter:none}
 .tag{border:1px solid #31c27c;color:#31c27c}
 .empty{text-align:center!important;color:#888;padding:8vh 0!important}
 
