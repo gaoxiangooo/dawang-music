@@ -323,3 +323,29 @@ thead th:first-child{text-align:left;padding-left:calc(1vw + 2.2em + 1vw)}
 @media (max-width:700px), (max-aspect-ratio:1/1){
   #volVal{font-size:.92em}
 }
+
+
+/* 页首搜索、导航、工具三行统一高度 */
+header,
+nav,
+#tools{
+  height:clamp(44px,5.5vh,52px)!important;
+  min-height:clamp(44px,5.5vh,52px)!important;
+  max-height:clamp(44px,5.5vh,52px)!important;
+  flex:0 0 clamp(44px,5.5vh,52px)!important;
+  box-sizing:border-box;
+  align-items:stretch;
+}
+header input,
+header button,
+nav button,
+#tools button{
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  box-sizing:border-box;
+  align-self:stretch;
+}
+header input{min-width:0}
+#tools button{display:flex;align-items:center;justify-content:center;line-height:1;padding-top:0!important;padding-bottom:0!important}
+nav button{display:flex;align-items:center;justify-content:center;line-height:1}
