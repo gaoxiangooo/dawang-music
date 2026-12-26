@@ -435,7 +435,7 @@ document.addEventListener('click',function audioUnlock(){var a=$('audio');if(a&&
  addEventListener('resize',viewportChanged,{passive:true});
  addEventListener('orientationchange',viewportChanged,{passive:true});
  update();
-})()</script><script>(function(){var v=document.getElementById('vol'),t=document.getElementById('volVal'),w=document.getElementById('volWrap');function upd(){t.textContent=v.value;var th=innerHeight*.02;t.style.left=(v.offsetLeft+th/2+v.value/100*(v.offsetWidth-th))+'px'}function show(){upd();t.style.opacity=1}function hide(){t.style.opacity=0}v.addEventListener('mouseenter',show);v.addEventListener('mousemove',show);v.addEventListener('input',show);v.addEventListener('mouseleave',hide);v.addEventListener('focus',show);v.addEventListener('blur',hide);upd()})()</script><style>
+})()</script><script>(function(){var v=document.getElementById('vol'),t=document.getElementById('volVal');function upd(){t.textContent=v.value;var th=innerHeight*.02;t.style.left=(v.offsetLeft+th/2+v.value/100*(v.offsetWidth-th))+'px'}function show(){upd();t.style.opacity=1}function hide(){t.style.opacity=0}v.addEventListener('mouseenter',show);v.addEventListener('mousemove',show);v.addEventListener('input',show);v.addEventListener('mouseleave',hide);v.addEventListener('focus',show);v.addEventListener('blur',hide);upd()})()</script><style>
 /* 后置覆盖样式：按原始顺序保留，避免改变现有级联优先级 */
 thead th{background:#000!important}thead th:nth-child(4),thead th:nth-child(5){text-align:center!important}
 @media(max-aspect-ratio:1/1){button,header input{padding-top:1vmin!important;padding-bottom:1vmin!important;height:auto!important;min-height:0!important}}table thead,table thead th{background:#000!important}#player{height:auto!important;min-height:13.2vh!important}
