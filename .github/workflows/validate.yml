@@ -71,13 +71,13 @@ jobs:
               html.includes('delete d.deletedPlaylists') || html.includes('delete out.deletedPlaylists')) {
             throw new Error('A sync path still deletes playlist data.');
           }
-          if (!html.includes('mergeLibraryArray(remote.playlists,d.playlists)') ||
-              !html.includes('mergeLibraryArray(remote.deletedPlaylists,d.deletedPlaylists)')) {
-            throw new Error('GitHub push must preserve and merge playlist data and deletion markers.');
+          if (!html.includes('playlists:Array.isArray(d.playlists)?d.playlists:(remote.playlists||[])') ||
+              !html.includes('deletedPlaylists:Array.isArray(d.deletedPlaylists)?d.deletedPlaylists:(remote.deletedPlaylists||[])')) {
+            throw new Error('GitHub push must preserve local playlist data and fall back to remote data when absent.');
           }
-          if (!html.includes('if(Array.isArray(j.playlists))d.playlists=j.playlists') ||
-              !html.includes('if(Array.isArray(j.deletedPlaylists))d.deletedPlaylists=j.deletedPlaylists')) {
-            throw new Error('Pull paths must preserve incoming playlists and deletion markers.');
+          if (!html.includes('function applySyncedLibrary(remote,reason)') ||
+              !html.includes('const clean={...remote,favorites:remote.favorites.map')) {
+            throw new Error('Pull paths must preserve remote library fields, including playlists and deletion markers.');
           }
 
           if (!html.includes('backupLocalLibrary(')) {
