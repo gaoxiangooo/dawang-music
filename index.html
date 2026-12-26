@@ -110,7 +110,7 @@ if(r.joox){let jj=await fetchJsonT('https://apicx.asia/api/joox_music?msg='+enco
 $('go').onclick=search;$('kw').onkeydown=e=>{if(e.key=='Enter')search()};
 $('play').onclick=()=>{let a=$('audio');if(!a.src){rows.length?play(Math.max(0,cur)):toast('没有可播放的歌曲');return}if(a.paused){a.play().catch(()=>toast('播放失败，请尝试下一首'))}else a.pause()};
 $('prevSong').onclick=()=>{if(!rows.length){toast('列表为空');return}if(cur>0)play(cur-1);else toast('已是第一首')};$('nextSong').onclick=()=>{if(!rows.length){toast('列表为空');return}if(cur>=0&&cur<rows.length-1)play(cur+1);else toast('已到列表末尾')};
-let modes=['顺序播放','列表循环','随机播放','单曲循环'],mi=0;let modeIcons=[ICON.order,ICON.loop,ICON.rand,ICON.single];$('mode').onclick=()=>{mi=(mi+1)%modes.length;$('mode').innerHTML=modeIcons[mi];$('mode').title='播放模式：'+modes[mi];setPlayerOpen(false);toast(modes[mi])};
+let modes=['顺序播放','列表循环','随机播放','单曲循环'],mi=0;let modeIcons=[ICON.order,ICON.loop,ICON.rand,ICON.single];$('mode').onclick=()=>{mi=(mi+1)%modes.length;$('mode').innerHTML=modeIcons[mi];$('mode').title='播放模式：'+modes[mi];toast(modes[mi])};
 $('pfav').onclick=()=>cur>=0?toggleFav(rows[cur]):toast('先选一首歌');
 $('pdown').onclick=()=>{let a=$('audio');if(!a.src){toast('先播放一首歌再下载');return}let l=document.createElement('a');l.href=a.src;l.download=(rows[cur]?rows[cur].name:'music');l.click()};
 function lib(){try{return JSON.parse(localStorage.getItem('pikachu-music-library-v1')||'{}')}catch(e){return{}}}
