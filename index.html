@@ -173,7 +173,7 @@ function waitForAudioMetadata(audio){
 }
 async function upgradeFavoriteToLossless(c,r,requestId,a){
  if(!c||!c.flac||!PlayerCore.isCurrent(playbackState,requestId)||playbackState.track!==r||a.paused||playbackState.status!=='playing')return false;
- if(/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||''))return false;
+ if(playbackState.lossless||/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||''))return false;
  const oldUrl=a.currentSrc||a.src,token={requestId,currentTime:a.currentTime||0,duration:a.duration||0,wantsPlay:true};
  if(!oldUrl)return false;
  window.__qualityUpgrade=token;
@@ -188,7 +188,7 @@ async function upgradeFavoriteToLossless(c,r,requestId,a){
   a.pause();a.src=c.url;a.load();await waitForAudioMetadata(a);
   if(window.__qualityUpgrade!==token||!PlayerCore.isCurrent(playbackState,requestId)||playbackState.track!==r)return false;
   if(Number.isFinite(token.currentTime)&&a.duration)a.currentTime=Math.min(token.currentTime,Math.max(0,a.duration-.25));
-  r.source=c.source;r.quality=c.quality||'FLAC';
+  r.source=c.source;r.quality=c.quality||'FLAC';playbackState.lossless=true;
   PlayerCore.setSource(playbackState,c.source);setNow(r);
   if(token.wantsPlay){await a.play();if(!PlayerCore.isCurrent(playbackState,requestId)||window.__qualityUpgrade!==token){a.pause();return false}}
   else{PlayerCore.setStatus(playbackState,'paused');$('play').innerHTML=ICON.play}
@@ -208,7 +208,7 @@ async function playFav(r,requestId){
    a.pause();a.src=c.url;a.load();if(c.picture)$('cover').src=c.picture;
    await a.play();
    if(!PlayerCore.isCurrent(playbackState,requestId)){a.pause();return false}
-   r.source=c.source;r.quality=c.quality||(c.flac?'FLAC':'');
+   r.source=c.source;r.quality=c.quality||(c.flac?'FLAC':'');playbackState.lossless=!!c.flac;
    PlayerCore.setSource(playbackState,c.source);PlayerCore.setStatus(playbackState,'playing');
    setNow(r);$('play').innerHTML=ICON.pause;render();
    return true;
@@ -218,7 +218,7 @@ async function playFav(r,requestId){
 }
 async function play(i,queue=rows){
  let r=queue[i];if(!r){toast('没有可播放的歌曲');return}
- window.__qualityUpgrade=null;
+ window.__qualityUpgrade=null;playbackState.lossless=false;
  let requestId=PlayerCore.begin(playbackState,r,queue,i),audio=$('audio');
  audio.pause();audio.removeAttribute('src');audio.load();r.quality='';syncCurrentIndex();setNow(r);render();setPlayerOpen(true);$('now').textContent=r.name+' '+r.artist;
  fetch('https://itunes.apple.com/search?term='+encodeURIComponent(r.name+' '+r.artist)+'&media=music&limit=1').then(x=>x.json()).then(j=>{
