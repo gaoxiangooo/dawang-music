@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon.svg"><title>大王的音乐站</title>
-<link rel="stylesheet" href="./styles.css?v=202612270015">
+<link rel="stylesheet" href="./styles.css?v=202612270127">
 <style id="qq-button-system-v1">
 /* QQ Music-inspired button system; original CSS, icons, and interactions remain local. */
 :root{
@@ -1160,5 +1160,28 @@ header,#tools{align-items:stretch!important}
 #player #curTime,#player #durTime{flex-basis:30px!important;min-width:30px!important}
 }
 @media(prefers-reduced-motion:reduce){#player button{transition:none!important}}
+</style>
+<style id="qq-player-hover-neutral-v1">
+/* Player controls stay warm white on hover/focus; preserve the favorite and primary-play states. */
+#player #ctl>button:hover,#player #ctl>button:focus-visible,
+#player .qq-player-actions>button:hover,#player .qq-player-actions>button:focus-visible,
+#player #mute:hover,#player #mute:focus-visible{
+  color:#f5f1e8!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+#player #ctl>#play:hover,#player #ctl>#play:focus-visible{
+  color:#fff!important;
+  background:#31c27c!important;
+}
+#player #pfav[style*="rgb(229, 72, 77)"]:hover,
+#player #pfav[style*="#e5484d"]:hover,
+#player #pfav[style*="rgb(229, 72, 77)"]:focus-visible,
+#player #pfav[style*="#e5484d"]:focus-visible{
+  color:#e5484d!important;
+}
 </style>
 </body></html>
