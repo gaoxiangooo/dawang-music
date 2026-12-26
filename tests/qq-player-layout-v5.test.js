@@ -45,7 +45,9 @@ test('transport buttons stay frameless and progress track remains touchable',()=
 
 
 test('mobile seek and volume sliders expose larger touch targets without thickening the visible tracks',()=>{
-  const touch=html.match(/<style id="qq-player-layout-v7">([\\s\\S]*?)<\\/style>/)?.[1]||'';
+  const start=html.indexOf('<style id="qq-player-layout-v7">');
+  const end=start<0?-1:html.indexOf('</style>',start);
+  const touch=start>=0&&end>=0?html.slice(start,end):'';
   assert.ok(touch.includes('height:32px!important;min-height:32px!important'));
   assert.ok(touch.includes('height:28px!important;min-height:28px!important'));
   assert.ok(touch.includes('background-size:100% 2px!important'));
@@ -53,7 +55,9 @@ test('mobile seek and volume sliders expose larger touch targets without thicken
 });
 
 test('mobile player reserves bottom safe-area space without squeezing the control rows',()=>{
-  const touch=html.match(/<style id="qq-player-layout-v7">([\\s\\S]*?)<\\/style>/)?.[1]||'';
+  const start=html.indexOf('<style id="qq-player-layout-v7">');
+  const end=start<0?-1:html.indexOf('</style>',start);
+  const touch=start>=0&&end>=0?html.slice(start,end):'';
   assert.ok(touch.includes('min-height:calc(78px + env(safe-area-inset-bottom))!important'));
   assert.ok(touch.includes('min-height:calc(62px + env(safe-area-inset-bottom))!important'));
   assert.ok(touch.includes('grid-template-rows:minmax(36px,1fr) 24px!important'));
