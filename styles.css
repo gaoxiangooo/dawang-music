@@ -398,3 +398,12 @@ td.heart.on .heartBtn svg{
   fill:#e5484d!important;
   stroke:#e5484d!important;
 }
+
+
+/* 收藏爱心图标可见性兜底：使用固定像素尺寸，避免 em 继承和窄列布局造成图标缩小或裁切 */
+td.heart{overflow:visible!important;min-width:34px!important;padding:0!important;text-align:center!important;vertical-align:middle!important}
+td.heart .heartBtn{appearance:none!important;-webkit-appearance:none!important;display:inline-flex!important;flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0 auto!important;overflow:visible!important;opacity:1!important;visibility:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#f5efe4!important;cursor:pointer!important}
+td.heart .heartBtn svg{display:block!important;flex:none!important;width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;opacity:1!important;visibility:visible!important;overflow:visible!important;pointer-events:none!important}
+td.heart:not(.on) .heartBtn svg{fill:none!important;stroke:#f5efe4!important;stroke-width:1.9!important}
+td.heart.on .heartBtn{color:#e5484d!important}
+td.heart.on .heartBtn svg{fill:#e5484d!important;stroke:#e5484d!important}
