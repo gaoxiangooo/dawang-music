@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8');
-const css=html.match(/<style id="qq-button-system-v1">([\\s\\S]*?)<\\/style>/)?.[1]||'';
+const css=html.match(/<style id="qq-button-system-v1">([\s\S]*?)<\/style>/)?.[1]||'';
 
 test('QQ-inspired button system covers all existing control groups',()=>{
   for(const selector of ['header button','nav button','#tools button','#player #ctl>button','#player #mute','#fold','#syncBox button']){
@@ -18,8 +18,8 @@ test('button states include hover, active, focus, and disabled feedback',()=>{
 
 test('button dimensions scale across portrait, landscape, and desktop viewports',()=>{
   assert.match(css,/--qq-button-height:clamp/);
-  assert.match(css,/@media\\(max-width:760px\\)/);
-  assert.match(css,/@media\\(orientation:landscape\\) and \\(max-height:600px\\)/);
+  assert.match(css,/@media\(max-width:760px\)/);
+  assert.match(css,/@media\(orientation:landscape\) and \(max-height:600px\)/);
   assert.match(css,/prefers-reduced-motion/);
 });
 
