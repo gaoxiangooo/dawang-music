@@ -59,6 +59,7 @@
       const legacyUid=legacyFavoriteKey(raw);
       if(legacyUid!==item.uid&&tombstones.has(legacyUid)){
         const legacy=tombstones.get(legacyUid);
+        tombstones.delete(legacyUid);
         tombstones.set(item.uid,{...legacy,uid:item.uid,title:item.name,artist:item.artist});
       }
     }
