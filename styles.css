@@ -329,3 +329,10 @@ nav button,.tools button,#go{background:rgba(255,255,255,.07)!important;backdrop
   width:1.4em!important;
   height:1.4em!important;
 }
+
+/* Center the enlarged play/pause glyph inside the unchanged control box. */
+#player #play{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
