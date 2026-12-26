@@ -135,7 +135,6 @@ thead th{border:none!important}
 nav button.on{background:rgba(49,194,124,.18)!important;backdrop-filter:none}
 tbody tr:hover{background:rgba(255,255,255,.06)!important}
 td:nth-child(3){overflow:hidden;text-overflow:ellipsis}
-#prow button svg{width:1.15em;height:1.15em}
 tbody tr:hover td:first-child{border-radius:2vh 0 0 2vh}
 tbody tr:hover td:last-child{border-radius:0 2vh 2vh 0}
 td:nth-child(3){white-space:nowrap;word-break:normal;text-overflow:ellipsis;font-size:1em;color:#ccc}
