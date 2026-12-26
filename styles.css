@@ -185,7 +185,6 @@ thead th:first-child{text-align:left;padding-left:calc(1vw + 2.2em + 1vw)}
 
 /* 播放栏唯一有效样式：桌面单行，手机自适应双行 */
 #player{
-  display:none;
   position:fixed;
   inset:auto 0 0;
   z-index:900;
