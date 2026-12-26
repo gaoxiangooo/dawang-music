@@ -36,8 +36,8 @@ test('phone and narrow landscape results use compact cards with all metadata', (
   assert.ok(css.includes('body.historyTab'));
 });
 
-test('QQ-style player keeps track info, transport, timeline, and actions in separate adaptive regions', () => {
-  const player = styles.find(x => x[1].includes('qq-player-layout-v3'))?.[2] || '';
+test('QQ Music-style player uses cover-first metadata and consistent button geometry', () => {
+  const player = styles.find(x => x[1].includes('qq-player-layout-v4'))?.[2] || '';
   assert.ok(player.includes('.qq-player-layout{'));
   assert.ok(player.includes('.qq-track{'));
   assert.ok(player.includes('#ctl{'));
@@ -45,9 +45,15 @@ test('QQ-style player keeps track info, transport, timeline, and actions in sepa
   assert.ok(player.includes('.qq-player-actions{'));
   assert.ok(player.includes('#cover{'));
   assert.ok(player.includes('#now{'));
+  assert.ok(player.includes('#playerArtist{'));
   assert.ok(player.includes('#seek{'));
-  assert.ok(player.includes('@media (max-width:760px) and (orientation:portrait)'));
-  assert.ok(player.includes('@media (orientation:landscape) and (max-height:600px) and (max-width:1100px)'));
+  assert.ok(player.includes('#ctl>#play{'));
+  assert.ok(player.includes('background:#31c27c'));
+  assert.ok(player.includes('@media(max-width:760px)'));
+  assert.ok(player.includes('@media(orientation:landscape) and (max-height:600px) and (max-width:1100px)'));
+  assert.ok(html.indexOf('id="cover"') < html.indexOf('id="now"'));
+  assert.ok(html.indexOf('id="now"') < html.indexOf('id="playerArtist"'));
+  assert.ok(html.includes('$("playerArtist").textContent=r.artist||""'));
 });
 
 test('mobile landscape and desktop retain separate sizing rules', () => {

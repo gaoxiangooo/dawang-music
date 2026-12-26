@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon.svg"><title>大王的音乐站</title>
-<link rel="stylesheet" href="./styles.css?v=202612262359">
+<link rel="stylesheet" href="./styles.css?v=202612270015">
 <style id="qq-button-system-v1">
 /* QQ Music-inspired button system; original CSS, icons, and interactions remain local. */
 :root{
@@ -209,9 +209,22 @@ button:active:not(:disabled){
 <div id="tools"><button id="syncNas">同步NAS</button><button id="syncGh">同步GitHub</button><button id="exp">导出收藏</button><button id="imp">导入收藏</button></div>
 <div id="wrap"><table><colgroup><col><col><col><col><col></colgroup><thead style="visibility:hidden"><tr><th>歌曲</th><th>歌手</th><th>专辑</th><th>音源</th><th>收藏</th></tr></thead><tbody id="list"></tbody></table></div>
 
-<button id="fold" title="展开或收起播放栏"><span class="bar"></span></button><div id="player" class="qq-player"><div class="qq-player-layout"><div class="qq-track" aria-label="当前播放歌曲"><img id="cover" alt="封面" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23222%27/%3E%3Ctext x=%2750%27 y=%2762%27 font-size=%2744%27 text-anchor=%27middle%27 fill=%27%2331c27c%27%3E♪%3C/text%3E%3C/svg%3E"><div class="qq-track-copy"><span id="now">未播放</span></div></div><div id="ctl" class="qq-player-controls" aria-label="播放控制"><button id="prevSong" title="上一首"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button id="play" title="播放"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M5.5 4l13 8-13 8z"/></svg></button><button id="nextSong" title="下一首"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button id="mode" title="播放模式"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M3 6h13v2H3zM3 11h13v2H3zM3 16h9v2H3zM16 14l6 4-6 4z"/></svg></button></div><div class="qq-player-progress" aria-label="播放进度"><span id="curTime">0:00</span><input id="seek" type="range" min="0" max="100" value="0" title="进度"><span id="durTime">0:00</span></div><div class="qq-player-actions" aria-label="歌曲操作"><button id="pfav" title="收藏"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5 4 7.6 4c1.7 0 3.4 1 4.4 2.4C13 5 14.7 4 16.4 4 19 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg></button><button id="pdown" title="下载"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10l4-4 1.5 1.5L12 17l-6.5-6.5L7 9l4 4zM5 19h14v2H5z"/></svg></button><span id="volWrap"><span id="volVal">100</span><button id="mute" title="静音"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4zm13.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2z"/></svg></button><input id="vol" title="音量" type="range" min="0" max="100" value="100"></span></div></div><audio id="audio"></audio></div><div id="syncModal"><div id="syncBox"><h3 id="syncTitle"></h3><button id="syncPush">同步</button><button id="syncPull">从这里拉取</button><button id="syncCancel" class="ghost">取消</button></div></div>
+<button id="fold" title="展开或收起播放栏"><span class="bar"></span></button><div id="player" class="qq-player"><div class="qq-player-layout"><div class="qq-track" aria-label="当前播放歌曲"><img id="cover" alt="封面" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23222%27/%3E%3Ctext x=%2750%27 y=%2762%27 font-size=%2744%27 text-anchor=%27middle%27 fill=%27%2331c27c%27%3E♪%3C/text%3E%3C/svg%3E"><div class="qq-track-copy"><span id="now" class="qq-song-title">未播放</span><span id="playerArtist" class="qq-song-artist"></span></div></div><div id="ctl" class="qq-player-controls" aria-label="播放控制"><button id="prevSong" title="上一首"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M19 5 8 12l11 7V5Z"/></svg></button><button id="play" title="播放"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l10.1 7.2a1.1 1.1 0 0 1 0 1.8L8.6 20.1c-.7.5-1.6 0-1.6-.9V4.8Z"/></svg></button><button id="nextSong" title="下一首"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M5 5l11 7-11 7V5Z"/></svg></button><button id="mode" title="播放模式"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M3 6h13v2H3zM3 11h13v2H3zM3 16h9v2H3zM16 14l6 4-6 4z"/></svg></button></div><div class="qq-player-progress" aria-label="播放进度"><span id="curTime">0:00</span><input id="seek" type="range" min="0" max="100" value="0" title="进度"><span id="durTime">0:00</span></div><div class="qq-player-actions" aria-label="歌曲操作"><button id="pfav" title="收藏"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.8 2.4Z"/></svg></button><button id="pdown" title="下载"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></button><span id="volWrap"><span id="volVal">100</span><button id="mute" title="静音"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4zm13.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2z"/></svg></button><input id="vol" title="音量" type="range" min="0" max="100" value="100"></span></div></div><audio id="audio"></audio></div><div id="syncModal"><div id="syncBox"><h3 id="syncTitle"></h3><button id="syncPush">同步</button><button id="syncPull">从这里拉取</button><button id="syncCancel" class="ghost">取消</button></div></div>
 <div id="toast"></div></main><script src="./sync-core.js"></script><script src="./player-core.js"></script><script src="./text-utils.js"></script><script src="./search-core.js"></script><script>
-const ICON={prev:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',play:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M5.5 4l13 8-13 8z"/></svg>',pause:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',next:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',order:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M3 6h13v2H3zM3 11h13v2H3zM3 16h9v2H3zM16 14l6 4-6 4z"/></svg>',loop:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>',single:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M7 7h9a3 3 0 0 1 3 3v1m-3-3 3 3 3-3M17 17H8a3 3 0 0 1-3-3v-1m3 3-3-3-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="4.1" fill="currentColor"/><text x="12" y="14.8" text-anchor="middle" font-size="7.5" font-weight="800" fill="#092016" font-family="Arial,sans-serif">1</text></svg>',rand:'<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.6 0 2.8-1.6 4-4M13 10c1.2-1.8 2.4-3 4-3h3M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>',heart:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5 4 7.6 4c1.7 0 3.4 1 4.4 2.4C13 5 14.7 4 16.4 4 19 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg>',down:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10l4-4 1.5 1.5L12 17l-6.5-6.5L7 9l4 4zM5 19h14v2H5z"/></svg>',spk:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4zm13.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2z"/></svg>',mute:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M3 9v6h3.5L11 19V5L6.5 9H3z"/><path d="M14.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>'};
+const ICON={
+prev:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M19 5 8 12l11 7V5Z"/></svg>',
+play:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l10.1 7.2a1.1 1.1 0 0 1 0 1.8L8.6 20.1c-.7.5-1.6 0-1.6-.9V4.8Z"/></svg>',
+pause:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>',
+next:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M5 5l11 7-11 7V5Z"/></svg>',
+order:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M4 12h9M4 18h12M16 3l4 3-4 3M16 15l4 3-4 3"/></svg>',
+loop:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 10V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4M21 14v2a2 2 0 0 1-2 2H3"/></svg>',
+single:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 10V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4M21 14v2a2 2 0 0 1-2 2H3"/><circle cx="12" cy="12" r="4" fill="#181818" stroke="currentColor"/><text x="12" y="14.6" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none">1</text></svg>',
+rand:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M4 4l5 5M16 16l5 5"/></svg>',
+heart:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.8 2.4Z"/></svg>',
+down:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>',
+spk:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4ZM17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>',
+mute:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4ZM17 9l5 6m0-6-5 6"/></svg>'
+};
 let rows=[],cur=-1;const $=id=>document.getElementById(id);
 function playbackModeFromStorage(){try{const n=Number(localStorage.getItem('dawang-music-mode-v1'));return Number.isInteger(n)&&n>=0&&n<=3?n:0}catch(e){return 0}}
 const playbackState=PlayerCore.createState(playbackModeFromStorage());
@@ -388,7 +401,7 @@ async function switchSource(){
   toast('替换音源失败，原音源恢复失败，请手动继续播放');
  }
 }
-async function setNow(r){if(playbackState.track===r)PlayerCore.setSource(playbackState,r.source);$('pfav').style.color=isFav(r)?'#e5484d':'#fff';$('pfav').querySelector('svg').setAttribute('fill',isFav(r)?'currentColor':'none');$('pfav').querySelector('path').setAttribute('stroke','currentColor');$('pfav').querySelector('path').setAttribute('stroke-width','1.8');var loss=/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||"");$("now").innerHTML=esc(r.name+" "+r.artist)+(r.quality?' <span class="qual '+(loss?"qualLossless":"qualNormal")+'">'+esc(r.quality)+"</span>":"")}
+async function setNow(r){if(playbackState.track===r)PlayerCore.setSource(playbackState,r.source);$('pfav').style.color=isFav(r)?'#e5484d':'#fff';$('pfav').querySelector('svg').setAttribute('fill',isFav(r)?'currentColor':'none');$('pfav').querySelector('path').setAttribute('stroke','currentColor');$('pfav').querySelector('path').setAttribute('stroke-width','1.8');var loss=/FLAC|无损|Hi-Res|母带|Atmos/i.test(r.quality||"");$("now").innerHTML=esc(r.name||"未知歌曲")+(r.quality?' <span class="qual '+(loss?"qualLossless":"qualNormal")+'">'+esc(r.quality)+"</span>":"");$("playerArtist").textContent=r.artist||""}
 function waitForAudioMetadata(audio){
  if(audio.readyState>=1)return Promise.resolve();
  return new Promise((resolve,reject)=>{
@@ -447,7 +460,7 @@ async function play(i,queue=rows){
  let r=queue[i];if(!r){toast('没有可播放的歌曲');return}
  window.__qualityUpgrade=null;playbackState.lossless=false;
  let requestId=PlayerCore.begin(playbackState,r,queue,i),audio=$('audio');
- audio.pause();audio.removeAttribute('src');audio.load();r.quality='';syncCurrentIndex();setNow(r);render();setPlayerOpen(true);$('now').textContent=r.name+' '+r.artist;
+ audio.pause();audio.removeAttribute('src');audio.load();r.quality='';syncCurrentIndex();setNow(r);render();setPlayerOpen(true);
  fetch('https://itunes.apple.com/search?term='+encodeURIComponent(r.name+' '+r.artist)+'&media=music&limit=1').then(x=>x.json()).then(j=>{
   if(!PlayerCore.isCurrent(playbackState,requestId))return;
   let cover=j.results&&j.results[0]&&j.results[0].artworkUrl100;if(cover)$('cover').src=cover.replace('100x100','300x300');
@@ -1069,75 +1082,83 @@ header,#tools{align-items:stretch!important}
 }
 </style>
 
-<style id="qq-player-layout-v3">
-/* QQ Music-inspired responsive player layout; site controls and behavior remain unchanged. */
-#player.qq-player{position:fixed!important;inset:auto 0 0!important;z-index:900!important;display:none!important;height:94px!important;min-height:94px!important;box-sizing:border-box!important;padding:10px clamp(16px,2.4vw,40px)!important;color:#f5f1e8!important;background:rgba(18,22,21,.96)!important;border:0!important;border-top:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important;overflow:visible!important}
+<style id="qq-player-layout-v4">
+/* QQ Music web-player proportions and control treatment, adapted to the site's existing functions. */
+#player.qq-player{position:fixed!important;inset:auto 0 0!important;z-index:900!important;display:none!important;width:100%!important;height:76px!important;min-height:76px!important;box-sizing:border-box!important;padding:7px 24px 6px!important;color:#f4f4f4!important;background:#1b1b1b!important;border:0!important;border-top:1px solid #2c2c2c!important;border-radius:0!important;box-shadow:0 -5px 22px rgba(0,0,0,.18)!important;overflow:visible!important}
 #player.qq-player.show{display:flex!important}
 #player #audio{display:none!important}
-#player .qq-player-layout{display:grid!important;width:100%!important;height:100%!important;min-width:0!important;grid-template-columns:minmax(170px,1fr) minmax(300px,1.6fr) minmax(150px,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:center;column-gap:clamp(14px,2.4vw,36px);row-gap:7px}
-#player .qq-track{grid-column:1;grid-row:1/3;display:flex!important;align-items:center!important;gap:12px;min-width:0!important;overflow:hidden}
-#player #cover{display:block!important;flex:0 0 auto!important;width:54px!important;height:54px!important;object-fit:cover!important;border-radius:7px!important}
-#player #now{display:block!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-align:left!important;color:#f5f1e8!important;font-size:14px!important;line-height:1.45!important;font-weight:600!important}
-#player #ctl{grid-column:2;grid-row:1;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0!important;gap:clamp(12px,1.8vw,26px)!important}
-#player #ctl>button,#player .qq-player-actions>button,#player #mute{appearance:none!important;-webkit-appearance:none!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;color:#f5f1e8!important;background:transparent!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;font-size:21px!important;line-height:1!important;cursor:pointer!important;transition:opacity .15s ease,transform .12s ease!important}
-#player #ctl>button svg,#player .qq-player-actions>button svg,#player #mute svg{display:block!important;width:1em!important;height:1em!important;flex:none!important;margin:0!important}
-#player #ctl>#play{width:42px!important;height:42px!important;font-size:26px!important}
-#player #ctl>#mode{font-size:19px!important}
-#player .qq-player-progress{grid-column:2;grid-row:2;display:flex!important;align-items:center!important;width:100%!important;min-width:0!important;gap:10px!important;color:rgba(245,241,232,.68)!important;font-size:11px!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
-#player #curTime,#player #durTime{display:block!important;flex:0 0 34px!important;min-width:34px!important;color:rgba(245,241,232,.72)!important;text-align:center!important;font-size:11px!important}
-#player #seek{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;height:4px!important;margin:0!important;border:0!important;border-radius:99px!important;appearance:none!important;-webkit-appearance:none!important;outline:0!important;background:linear-gradient(to right,#31c27c 0%,#31c27c var(--seek-p,0%),rgba(255,255,255,.25) var(--seek-p,0%),rgba(255,255,255,.25) 100%)!important;cursor:pointer!important}
-#player #seek::-webkit-slider-thumb{appearance:none!important;-webkit-appearance:none!important;width:10px!important;height:10px!important;border:0!important;border-radius:50%!important;background:#31c27c!important}
-#player #seek::-moz-range-thumb{width:10px!important;height:10px!important;border:0!important;border-radius:50%!important;background:#31c27c!important}
-#player .qq-player-actions{grid-column:3;grid-row:1/3;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(7px,1.2vw,16px)!important;min-width:0!important}
-#player .qq-player-actions>button{width:30px!important;height:34px!important;font-size:19px!important}
+#player .qq-player-layout{display:grid!important;width:100%!important;height:100%!important;min-width:0!important;grid-template-columns:minmax(0,1fr) minmax(220px,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 12px!important;align-items:center!important;column-gap:22px!important;row-gap:4px!important}
+#player .qq-track{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-width:0!important;overflow:hidden!important}
+#player #cover{display:block!important;flex:0 0 44px!important;width:44px!important;height:44px!important;object-fit:cover!important;border-radius:3px!important;background:#282828!important}
+#player .qq-track-copy{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:4px!important;min-width:0!important;overflow:hidden!important}
+#player #now{display:block!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-align:left!important;color:#f5f5f5!important;font-size:13px!important;line-height:1.25!important;font-weight:500!important}
+#player #playerArtist{display:block!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-align:left!important;color:#999!important;font-size:11px!important;line-height:1.2!important;font-weight:400!important}
+#player #ctl{grid-column:2!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0!important;gap:18px!important}
+#player #ctl>button,#player .qq-player-actions>button,#player #mute{appearance:none!important;-webkit-appearance:none!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:30px!important;height:32px!important;min-height:32px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;color:#c9c9c9!important;background:transparent!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;font-size:18px!important;line-height:1!important;cursor:pointer!important;transition:color .14s ease,opacity .14s ease,transform .12s ease!important}
+#player #ctl>button svg,#player .qq-player-actions>button svg,#player #mute svg{display:block!important;width:1em!important;height:1em!important;flex:none!important;margin:0!important;overflow:visible!important}
+#player #ctl>#mode{order:0!important;width:26px!important;font-size:16px!important}
+#player #ctl>#prevSong{order:1!important;font-size:19px!important}
+#player #ctl>#play{order:2!important;width:38px!important;height:38px!important;min-height:38px!important;color:#fff!important;background:#31c27c!important;border:0!important;border-radius:50%!important;font-size:18px!important}
+#player #ctl>#play svg{width:17px!important;height:17px!important}
+#player #ctl>#nextSong{order:3!important;font-size:19px!important}
+#player .qq-player-actions{grid-column:3!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;min-width:0!important}
+#player .qq-player-actions>button{width:26px!important;height:30px!important;font-size:17px!important}
 #player #pfav[style*="rgb(229, 72, 77)"],#player #pfav[style*="#e5484d"]{color:#e5484d!important}
-#player #volWrap{position:relative!important;display:flex!important;align-items:center!important;flex:0 1 116px!important;width:116px!important;min-width:72px!important;gap:8px!important}
+#player #volWrap{position:relative!important;display:flex!important;align-items:center!important;flex:0 1 104px!important;width:104px!important;min-width:62px!important;gap:7px!important}
 #player #volVal{display:none!important}
-#player #mute{width:28px!important;height:34px!important;font-size:18px!important}
-#player #vol{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:35px!important;height:4px!important;margin:0!important;border:0!important;border-radius:99px!important;appearance:none!important;-webkit-appearance:none!important;outline:0!important;background:linear-gradient(to right,#31c27c 0%,#31c27c var(--vol-p,100%),rgba(255,255,255,.25) var(--vol-p,100%),rgba(255,255,255,.25) 100%)!important;cursor:pointer!important}
-#player #vol::-webkit-slider-thumb{appearance:none!important;-webkit-appearance:none!important;width:9px!important;height:9px!important;border:0!important;border-radius:50%!important;background:#f5f1e8!important}
-#player #vol::-moz-range-thumb{width:9px!important;height:9px!important;border:0!important;border-radius:50%!important;background:#f5f1e8!important}
-#player button:hover,#player button:focus,#player button:focus-visible{color:#f5f1e8!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;filter:none!important}
-#player button:focus-visible{opacity:.82!important}
-#player button:active{transform:scale(.94)!important;background:transparent!important}
+#player #mute{width:25px!important;height:30px!important;font-size:17px!important}
+#player #vol{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:30px!important;height:3px!important;margin:0!important;border:0!important;border-radius:99px!important;appearance:none!important;-webkit-appearance:none!important;outline:0!important;background:linear-gradient(to right,#31c27c 0%,#31c27c var(--vol-p,100%),#666 var(--vol-p,100%),#666 100%)!important;cursor:pointer!important}
+#player #vol::-webkit-slider-thumb{appearance:none!important;-webkit-appearance:none!important;width:8px!important;height:8px!important;border:0!important;border-radius:50%!important;background:#f4f4f4!important}
+#player #vol::-moz-range-thumb{width:8px!important;height:8px!important;border:0!important;border-radius:50%!important;background:#f4f4f4!important}
+#player .qq-player-progress{grid-column:1/-1!important;grid-row:2!important;display:flex!important;align-items:center!important;width:100%!important;min-width:0!important;gap:9px!important;color:#999!important;font-size:10px!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+#player #curTime,#player #durTime{display:block!important;flex:0 0 34px!important;min-width:34px!important;color:#999!important;text-align:center!important;font-size:10px!important;line-height:1!important}
+#player #seek{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;height:3px!important;margin:0!important;border:0!important;border-radius:99px!important;appearance:none!important;-webkit-appearance:none!important;outline:0!important;background:linear-gradient(to right,#31c27c 0%,#31c27c var(--seek-p,0%),#555 var(--seek-p,0%),#555 100%)!important;cursor:pointer!important}
+#player #seek::-webkit-slider-thumb{appearance:none!important;-webkit-appearance:none!important;width:8px!important;height:8px!important;border:0!important;border-radius:50%!important;background:#f4f4f4!important}
+#player #seek::-moz-range-thumb{width:8px!important;height:8px!important;border:0!important;border-radius:50%!important;background:#f4f4f4!important}
+#player button:hover,#player button:focus-visible{color:#31c27c!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;filter:none!important}
+#player #ctl>#play:hover,#player #ctl>#play:focus-visible{color:#fff!important;background:#29b872!important}
+#player #pfav[style*="rgb(229, 72, 77)"]:hover,#player #pfav[style*="#e5484d"]:hover{color:#e5484d!important}
+#player button:active{transform:scale(.94)!important}
 #player button:disabled{opacity:.38!important}
-@media (max-width:760px) and (orientation:portrait){
-#player.qq-player{height:auto!important;min-height:108px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important}
-#player .qq-player-layout{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto!important;column-gap:8px!important;row-gap:5px!important}
-#player .qq-track{grid-column:1!important;grid-row:1!important;gap:8px!important}
-#player #cover{width:38px!important;height:38px!important;border-radius:6px!important}
-#player #now{font-size:12px!important;line-height:1.3!important}
-#player .qq-player-actions{grid-column:2!important;grid-row:1!important;gap:4px!important;justify-content:flex-end!important}
-#player .qq-player-actions>button{width:27px!important;height:32px!important;font-size:17px!important}
-#player #volWrap{flex:0 1 76px!important;width:76px!important;min-width:54px!important;gap:5px!important}
-#player #mute{width:22px!important;height:32px!important;font-size:16px!important}
-#player #vol{min-width:25px!important}
-#player #ctl{grid-column:1/-1!important;grid-row:2!important;justify-content:center!important;gap:clamp(18px,6vw,30px)!important}
-#player #ctl>button{width:30px!important;height:30px!important;min-height:30px!important;font-size:19px!important}
-#player #ctl>#play{width:36px!important;height:36px!important;font-size:23px!important}
-#player .qq-player-progress{grid-column:1/-1!important;grid-row:3!important;gap:7px!important;font-size:10px!important}
-#player #curTime,#player #durTime{flex-basis:30px!important;min-width:30px!important;font-size:10px!important}
-#player #seek{height:4px!important}
+@media(max-width:760px){
+#player.qq-player{height:clamp(52px,15vw,64px)!important;min-height:clamp(52px,15vw,64px)!important;padding:5px clamp(6px,2vw,12px) calc(5px + env(safe-area-inset-bottom))!important}
+#player .qq-player-layout{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 10px!important;column-gap:clamp(3px,1.2vw,8px)!important;row-gap:3px!important}
+#player .qq-track{gap:clamp(4px,1.4vw,8px)!important}
+#player #cover{flex-basis:clamp(27px,7.5vw,34px)!important;width:clamp(27px,7.5vw,34px)!important;height:clamp(27px,7.5vw,34px)!important;border-radius:2px!important}
+#player .qq-track-copy{gap:2px!important}
+#player #now{font-size:clamp(9px,2.7vw,11px)!important;line-height:1.15!important}
+#player #playerArtist{font-size:clamp(8px,2.3vw,9px)!important;line-height:1.1!important}
+#player #ctl{gap:clamp(1px,1.1vw,6px)!important}
+#player #ctl>button{width:clamp(22px,6.6vw,29px)!important;height:clamp(24px,7vw,30px)!important;min-height:clamp(24px,7vw,30px)!important;font-size:clamp(14px,4.2vw,17px)!important}
+#player #ctl>#mode{width:clamp(19px,5.8vw,25px)!important;font-size:clamp(12px,3.7vw,15px)!important}
+#player #ctl>#play{width:clamp(27px,8vw,34px)!important;height:clamp(27px,8vw,34px)!important;min-height:clamp(27px,8vw,34px)!important;font-size:clamp(14px,4vw,17px)!important}
+#player #ctl>#play svg{width:clamp(13px,4vw,16px)!important;height:clamp(13px,4vw,16px)!important}
+#player .qq-player-actions{gap:clamp(1px,.9vw,5px)!important}
+#player .qq-player-actions>button{width:clamp(21px,6vw,27px)!important;height:clamp(23px,6.8vw,29px)!important;font-size:clamp(13px,3.8vw,16px)!important}
+#player #volWrap{flex:0 1 clamp(34px,11vw,58px)!important;width:clamp(34px,11vw,58px)!important;min-width:30px!important;gap:3px!important}
+#player #mute{width:clamp(19px,5.5vw,24px)!important;height:clamp(23px,6.8vw,29px)!important;font-size:clamp(12px,3.7vw,15px)!important}
+#player #vol{min-width:17px!important;height:2px!important}
+#player .qq-player-progress{gap:5px!important;font-size:8px!important}
+#player #curTime,#player #durTime{flex-basis:27px!important;min-width:27px!important;font-size:8px!important}
+#player #seek{height:2px!important}
+#player #seek::-webkit-slider-thumb{width:6px!important;height:6px!important}
+#player #seek::-moz-range-thumb{width:6px!important;height:6px!important}
 }
-@media (max-width:380px) and (orientation:portrait){
-#player.qq-player{padding-left:9px!important;padding-right:9px!important}
-#player .qq-player-actions{gap:2px!important}
-#player .qq-player-actions>button{width:24px!important}
-#player #volWrap{width:64px!important;min-width:48px!important;gap:3px!important}
-#player #ctl{gap:clamp(15px,5vw,22px)!important}
+@media(orientation:landscape) and (max-height:600px) and (max-width:1100px){
+#player.qq-player{height:52px!important;min-height:52px!important;padding:4px 10px calc(4px + env(safe-area-inset-bottom))!important}
+#player .qq-player-layout{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 8px!important;column-gap:10px!important;row-gap:2px!important}
+#player #cover{flex-basis:30px!important;width:30px!important;height:30px!important}
+#player #now{font-size:10px!important}
+#player #playerArtist{font-size:8px!important}
+#player #ctl{gap:5px!important}
+#player #ctl>button{width:25px!important;height:25px!important;min-height:25px!important;font-size:15px!important}
+#player #ctl>#play{width:30px!important;height:30px!important;min-height:30px!important}
+#player .qq-player-actions{gap:4px!important}
+#player .qq-player-actions>button{width:23px!important;height:25px!important;font-size:14px!important}
+#player #volWrap{flex-basis:60px!important;width:60px!important;min-width:40px!important}
+#player #mute{width:20px!important;height:25px!important;font-size:13px!important}
+#player #curTime,#player #durTime{flex-basis:30px!important;min-width:30px!important}
 }
-@media (orientation:landscape) and (max-height:600px) and (max-width:1100px){
-#player.qq-player{height:76px!important;min-height:76px!important;padding:6px 14px calc(6px + env(safe-area-inset-bottom))!important}
-#player .qq-player-layout{grid-template-columns:minmax(120px,.85fr) minmax(220px,1.5fr) minmax(120px,.85fr)!important;grid-template-rows:minmax(0,1fr) auto!important;column-gap:12px!important;row-gap:4px!important}
-#player #cover{width:34px!important;height:34px!important}
-#player #now{font-size:11px!important}
-#player #ctl{gap:clamp(8px,2vw,16px)!important}
-#player #ctl>button{width:30px!important;height:30px!important;min-height:30px!important;font-size:18px!important}
-#player #ctl>#play{width:34px!important;height:34px!important}
-#player .qq-player-actions{gap:6px!important}
-#player #volWrap{flex-basis:86px!important;width:86px!important;min-width:58px!important}
-}
-@media (min-width:761px){#player .qq-player-layout{max-width:1800px;margin:0 auto}}
-@media (prefers-reduced-motion:reduce){#player button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#player button{transition:none!important}}
 </style>
 </body></html>
