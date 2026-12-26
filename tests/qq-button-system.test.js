@@ -33,7 +33,7 @@ test('existing controls and playback logic remain present',()=>{
 });
 
 test('player hover and focus remain warm white without a frame or background',()=>{
-  const playerHover=html.match(/<style id="qq-player-hover-neutral-v1">([\\s\\S]*?)<\\/style>/)?.[1]||'';
+  const playerHover=html.match(/<style id="qq-player-hover-neutral-v1">([\s\\S]*?)<<\/style>>/)?.[1]||'';
   assert.ok(playerHover,'missing final player hover override');
   for(const selector of ['#player #ctl>button:hover','#player .qq-player-actions>button:hover','#player #mute:hover']){
     assert.ok(playerHover.includes(selector),'missing neutral hover selector: '+selector);
@@ -41,6 +41,6 @@ test('player hover and focus remain warm white without a frame or background',()
   assert.match(playerHover,/color:#f5f1e8!important/);
   assert.match(playerHover,/background:transparent!important/);
   assert.match(playerHover,/border:0!important/);
-  assert.match(playerHover,/#player #ctl>#play:hover[\\s\\S]*?color:#fff!important/);
-  assert.match(playerHover,/#player #pfav[\\s\\S]*?color:#e5484d!important/);
+  assert.match(playerHover,/#player #ctl>#play:hover[\s\\S]*?color:#fff!important/);
+  assert.match(playerHover,/#player #pfav[\s\\S]*?color:#e5484d!important/);
 });
