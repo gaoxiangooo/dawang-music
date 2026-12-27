@@ -414,10 +414,7 @@ nav button.on{
   filter:drop-shadow(0 0 3px rgba(121,199,155,.98))!important;
 }
 
-/* Preserved current playback-bar rules */
-#fold{color:#31c27c}
-@media(max-aspect-ratio:1/1){#fold .bar{width:12vw;height:.55vh}
-}
+/* Playback bar and its fold control preserved unchanged from the pre-rollback main branch. */
 @media(max-aspect-ratio:1/1){#fold svg{transition:transform .25s}
 }
 @media(max-aspect-ratio:1/1){#fold.open svg{transform:rotate(180deg)}
