@@ -1,4 +1,4 @@
-const CACHE_NAME='dawang-music-shell-v4';
+const CACHE_NAME='dawang-music-shell-v5';
 const CORE_ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
@@ -25,13 +25,24 @@ self.addEventListener('fetch',event=>{
 
   if(request.mode==='navigate'||url.pathname.endsWith('/index.html')){
     event.respondWith(
-      fetch(request).then(response=>{
+      fetch(new Request(request,{cache:'no-store'})).then(response=>{
         if(response.ok){
           const copy=response.clone();
           caches.open(CACHE_NAME).then(cache=>cache.put(request,copy));
         }
         return response;
       }).catch(()=>caches.match(request).then(cached=>cached||caches.match('./index.html')))
+    );
+    return;
+  }
+
+  if(url.pathname.endsWith('/styles.css')){
+    const cacheKey=new Request(new URL('./styles.css',self.location.href).href);
+    event.respondWith(
+      fetch(new Request(request,{cache:'no-store'})).then(response=>{
+        if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(cacheKey,copy))}
+        return response;
+      }).catch(()=>caches.match(cacheKey))
     );
     return;
   }
