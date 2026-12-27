@@ -68,7 +68,6 @@ button{font-family:inherit}
 #tools button{padding:1.2vh 2vw!important;font-size:1em}
 #syncBox button{padding:1.2vh 2vw!important;font-size:1em}
 #syncBox button.ghost{background:#31c27c!important;color:#fff!important;border-color:#31c27c!important}
-@media(max-aspect-ratio:1/1){#fold{display:flex!important;width:22vw;height:4.5vh;margin:0 auto;flex:0 0 auto;align-items:center;justify-content:center;gap:2vw;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:3vh;color:#31c27c;backdrop-filter:blur(20px)}}
 @media(max-aspect-ratio:1/1){#fold .bar{width:12vw;height:.55vh;border-radius:1vh;background:rgba(255,255,255,.55)}}
 @media(max-aspect-ratio:1/1){#fold svg{transition:transform .25s}}
 @media(max-aspect-ratio:1/1){#fold.open svg{transform:rotate(180deg)}}
@@ -146,7 +145,7 @@ td:first-child .nm{white-space:normal;overflow:visible;text-overflow:clip;word-b
 td{vertical-align:top!important}
 #syncBox button{width:100%}
 #syncBox{padding:3vh 3vw}
-#fold{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;z-index:9999!important;display:block!important;width:min(14vw,200px);min-width:96px;min-height:3vh;background:rgba(255,255,255,.14)!important;backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25)!important;border-radius:999px!important}
+#fold{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;z-index:9999!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:0!important;width:min(14vw,200px);min-width:96px;min-height:3vh;background:rgba(18,22,21,.78)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important}
 table{font-size:1em!important}
 tbody td{font-size:1em!important}
 main{padding-bottom:2vh!important}
@@ -154,7 +153,6 @@ body.playerOpen main{padding-bottom:2vh!important}
 .empty{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 #toast{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 main{overflow:hidden}
-#fold::after{content:'';display:block;width:60%;height:.45vh;margin:0 auto;background:rgba(255,255,255,.75);border-radius:999px}
 tbody td[colspan]{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;text-align:center}
 tbody tr:has(td[colspan]){background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
 tbody tr:has(td[colspan]) td{background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
@@ -170,28 +168,6 @@ thead th{background:transparent!important;backdrop-filter:none!important;font-si
 thead th:first-child{text-align:left;padding-left:calc(1vw + 2.2em + 1vw)}
 #tools button{min-height:44px!important}
 
-/* QQ音乐播放栏复刻（原创实现）：两行，信息+控制右对齐，进度3/5+音量2/5，无歌词 */
-#player{height:13.2vh;display:none;position:fixed;left:0;right:0;bottom:0;z-index:900;flex-direction:column;gap:.8vh;padding:1vh 3vw 1.6vh;box-sizing:border-box;background:rgba(18,22,21,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.14);border-radius:2.4vh 2.4vh 0 0;color:#fff}
-#player.show{display:flex}
-.pRow{display:flex;align-items:center;width:100%;box-sizing:border-box}
-.pRow1{gap:2vw}
-#cover{order:2;flex:0 0 auto;width:6vh;height:6vh;border-radius:1vh;object-fit:cover;background:#222}
-#now{order:3;flex:0 1 auto;max-width:38%;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
-#ctl{order:1;flex:0 0 auto;margin-right:auto;display:flex;align-items:center;gap:min(3vw,28px)}
-#player button{flex:0 0 auto;width:1.7em;text-align:center;background:transparent;border:0;color:#fff;cursor:pointer;padding:.6vh .4vw;font-size:1.85em;line-height:1}
-#player button svg{width:1em;height:1em;display:block;margin:0 auto}
-#player button:hover{color:#31c27c}
-.pRow2{gap:2vw}
-#seek{flex:3.3 1 0;min-width:0}
-#volWrap{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:1vw}
-#vol{flex:1 1 auto;min-width:0}
-#seek,#vol{-webkit-appearance:none;appearance:none;height:.55vh;border-radius:999px;background:rgba(255,255,255,.32);outline:none;cursor:pointer}
-#seek::-webkit-slider-thumb,#vol::-webkit-slider-thumb{-webkit-appearance:none;width:2vh;height:2vh;border-radius:50%;background:#31c27c;border:2px solid #fff}
-#seek::-moz-range-thumb,#vol::-moz-range-thumb{width:2vh;height:2vh;border-radius:50%;background:#31c27c;border:2px solid #fff}
-@media(max-aspect-ratio:1/1){#cover{width:5.4vh;height:5.4vh}#ctl{gap:3.4vw}#player button{font-size:1.6em;padding:.6vh .2vw}}
-#mute{font-size:1.3em!important}
-#volWrap{position:relative}#volVal{position:absolute;bottom:2.6vh;transform:translateX(-50%);color:#31c27c;font-size:.9em;opacity:0;pointer-events:none;transition:opacity .15s;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
-@media(max-aspect-ratio:1/1){#cover,#now{display:none!important}#ctl{margin-right:0;width:100%;justify-content:space-between}}
 header,nav,#tools{flex:0 0 auto!important;height:auto!important}
 nav button{padding:1vh 0!important;line-height:1.4!important}
 header input,header button{padding:1vh 2vw!important;line-height:1.4!important;height:auto!important}
@@ -206,14 +182,12 @@ td:nth-child(4),th:nth-child(4){text-align:center}
 .src-酷我{color:#31c27c;border-color:rgba(49,194,124,.7);background:rgba(49,194,124,.12)}
 .src-落月{color:#31c27c;border-color:rgba(49,194,124,.7);background:rgba(49,194,124,.12)}
 .src-JOOX{color:#31c27c;border-color:rgba(49,194,124,.7);background:rgba(49,194,124,.12)}
-#player{background:rgba(255,255,255,.14)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border:1px solid rgba(255,255,255,.25)!important;border-bottom:none!important}
 thead th{position:static!important;background:#000!important;padding:1vmin 1vw;vertical-align:middle!important}
 
 /* Mobile viewport and touch safety */
 html,body{height:100dvh!important;min-height:100dvh!important}
 main{padding-top:calc(2vmin + env(safe-area-inset-top))!important;padding-bottom:calc(2vmin + env(safe-area-inset-bottom))!important}
-#player{padding-bottom:calc(1.6vh + env(safe-area-inset-bottom))!important}
-nav button,#tools button,#player button,#fold{touch-action:manipulation}
+nav button,#tools button,#fold{touch-action:manipulation}
 nav button{min-height:44px}
 
 #curTime,#durTime{flex:0 0 auto;min-width:3.2em;text-align:center;color:#ccc;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -240,7 +214,6 @@ thead th{line-height:1.6!important}
 .qual.qualNormal{background:#3d0f16;color:#e8a0a8}
 .qual.qualLossless{background:#123524;color:#8fd8ae}
 tr.cur td.heart{color:#fff}tr.cur td.heart.on{color:#e5484d}
-#player{padding-top:2.2vh!important;gap:1.2vh!important}
 nav button,#go,#kw{height:5.2vmin!important;min-height:34px;box-sizing:border-box}
 @media (orientation:landscape){nav button,#go,#kw{height:7vh!important;min-height:30px}}
 table.emptyHead thead{visibility:hidden}
@@ -248,16 +221,7 @@ nav button,#go,#kw{height:4.6vmin!important;min-height:36px}
 thead th{position:sticky;top:0;background:#000;z-index:5}table.emptyHead thead th{position:static}
 #timeRow{margin-top:1.2vh}
 #timeRow{margin-top:1.6vh}
-#player{height:11.5vh!important;padding-top:1.4vh!important}
-#player{height:10.5vh!important;padding-top:1vh!important;gap:.6vh!important}
-#player{height:7vh!important;padding-top:.6vh!important;gap:.3vh!important}#player button{height:3.2vh!important}
-#player button{background:transparent!important;border:0!important;box-shadow:none!important}
-#cover{width:3.2vh!important;height:3.2vh!important}#now{font-size:1.5vh!important}
-#player{height:4.7vh!important}
-#mute{background:transparent!important;border:0!important}
-#player button,#player #mute{background:none!important;backdrop-filter:none!important;border-radius:0!important}
 nav button,#go{background:rgba(255,255,255,.07)!important;backdrop-filter:blur(14px)!important}
-#cover{width:4.5vh!important;height:4.5vh!important}
 
 
 /* Search button accent */
@@ -282,49 +246,9 @@ nav button,#go{background:rgba(255,255,255,.07)!important;backdrop-filter:blur(1
 }
 
 
-/* Player controls use one consistent warm-white glyph style in every playback mode. */
-#player button,
-#player button:hover,
-#player #mode.single-mode,
-#player #mode.single-mode:hover{
-  color:#f5f1e8!important;
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-#player #mode.single-mode svg{
-  width:1em!important;
-  height:1em!important;
-}
-#player #mode:focus-visible{
-  outline:2px solid rgba(245,241,232,.72)!important;
-  outline-offset:3px!important;
-}
 
 
 /* Give every desktop/mobile transport control the same centered hit area. */
-#player #ctl > button{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  box-sizing:border-box!important;
-  height:2.2em!important;
-  padding:0!important;
-  line-height:1!important;
-}
-#player #ctl > button svg{
-  display:block!important;
-  flex:none!important;
-  width:1em!important;
-  height:1em!important;
-  margin:0!important;
-}
-/* Keep play/pause glyph larger without changing its button box. */
-#player #ctl > #play svg{
-  width:1.4em!important;
-  height:1.4em!important;
-}
 
 
 /* Align the search, tab, and utility rows to one responsive height. */
@@ -376,43 +300,6 @@ nav button.on{
 }
 
 
-/* Playback-bar controls are icon-only: remove every button frame, including hover/focus/active states. */
-#player #ctl > button,
-#player #ctl > button:hover,
-#player #ctl > button:focus,
-#player #ctl > button:focus-visible,
-#player #ctl > button:active,
-#player #mute,
-#player #mute:hover,
-#player #mute:focus,
-#player #mute:focus-visible,
-#player #mute:active,
-#player #mode.single-mode,
-#player #mode.single-mode:hover,
-#player #mode.single-mode:focus,
-#player #mode.single-mode:focus-visible,
-#player #mode.single-mode:active {
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-  border-radius:0!important;
-  background:transparent!important;
-}
-#player #ctl > button:hover,
-#player #mute:hover {
-  color:#f5f1e8!important;
-}
-
-
-/* Keep keyboard navigation discoverable without drawing a button frame. */
-#player #ctl > button:focus-visible,
-#player #mute:focus-visible,
-#player #mode.single-mode:focus-visible {
-  outline:0!important;
-  box-shadow:none!important;
-  color:#ffffff!important;
-  filter:drop-shadow(0 0 3px rgba(121,199,155,.98))!important;
-}
 
 /* Preserved current playback-bar rules */
 #fold{color:#31c27c}
