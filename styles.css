@@ -533,3 +533,32 @@ nav button.on{
   #player #vol{width:clamp(38px,6vw,58px);min-width:36px}
   #player #seek{height:3px!important}
 }
+
+
+/* Mobile portrait player: song progress, transport, and utility controls use separate rows with larger touch targets. */
+@media screen and (max-width:760px) and (orientation:portrait){
+#player{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-items:center!important;gap:5px!important;padding:8px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important}
+#player #cover{display:none!important}
+#player .qqMid{grid-column:1!important;grid-row:1!important;width:100%!important;min-width:0!important;gap:8px!important}
+#player .qqInfo{display:flex!important;align-items:center!important;width:100%!important;min-width:0!important;gap:8px!important;font-size:clamp(12px,3.5vw,14px)!important;line-height:1.35!important}
+#player #now{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#player #timeRow{flex:0 0 auto!important;margin-left:auto!important;font-size:clamp(10px,2.8vw,12px)!important;font-variant-numeric:tabular-nums!important}
+#player #seek{display:block!important;width:100%!important;height:5px!important;margin:2px 0 3px!important;touch-action:pan-y!important}
+#player #seek::-webkit-slider-thumb{width:15px!important;height:15px!important}
+#player .qqCtl{grid-column:1!important;grid-row:2!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:clamp(28px,10vw,48px)!important;min-width:0!important;min-height:46px!important;padding:0!important}
+#player .qqCtl button{width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;padding:0!important}
+#player #prevSong svg,#player #nextSong svg{width:28px!important;height:28px!important}
+#player #play svg{width:39px!important;height:39px!important}
+#player .qqRight{grid-column:1!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;width:100%!important;min-width:0!important;gap:clamp(4px,1.5vw,9px)!important;padding-top:1px!important}
+#player .qqRight>button,#player #mute{display:inline-flex!important;flex:0 0 40px!important;align-items:center!important;justify-content:center!important;width:40px!important;min-width:40px!important;height:42px!important;min-height:42px!important;padding:0!important}
+#player .qqRight>button svg,#player #mute svg{width:21px!important;height:21px!important}
+#player #volWrap{display:flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;min-width:0!important;gap:5px!important}
+#player #volVal{display:none!important}
+#player #vol{display:block!important;width:clamp(48px,17vw,72px)!important;min-width:44px!important;max-width:72px!important;height:5px!important;margin:0!important}
+}
+@media screen and (max-width:360px) and (orientation:portrait){
+#player{padding-left:9px!important;padding-right:9px!important}
+#player .qqRight{gap:3px!important}
+#player .qqRight>button,#player #mute{flex-basis:36px!important;width:36px!important;min-width:36px!important}
+#player #vol{width:44px!important;min-width:40px!important}
+}
